@@ -12,17 +12,17 @@ _global_script_classes=[ {
 "base": "KinematicBody2D",
 "class": "Player",
 "language": "GDScript",
-"path": "res://Player.gd"
+"path": "res://Entities/Player/Scripts/Player.gd"
 }, {
 "base": "Node",
 "class": "State",
 "language": "GDScript",
-"path": "res://State.gd"
+"path": "res://Entities/Player/Scripts/State.gd"
 }, {
 "base": "Node",
 "class": "StateMachine",
 "language": "GDScript",
-"path": "res://Statemachine.gd"
+"path": "res://Entities/Player/Scripts/Statemachine.gd"
 } ]
 _global_script_class_icons={
 "Player": "",
@@ -47,7 +47,3 @@ Dash={
 [physics]
 
 common/enable_pause_aware_picking=true
-
-[rendering]
-
-environment/default_environment="res://default_env.tres"

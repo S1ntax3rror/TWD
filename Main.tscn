@@ -1,7 +1,7 @@
 [gd_scene load_steps=85 format=2]
 
-[ext_resource path="res://DungeonDraft.svg" type="Texture" id=1]
-[ext_resource path="res://Player.tscn" type="PackedScene" id=2]
+[ext_resource path="res://World/Dungeon/DungeonDraft.svg" type="Texture" id=1]
+[ext_resource path="res://Entities/Player/Player.tscn" type="PackedScene" id=2]
 
 [sub_resource type="ConvexPolygonShape2D" id=1]
 points = PoolVector2Array( 0, 0, 64, 0, 64, 64, 0, 64, 16, 48, 48, 48, 48, 16, 16, 16, 16, 48, 0, 64 )
@@ -758,7 +758,7 @@ points = PoolVector2Array( 16, 64, 0, 64, 0, 0, 16, 0 )
 } ]
 0/z_index = 0
 
-[node name="Rooms" type="Node2D"]
+[node name="Main" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource( 82 )
