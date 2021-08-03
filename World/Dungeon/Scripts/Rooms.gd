@@ -1,7 +1,7 @@
 #Rooms.gd
 extends Node2D
 
-enum Type { Side, LR, LRB, LRT, LRTB, Start, End }
+enum Type { Side, LR, LRB, LRT, LRTB, Start, End, Special }
 enum Cell { GROUND }
 
 const BOTTOM_OPENED := [Type.LRB, Type.LRTB]

@@ -48,13 +48,14 @@ func _generate_level() -> void:
 		_update_room_type("down")
 		_update_next_position("down")
 		_update_counter("down")
-	
 	_transition_up()
 	while _state.offset.y > 0:
 		_update_room_type("up")
 		_update_next_position("up")
 		_update_counter("up")
-
+	_update_boss_chamber()
+	_set_boss_chamber()
+	_set_special_chamber()
 	_place_path_rooms()
 	_place_side_rooms()
 
@@ -62,6 +63,7 @@ func _generate_level() -> void:
 func _reset() -> void:
 	level.clear()
 	_state = {
+		"potential_boss": [],
 		"start_offset": Vector2.ZERO,
 		"random_index": -1,
 		"offset": Vector2.ZERO,
@@ -75,6 +77,7 @@ func _reset() -> void:
 			_state.empty_cells[Vector2(x,y)] = 0
 
 func _transition_up() -> void:
+	_update_boss_chamber()
 	_state.random_index = -1
 	_state.offset = _state.start_offset
 	print(_state.start_offset)
@@ -125,7 +128,7 @@ func _update_room_type(dir: String) -> void:
 	elif _state.delta.is_equal_approx(Vector2.UP):
 		type = _rooms.Type.LRB
 	else:
-		type = _rng.randi_range(1, _rooms.Type.size() -3)
+		type = _rng.randi_range(1, _rooms.Type.size() - 4)
 
 	_state.empty_cells.erase(_state.offset)
 	_state.path.push_back({"offset": _state.offset, "type": type})
@@ -196,6 +199,29 @@ func _update_counter(dir: String) -> void:
 				else 0
 			)
 
+func _update_boss_chamber() -> void:
+	_state.potential_boss.push_back(Vector2(_state.path[-2].offset))
+
+func _set_boss_chamber() -> void:
+	var up_or_down = _rng.randf()
+	if up_or_down < 0.5:
+		_state.path[-1].type = _rooms.Type.End
+	else:
+		for room in _state.path:
+			if room.offset == _state.potential_boss[0]:
+				room.type = _rooms.Type.End
+
+func _set_special_chamber() -> void:
+	var chosen = false
+	var room: Dictionary
+	var rng_room: int
+	while chosen == false:
+		rng_room = _rng.randi_range(0,_state.path.size()-1)
+		room = _state.path[rng_room]
+		if room.offset.x < grid_size.x/3 or room.offset.x > grid_size.x/3*2:
+			if room.offset.y < grid_size.y/3 or room.offset.y > grid_size.y/3*2:
+				_state.path[rng_room].type = _rooms.Type.Special
+				chosen = true
 #place start room and update state
 func _place_start_room() -> void:
 	_copy_room(_state.offset, _rooms.Type.Start)
@@ -211,7 +237,7 @@ func _place_path_rooms() -> void:
 
 func _place_side_rooms() -> void:
 	yield(self, "path_completed")
-	var rooms_max_index: int = _rooms.Type.size() - 3
+	var rooms_max_index: int = _rooms.Type.size() - 4
 	for key in _state.empty_cells:
 		var type := _rng.randi_range(0, rooms_max_index)
 		_copy_room(key, type)
@@ -237,9 +263,3 @@ func _grid_to_map(vector: Vector2) -> Vector2:
 
 func _grid_to_world(vector: Vector2) -> Vector2:
 	return _rooms.cell_size * _rooms.room_size * vector
-
-
-
-
-
-
