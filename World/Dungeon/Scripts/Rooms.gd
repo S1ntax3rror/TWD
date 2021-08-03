@@ -1,11 +1,13 @@
 #Rooms.gd
 extends Node2D
 
-enum Type { Side, LR, LRB, LRT, LRTB, Start, End}
+enum Type { Side, LR, LRB, LRT, LRTB, Start, End }
 enum Cell { GROUND }
 
 const BOTTOM_OPENED := [Type.LRB, Type.LRTB]
 const BOTTOM_CLOSED := [Type.LR, Type.LRT]
+const TOP_OPENED := [Type.LRT, Type.LRTB]
+const TOP_CLOSED := [Type.LR, Type.LRB]
 const CELL_MAP := {
 	Cell.GROUND: {"chance": 1.0, "cell": [[Cell.GROUND]], "size": Vector2.ONE},
 }

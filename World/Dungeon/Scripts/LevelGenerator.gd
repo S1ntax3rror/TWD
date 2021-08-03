@@ -3,7 +3,8 @@ extends Node2D
 
 signal path_completed
 
-const STEP := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Vector2.DOWN]
+const STEP_DOWN := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Vector2.DOWN]
+const STEP_UP := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Vector2.UP]
 
 export (PackedScene) var Rooms := preload("res://World/Dungeon/Rooms.tscn")
 export var grid_size := Vector2(20, 20)
@@ -21,11 +22,12 @@ func _ready() -> void:
 	_rng.randomize()
 	
 	_rooms = Rooms.instance()
-	_horizontal_chance = 1.0 - STEP.count(Vector2.DOWN) / float(STEP.size())
+	_horizontal_chance = 1.0 - STEP_DOWN.count(Vector2.DOWN) / float(STEP_DOWN.size())
 	
 	_setup_camera()
 	_generate_level()
 
+# warning-ignore:unused_argument
 func _process(delta):
 	if Input.is_action_just_pressed("Dash"):
 		_generate_level()
@@ -43,9 +45,15 @@ func _generate_level() -> void:
 	_update_start_position()
 	_place_start_room()
 	while _state.offset.y < grid_size.y:
-		_update_room_type()
-		_update_next_position()
-		_update_down_counter()
+		_update_room_type("down")
+		_update_next_position("down")
+		_update_counter("down")
+	
+	_transition_up()
+	while _state.offset.y > 0:
+		_update_room_type("up")
+		_update_next_position("up")
+		_update_counter("up")
 
 	_place_path_rooms()
 	_place_side_rooms()
@@ -54,10 +62,11 @@ func _generate_level() -> void:
 func _reset() -> void:
 	level.clear()
 	_state = {
+		"start_offset": Vector2.ZERO,
 		"random_index": -1,
 		"offset": Vector2.ZERO,
 		"delta": Vector2.ZERO,
-		"down_counter": 0,
+		"counter": 0,
 		"path": [],
 		"empty_cells": {}
 	}
@@ -65,77 +74,133 @@ func _reset() -> void:
 		for y in range(grid_size.y):
 			_state.empty_cells[Vector2(x,y)] = 0
 
+func _transition_up() -> void:
+	_state.random_index = -1
+	_state.offset = _state.start_offset
+	print(_state.start_offset)
+	_state.counter = 0
+
 
 #Get startposition at the Top to go downward
 func _update_start_position() -> void:
 	#var to change start position area
 	var div := 5
-	var mul := 4
+	var mul := 2
 	var x := _rng.randi_range(grid_size.x/div*mul, grid_size.x - grid_size.x/div*mul)
 	var y := _rng.randi_range(grid_size.y/div*mul, grid_size.y - grid_size.y/div*mul)
-	_state.offset = Vector2(x, 0)
+	_state.offset = Vector2(x, y)
+	_state.start_offset = Vector2(x,y)
 
 
-func _update_room_type() -> void:
-	if not _state.path.empty():
+
+func _update_room_type(dir: String) -> void:
+	if not _state.path.empty() and dir == "down":
 		var last: Dictionary = _state.path.back()
 
 		if last.type in _rooms.BOTTOM_CLOSED and _state.delta.is_equal_approx(Vector2.DOWN):
 			var index := _rng.randi_range(0, _rooms.BOTTOM_OPENED.size() - 1)
 			var type: int = (
 				_rooms.BOTTOM_OPENED[index]
-				if _state.down_counter < 2
+				if _state.counter < 2
 				else _rooms.Type.LRTB
 			)
 			_state.path[-1].type = type
-
-	var type: int = (
-		_rooms.Type.LRT
-		if _state.delta.is_equal_approx(Vector2.DOWN)
-		else _rng.randi_range(1, _rooms.Type.size() - 1)
-	)
+	
+	elif not _state.path.empty() and dir == "up":
+		var last: Dictionary = _state.path.back()
+		
+		if last.type in _rooms.TOP_CLOSED and _state.delta.is_equal_approx(Vector2.DOWN):
+			var index := _rng.randi_range(0, _rooms.TOP_OPENED.size() - 1)
+			var type: int = (
+				_rooms.TOP_OPENED[index]
+				if _state.counter < 2
+				else _rooms.Type.LRTB
+			)
+			_state.path[-1].type = type
+	
+	
+	var type : int = 0
+	if _state.delta.is_equal_approx(Vector2.DOWN):
+		type = _rooms.Type.LRT
+	elif _state.delta.is_equal_approx(Vector2.UP):
+		type = _rooms.Type.LRB
+	else:
+		type = _rng.randi_range(1, _rooms.Type.size() -3)
 
 	_state.empty_cells.erase(_state.offset)
 	_state.path.push_back({"offset": _state.offset, "type": type})
 
 
-func _update_next_position() -> void:
-	_state.random_index = (
-		_rng.randi_range(0, STEP.size() - 1)
-		if _state.random_index < 0
-		else _state.random_index
-	)
-	_state.delta = STEP[_state.random_index]
-
-	var horizontal_chance := _rng.randf()
-	if _state.delta.is_equal_approx(Vector2.LEFT):
-		_state.random_index = 0 if _state.offset.x > 1 and horizontal_chance < _horizontal_chance else 4
-	elif _state.delta.is_equal_approx(Vector2.RIGHT):
-		_state.random_index = 2 if _state.offset.x < grid_size.x - 1 and horizontal_chance < _horizontal_chance else 4
-	else:
-		if _state.offset.x > 0 and _state.offset.x < grid_size.x - 1:
-			_state.random_index = _rng.randi_range(0, 4)
-		elif _state.offset.x == 0:
-			_state.random_index = 2 if horizontal_chance < _horizontal_chance else 4
-		elif _state.offset.x == grid_size.x - 1:
-			_state.random_index = 0 if horizontal_chance < _horizontal_chance else 4
-
-	_state.delta = STEP[_state.random_index]
-	_state.offset += _state.delta
-
-
-
-func _update_down_counter() -> void:
-	_state.down_counter = (
-			_state.down_counter + 1
-			if _state.delta.is_equal_approx(Vector2.DOWN)
-			else 0
+func _update_next_position(dir: String) -> void:
+	if dir == "down":
+		_state.random_index = (
+			_rng.randi_range(0, STEP_DOWN.size() - 1)
+			if _state.random_index < 0
+			else _state.random_index
 		)
+		_state.delta = STEP_DOWN[_state.random_index]
+
+		var horizontal_chance := _rng.randf()
+		if _state.delta.is_equal_approx(Vector2.LEFT):
+			_state.random_index = 0 if _state.offset.x > 1 and horizontal_chance < _horizontal_chance else 4
+		elif _state.delta.is_equal_approx(Vector2.RIGHT):
+			_state.random_index = 2 if _state.offset.x < grid_size.x - 1 and horizontal_chance < _horizontal_chance else 4
+		else:
+			if _state.offset.x > 0 and _state.offset.x < grid_size.x - 1:
+				_state.random_index = _rng.randi_range(0, 4)
+			elif _state.offset.x == 0:
+				_state.random_index = 2 if horizontal_chance < _horizontal_chance else 4
+			elif _state.offset.x == grid_size.x - 1:
+				_state.random_index = 0 if horizontal_chance < _horizontal_chance else 4
+
+		_state.delta = STEP_DOWN[_state.random_index]
+		_state.offset += _state.delta
+
+	elif dir == "up":
+		_state.random_index = (
+			_rng.randi_range(0, STEP_UP.size() - 1)
+			if _state.random_index < 0
+			else _state.random_index
+		)
+		_state.delta = STEP_UP[_state.random_index]
+
+		var horizontal_chance := _rng.randf()
+		if _state.delta.is_equal_approx(Vector2.LEFT):
+			_state.random_index = 0 if _state.offset.x > 1 and horizontal_chance < _horizontal_chance else 4
+		elif _state.delta.is_equal_approx(Vector2.RIGHT):
+			_state.random_index = 2 if _state.offset.x < grid_size.x - 1 and horizontal_chance < _horizontal_chance else 4
+		else:
+			if _state.offset.x > 0 and _state.offset.x < grid_size.x - 1:
+				_state.random_index = _rng.randi_range(0, 4)
+			elif _state.offset.x == 0:
+				_state.random_index = 2 if horizontal_chance < _horizontal_chance else 4
+			elif _state.offset.x == grid_size.x - 1:
+				_state.random_index = 0 if horizontal_chance < _horizontal_chance else 4
+
+		_state.delta = STEP_UP[_state.random_index]
+		_state.offset += _state.delta
 
 
+
+func _update_counter(dir: String) -> void:
+	if dir == "down":
+		_state.counter = (
+				_state.counter + 1
+				if _state.delta.is_equal_approx(Vector2.DOWN)
+				else 0
+			)
+	elif dir == "up":
+		_state.counter = (
+				_state.counter + 1
+				if _state.delta.is_equal_approx(Vector2.UP)
+				else 0
+			)
+
+#place start room and update state
 func _place_start_room() -> void:
-	#_copy_room(_state.offset,
-	pass
+	_copy_room(_state.offset, _rooms.Type.Start)
+	_state.path.push_back({"offset": _state.offset, "type": _rooms.Type.Start})
+	yield(timer, "timeout")
 
 func _place_path_rooms() -> void:
 	for path in _state.path:
@@ -146,7 +211,7 @@ func _place_path_rooms() -> void:
 
 func _place_side_rooms() -> void:
 	yield(self, "path_completed")
-	var rooms_max_index: int = _rooms.Type.size() - 1
+	var rooms_max_index: int = _rooms.Type.size() - 3
 	for key in _state.empty_cells:
 		var type := _rng.randi_range(0, rooms_max_index)
 		_copy_room(key, type)

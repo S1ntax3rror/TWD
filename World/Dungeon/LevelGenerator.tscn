@@ -5,6 +5,7 @@
 
 [node name="LevelGenerator" type="Node2D"]
 script = ExtResource( 1 )
+grid_size = Vector2( 10, 10 )
 
 [node name="Level" type="TileMap" parent="."]
 tile_set = ExtResource( 2 )
@@ -14,5 +15,5 @@ format = 1
 current = true
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 0.051
+wait_time = 0.08
 autostart = true
