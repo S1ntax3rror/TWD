@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
 [ext_resource path="res://Entities/Player/icon.png" type="Texture" id=2]
@@ -6,11 +6,16 @@
 [ext_resource path="res://Entities/Player/Scripts/Idle.gd" type="Script" id=4]
 [ext_resource path="res://Entities/Player/Scripts/Run.gd" type="Script" id=5]
 [ext_resource path="res://Entities/Player/Scripts/Dash.gd" type="Script" id=6]
+[ext_resource path="res://Entities/Player/Attack.gd" type="Script" id=7]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 31, 31.5 )
 
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 35.2348, 35.3336 )
+
 [node name="player" type="KinematicBody2D"]
+collision/safe_margin = 0.001
 script = ExtResource( 3 )
 speed = 500
 dash_range = 3000
@@ -23,7 +28,13 @@ smoothing_enabled = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource( 1 )
 
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource( 2 )
+
 [node name="Sprite" type="Sprite" parent="."]
+rotation = 1.57096
 texture = ExtResource( 2 )
 
 [node name="Statemachine" type="Node" parent="."]
@@ -41,5 +52,8 @@ script = ExtResource( 6 )
 
 [node name="Timer" type="Timer" parent="Statemachine/Dash"]
 wait_time = 0.306
+
+[node name="Attack" type="Node" parent="Statemachine"]
+script = ExtResource( 7 )
 
 [connection signal="timeout" from="Statemachine/Dash/Timer" to="Statemachine/Dash" method="_on_Timer_timeout"]

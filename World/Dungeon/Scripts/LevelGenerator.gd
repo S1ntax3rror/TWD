@@ -29,7 +29,7 @@ func _ready() -> void:
 
 # warning-ignore:unused_argument
 func _process(delta):
-	if Input.is_action_just_pressed("Dash"):
+	if Input.is_action_just_pressed("Generate"):
 		_generate_level()
 
 func _setup_camera() -> void:

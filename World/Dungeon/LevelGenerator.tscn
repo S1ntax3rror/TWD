@@ -15,5 +15,5 @@ format = 1
 current = true
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 0.08
+wait_time = 0.001
 autostart = true

@@ -5,10 +5,10 @@ extends State
 func update(_delta: float) -> void:
 
 	var input_direction_x: float = (
-		Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+		Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
 	)
 	var input_direction_y: float = (
-		Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+		Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
 	)
 	if is_equal_approx(input_direction_x, 0.0):
 		owner.direction.x = 0
@@ -36,3 +36,6 @@ func update(_delta: float) -> void:
 	if Input.is_action_just_pressed("Dash"):
 		state_machine.transition_to("Dash")
 		print("TranToDash")
+	
+	if Input.is_action_pressed("Attack"):
+		state_machine.transition_to("Attack")
