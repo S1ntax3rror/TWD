@@ -1,13 +1,14 @@
 class_name Player
 extends KinematicBody2D
 
-onready var bullet = preload("res://Entities/Player/Bullet.tscn")
+onready var bullet = preload("res://Entities/weapons/Bullet.tscn")
 export var speed = 250
-export var dash_range = 1000
-export var dash_time = 0.3
-export var bullet_speed = 2000
+export var dash_range = 2000
+export var dash_time = 0.15
+export var bullet_speed = 5000
 var velocity = Vector2(0,0)
 var direction = Vector2(0,0)
+var size = 64
 
 func _ready():
 	pass

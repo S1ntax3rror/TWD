@@ -13,5 +13,5 @@ func update(_delta: float) -> void:
 	if Input.is_action_just_pressed("Dash"):
 		state_machine.transition_to("Dash")
 		print("TranToDash")
-	if Input.is_action_pressed("Attack"):
+	if Input.is_action_just_pressed("Attack"):
 		state_machine.transition_to("Attack")

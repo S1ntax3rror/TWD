@@ -1,6 +1,6 @@
 extends State
 
-var finished = false
+
 onready var timer = $Timer
 
 func enter(_msg := {}) -> void:
