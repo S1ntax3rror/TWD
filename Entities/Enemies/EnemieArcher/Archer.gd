@@ -26,18 +26,18 @@ func _physics_process(_delta):
 	if health <= 0:
 		death()
 
+#Handles beeing hit
 func handle_hit():
 	health -= 20
 	
 
-
+#Handles Player death
 func death():
 	set_visible(false)
 	death_animation.play("ArchersDeath")
 	
-	
 
-
+#activates enemie if player is close enough
 func _on_Vision_body_entered(body):
 	if body.name == "player":
 		state = "run"
