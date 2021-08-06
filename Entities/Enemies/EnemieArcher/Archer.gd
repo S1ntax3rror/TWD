@@ -2,7 +2,7 @@ class_name Archer
 extends KinematicBody2D
 
 onready var bullet = preload("res://Entities/Weapons/Bullet.tscn")
-
+onready var death_animation = $DeathAnimationPlayer
 export var speed = 200
 export var bullet_speed = 2000
 export var health = 100
@@ -28,10 +28,14 @@ func _physics_process(_delta):
 
 func handle_hit():
 	health -= 20
-	print("uoh")
+	
+
 
 func death():
-	queue_free()
+	set_visible(false)
+	death_animation.play("ArchersDeath")
+	
+	
 
 
 func _on_Vision_body_entered(body):

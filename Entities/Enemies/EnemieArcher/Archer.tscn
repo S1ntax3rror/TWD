@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://Entities/Enemies/EnemieArcher/Archer.gd" type="Script" id=1]
 [ext_resource path="res://Entities/Player/icon.png" type="Texture" id=7]
@@ -12,9 +12,156 @@ extents = Vector2( 920.877, 454.136 )
 [sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 34.5774, 33.4181 )
 
+[sub_resource type="Animation" id=4]
+resource_name = "ArchersDeath"
+tracks/0/type = "value"
+tracks/0/path = NodePath("DeathAnimationPlayer/Part1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( -16, -16 ), Vector2( -106.054, -80.6272 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("DeathAnimationPlayer/Part2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 16, -16 ), Vector2( 110.292, -91.2219 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("DeathAnimationPlayer/Part3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( -16, 16 ), Vector2( -103.935, 83.8056 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("DeathAnimationPlayer/Part4:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 16, 16 ), Vector2( 85.9246, 83.8056 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("DeathAnimationPlayer/Part1:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 360.0 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("DeathAnimationPlayer/Part2:rotation_degrees")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 280.5 ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("DeathAnimationPlayer/Part3:rotation_degrees")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 278.1 ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("DeathAnimationPlayer/Part4:rotation_degrees")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 355.4 ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("DeathAnimationPlayer/Part1/Sprite:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0.392157, 0, 0, 1 ), Color( 0.392157, 0, 0, 0 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("DeathAnimationPlayer/Part2/Sprite:self_modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0.392157, 0, 0, 1 ), Color( 0.392157, 0, 0, 0 ) ]
+}
+tracks/10/type = "value"
+tracks/10/path = NodePath("DeathAnimationPlayer/Part3/Sprite:self_modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0.392157, 0, 0, 1 ), Color( 0.392157, 0, 0, 0 ) ]
+}
+tracks/11/type = "value"
+tracks/11/path = NodePath("DeathAnimationPlayer/Part4/Sprite:self_modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0.392157, 0, 0, 1 ), Color( 0.392157, 0, 0, 0 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=5]
+
 [node name="Archer" type="KinematicBody2D"]
-position = Vector2( -1.01074, 4.84335 )
-scale = Vector2( 1, 0.979279 )
 collision/safe_margin = 0.001
 script = ExtResource( 1 )
 
@@ -34,8 +181,75 @@ modulate = Color( 0, 0, 0, 1 )
 shape = SubResource( 3 )
 
 [node name="Sprite" type="Sprite" parent="."]
-self_modulate = Color( 0.384314, 0, 0, 1 )
+self_modulate = Color( 0.392157, 0, 0, 1 )
 rotation = 0.00620465
-scale = Vector2( 1, 1 )
 texture = ExtResource( 7 )
+
+[node name="DeathAnimationPlayer" type="AnimationPlayer" parent="."]
+anims/ArchersDeath = SubResource( 4 )
+
+[node name="Part1" type="RigidBody2D" parent="DeathAnimationPlayer"]
+position = Vector2( -15.5796, -16 )
+collision_layer = 2147483648
+collision_mask = 0
+mass = 0.00102041
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathAnimationPlayer/Part1"]
+shape = SubResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="DeathAnimationPlayer/Part1"]
+self_modulate = Color( 0.392157, 0, 0, 1 )
+position = Vector2( -0.33371, 0 )
+texture = ExtResource( 7 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 32, 32 )
+
+[node name="Part2" type="RigidBody2D" parent="DeathAnimationPlayer"]
+position = Vector2( 16, -16 )
+collision_layer = 0
+collision_mask = 0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathAnimationPlayer/Part2"]
+shape = SubResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="DeathAnimationPlayer/Part2"]
+self_modulate = Color( 0.392157, 0, 0, 1 )
+position = Vector2( -0.33371, 0 )
+texture = ExtResource( 7 )
+region_enabled = true
+region_rect = Rect2( 32, 0, 32, 32 )
+
+[node name="Part3" type="RigidBody2D" parent="DeathAnimationPlayer"]
+position = Vector2( -16, 16 )
+collision_layer = 0
+collision_mask = 0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathAnimationPlayer/Part3"]
+shape = SubResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="DeathAnimationPlayer/Part3"]
+self_modulate = Color( 0.392157, 0, 0, 1 )
+position = Vector2( -0.33371, 0 )
+texture = ExtResource( 7 )
+region_enabled = true
+region_rect = Rect2( 0, 32, 32, 32 )
+
+[node name="Part4" type="RigidBody2D" parent="DeathAnimationPlayer"]
+position = Vector2( 16, 16 )
+collision_layer = 0
+collision_mask = 0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathAnimationPlayer/Part4"]
+shape = SubResource( 5 )
+
+[node name="Sprite" type="Sprite" parent="DeathAnimationPlayer/Part4"]
+self_modulate = Color( 0.392157, 0, 0, 1 )
+position = Vector2( -0.33371, 0 )
+texture = ExtResource( 7 )
+region_enabled = true
+region_rect = Rect2( 32, 32, 32, 32 )
 [connection signal="body_entered" from="Vision" to="." method="_on_Vision_body_entered"]
