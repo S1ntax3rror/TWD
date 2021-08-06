@@ -1,4 +1,5 @@
 # Idle.gd
+# Idle.gd
 extends State
 
 #Set speed to 0

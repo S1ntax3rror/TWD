@@ -10,7 +10,7 @@ func update(_delta: float) -> void:
 	var input_direction_y: float = (
 		Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
 	)
-	
+
 	#calc direcion
 	if is_equal_approx(input_direction_x, 0.0) and not is_equal_approx(input_direction_y, 0.0):
 		owner.direction.x = 0
@@ -25,12 +25,12 @@ func update(_delta: float) -> void:
 		owner.direction.y = -1
 	elif input_direction_y > 0:
 		owner.direction.y = 1
-	
+
 	#calc true speed and move player
 	owner.velocity.x = owner.speed * input_direction_x
 	owner.velocity.y = owner.speed * input_direction_y
 	owner.velocity = owner.move_and_slide(owner.velocity, Vector2(0,0))
-	
+
 	#Play correct animation
 	if owner.direction.x > 0:
 		owner.animator.play("Run_Right")
@@ -39,23 +39,23 @@ func update(_delta: float) -> void:
 		owner.animator.play("Run_Left")
 		owner.current_animation = "Run_Left"
 	elif owner.direction.y > 0 or owner.direction.y < 0:
-		
+
 		if owner.current_animation == "Idle_Left":
 			owner.animator.play("Run_Left")
 			owner.current_animation = "Run_Left"
 		else:
 			owner.animator.play("Run_Right")
 			owner.current_animation = "Run_Right"
-			
-	
+
+
 	#check if Transition is needed
 	if is_equal_approx(input_direction_x, 0.0) and is_equal_approx(input_direction_y, 0.0):
 		state_machine.transition_to("Idle")
 		print("TranToIdle")
-		
+
 	if Input.is_action_just_pressed("Dash"):
 		state_machine.transition_to("Dash")
 		print("TranToDash")
-	
+
 	if Input.is_action_just_pressed("Attack"):
 		state_machine.transition_to("Attack")

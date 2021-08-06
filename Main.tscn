@@ -14,3 +14,4 @@ script = ExtResource( 1 )
 position = Vector2( -1.01074, 4.84335 )
 
 [node name="Archer" parent="." instance=ExtResource( 4 )]
+collision_mask = 14

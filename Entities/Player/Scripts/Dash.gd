@@ -1,7 +1,7 @@
+#Dash.gd
 extends State
 
-
-onready var timer = $Timer
+onready var timer = $DashCooldown
 
 #configure initial variables and start timer
 func enter(_msg := {}) -> void:
