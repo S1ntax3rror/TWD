@@ -1,9 +1,8 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://World/Dungeon/tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://Entities/Player/TestEnvironment.gd" type="Script" id=2]
 [ext_resource path="res://Entities/Player/Player.tscn" type="PackedScene" id=3]
-[ext_resource path="res://Entities/Enemies/EnemieArcher/Archer.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Entities/Enemies/EnemieArcher/EnemyArcher.tscn" type="PackedScene" id=5]
 
 [node name="TestEnvironment" type="Node2D"]
@@ -18,7 +17,7 @@ tile_data = PoolIntArray( -65541, 0, 262150, -65540, 0, 262152, -65539, 0, 26215
 [node name="EnemyArcher" parent="." instance=ExtResource( 5 )]
 position = Vector2( 173.804, 223.248 )
 
-[node name="Archer" parent="." instance=ExtResource( 4 )]
+[node name="Archer" parent="." instance=ExtResource( 5 )]
 position = Vector2( 309.545, 161.782 )
 
 [node name="player" parent="." instance=ExtResource( 3 )]

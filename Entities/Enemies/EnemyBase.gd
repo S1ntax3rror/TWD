@@ -11,32 +11,19 @@ onready var hurt_box = $HurtBox
 
 const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
 
+var _rng := RandomNumberGenerator.new()
+
 export var speed = 200
 export var bullet_speed = 2000
+export var hp_max: int = 100 setget set_max_hp, get_hp_max
+export var ranged_attack_cooldown = 0.2
+export var melee_attack_cooldown = 0.05
 
-var _rng := RandomNumberGenerator.new()
-var hp_max: int = 100 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
 var size = 64
 var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
 var state = "idle"
-
-
-func _ready():
-	pass
-
-
-func _physics_process(_delta):
-	if state == "idle":
-		pass
-	elif state == "run":
-		move(velocity)
-	elif state == "attack":
-		pass
-	
-	if hp <= 0:
-		death()
 
 
 func set_hp(variable):
@@ -49,13 +36,14 @@ func set_hp(variable):
 func set_max_hp(variable):
 	hp_max = max(variable, 0)
 	emit_signal("hp_max_changed", hp_max)
-	self.hp = hp
 
 
 func get_hp():
 	return hp
 
 
+func get_hp_max():
+	return hp_max
 func move(velocity: Vector2):
 	velocity = move_and_slide(velocity)
 
