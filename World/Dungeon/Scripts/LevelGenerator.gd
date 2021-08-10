@@ -250,9 +250,10 @@ func _copy_room(offset: Vector2, type: int) -> void:
 	var data: Dictionary = _rooms.get_room_data(type)
 	
 	for object in data.objects:
-		var new_object: Node2D = object.duplicate()
-		new_object.position += world_offset
-		level.add_child(new_object)
+		print(object)
+		object = object.duplicate()
+		object.position += world_offset
+		level.add_child(object)
 	
 	for d in data.tilemap:
 		level.set_cellv(map_offset + d.offset, d.cell)

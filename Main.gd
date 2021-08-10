@@ -1,7 +1,7 @@
 extends Node2D
 
 onready var player = $player
-onready var level_gen = $LevelGenerator
+onready var level_gen = $Navigation2D/LevelGenerator
 
 func _ready():
 	var startpos = level_gen._state.start_offset

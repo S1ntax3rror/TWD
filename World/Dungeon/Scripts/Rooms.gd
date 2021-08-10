@@ -25,16 +25,16 @@ func _notification(what: int) -> void:
 		room_size = room.get_used_rect().size
 		cell_size = room.cell_size
 
-#Get Childs of Type, Choose a random Child(=room), return room data
+#Get Childs of Type, Choose a random Child(=room)
 func get_room_data(type: int) -> Dictionary:
 	var group: Node2D = get_child(type)
 	var index := _rng.randi_range(0, group.get_child_count() - 1)
 	var room: TileMap = group.get_child(index)
 	var data := {"objects": [], "tilemap": []}
-	
+	#get all objects inside room
 	for object in room.get_children():
 		data.objects.push_back(object)
-
+	#get all cells of the Tilemap
 	for v in room.get_used_cells():
 		var mapping: Dictionary = CELL_MAP[room.get_cellv(v)]
 		if _rng.randf() > mapping.chance:

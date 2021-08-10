@@ -1,17 +1,21 @@
 class_name EnemyBase
 extends KinematicBody2D
 
-onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
-onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 onready var sprite = $Sprite
 onready var coll_shape = $CollisionShape2D
 onready var animation_player = $AnimationPlayer
 onready var hit_box = $HurtBox
 onready var hurt_box = $HurtBox
+onready var line_of_sight = $LineOfSight
 
+onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
+onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
 
 var _rng := RandomNumberGenerator.new()
+var path: Array = [] 
+var level_navigaition: Navigation2D = null
+var player = null
 
 export var speed = 200
 export var bullet_speed = 2000
@@ -24,6 +28,37 @@ var size = 64
 var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
 var state = "idle"
+var player_spotted = false
+
+
+func _ready():
+	yield(get_tree(), "idle_frame")
+	var tree = get_tree()
+	if tree.has_group("LevelNavigation"):
+		level_navigaition = tree.get_nodes_in_group("LevelNavigation")[0]
+	if tree.has_group("Player"):
+		player = tree.get_nodes_in_group("Player")[0]
+
+
+func navigate(): #define next position to go to
+	if path.size() > 0:
+		velocity = global_position.direction_to(path[1]) * speed
+		
+		if global_position == path[0]:
+			path.pop_front()
+
+
+func generate_path():
+	if level_navigaition != null and player != null:
+		path = level_navigaition.get_simple_path(global_position, player.global_position, false)
+
+
+func check_player_in_range() -> bool:
+	var collider = line_of_sight.get_collider()
+	if collider and collider.is_in_group("Player"):
+		player_spotted = true
+		return true
+	return false
 
 
 func set_hp(variable):
@@ -44,8 +79,7 @@ func get_hp():
 
 func get_hp_max():
 	return hp_max
-func move(velocity: Vector2):
-	velocity = move_and_slide(velocity)
+
 
 #Handles beeing hit
 func handle_hit():
@@ -85,4 +119,4 @@ func spawn_dmg_indicator(damage: int):
 func _on_HurtBox_area_entered(hitbox):
 	var base_dmg = hitbox.damage
 	self.hp -= base_dmg
-	print("dmg taken", hitbox.name)
+	print("dmg taken", "  ", hitbox.name, self.name)
