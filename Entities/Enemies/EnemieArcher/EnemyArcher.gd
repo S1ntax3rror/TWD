@@ -1,9 +1,14 @@
 extends EnemyBase
 
-var player_in_attack_range = false
+
 onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
 onready var attack_cooldown = $AttackCooldown
 
+var player_in_attack_range = false
+
+func _ready():
+	hp = 40
+	hp_max = 40
 func _physics_process(_delta):
 	if player:
 		line_of_sight.look_at(player.global_position)

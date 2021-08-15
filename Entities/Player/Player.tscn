@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=2]
+[gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
 [ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
@@ -8,7 +8,6 @@
 [ext_resource path="res://Entities/Player/Scripts/Dash.gd" type="Script" id=6]
 [ext_resource path="res://Entities/Player/Scripts/Attack.gd" type="Script" id=7]
 [ext_resource path="res://Entities/Player/Scripts/Died.gd" type="Script" id=8]
-[ext_resource path="res://Entities/Effects/Hiteffect.tscn" type="PackedScene" id=9]
 [ext_resource path="res://Entities/Effects/Deatheffect.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=11]
 
@@ -18,7 +17,7 @@ extents = Vector2( 20.1267, 27.9537 )
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 21.3884, 29.2152 )
 
-[sub_resource type="Animation" id=7]
+[sub_resource type="Animation" id=3]
 resource_name = "Death"
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:texture")
@@ -43,35 +42,6 @@ tracks/1/keys = {
 "transitions": PoolRealArray( 1, 1 ),
 "update": 0,
 "values": [ 0.0, 90.0 ]
-}
-
-[sub_resource type="Animation" id=3]
-length = 0.4
-loop = true
-step = 0.08
-tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:region_rect")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/keys = {
-"times": PoolRealArray( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
-"update": 1,
-"values": [ Rect2( 0, 80, 16, 16 ), Rect2( 16, 80, 16, 16 ), Rect2( 32, 80, 16, 16 ), Rect2( 48, 80, 16, 16 ), Rect2( 64, 80, 16, 16 ), Rect2( 80, 80, 16, 16 ) ]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite:flip_h")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
-"update": 1,
-"values": [ true ]
 }
 
 [sub_resource type="Animation" id=4]
@@ -100,10 +70,39 @@ tracks/1/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 1,
-"values": [ false ]
+"values": [ true ]
 }
 
 [sub_resource type="Animation" id=5]
+length = 0.4
+loop = true
+step = 0.08
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 0, 80, 16, 16 ), Rect2( 16, 80, 16, 16 ), Rect2( 32, 80, 16, 16 ), Rect2( 48, 80, 16, 16 ), Rect2( 64, 80, 16, 16 ), Rect2( 80, 80, 16, 16 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+
+[sub_resource type="Animation" id=6]
 length = 0.4
 loop = true
 step = 0.08
@@ -132,7 +131,7 @@ tracks/1/keys = {
 "values": [ true ]
 }
 
-[sub_resource type="Animation" id=6]
+[sub_resource type="Animation" id=7]
 length = 0.4
 loop = true
 step = 0.08
@@ -169,7 +168,6 @@ collision_mask = 5
 collision/safe_margin = 0.001
 script = ExtResource( 3 )
 speed = 500
-EFFECT_HIT = ExtResource( 9 )
 EFFECT_DIED = ExtResource( 10 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -195,11 +193,11 @@ region_rect = Rect2( 0, 80, 16, 16 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "Idle_Left"
-anims/Death = SubResource( 7 )
-anims/Idle_Left = SubResource( 3 )
-anims/Idle_Right = SubResource( 4 )
-anims/Run_Left = SubResource( 5 )
-anims/Run_Right = SubResource( 6 )
+anims/Death = SubResource( 3 )
+anims/Idle_Left = SubResource( 4 )
+anims/Idle_Right = SubResource( 5 )
+anims/Run_Left = SubResource( 6 )
+anims/Run_Right = SubResource( 7 )
 
 [node name="Statemachine" type="Node" parent="."]
 script = ExtResource( 1 )
@@ -226,7 +224,6 @@ wait_time = 0.64
 script = ExtResource( 7 )
 
 [node name="AttackCooldown" type="Timer" parent="Statemachine/Attack"]
-
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
 [connection signal="area_entered" from="PlayerHurtBox" to="." method="_on_PlayerHurtBox_area_entered"]
 [connection signal="timeout" from="Statemachine/Died/DeathAnimationTimer" to="Statemachine/Died" method="_on_DeathAnimationTimer_timeout"]

@@ -16,7 +16,7 @@ export var dash_time = 0.15
 export var bullet_speed = 2000
 export var weapon = "dagger"
 
-export var EFFECT_HIT: PackedScene = null
+export var hit_effect: PackedScene = null
 export var EFFECT_DIED: PackedScene = null
 
 var current_animation = "Run_Right"
@@ -69,9 +69,11 @@ func spawn_dmg_indicator(damage: int):
 func handle_hit(damage):
 	var dmg = damage
 	set_hp(hp-dmg)
-	spawn_effect(EFFECT_HIT)
+	spawn_effect(hit_effect)
 	spawn_dmg_indicator(dmg)
 
 func _on_PlayerHurtBox_area_entered(area):
 	if area.player_or_enemie != "player" and dead == false:
 		set_hp(area.damage)
+		spawn_effect(hit_effect)
+		spawn_dmg_indicator(area.damage)

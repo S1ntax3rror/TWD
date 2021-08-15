@@ -72,8 +72,8 @@ func check_player_in_attack_range() -> bool:
 	return false
 
 
-func set_hp(_dmg):
-	hp = clamp(hp, 0, hp_max)
+func set_hp(dmg):
+	hp = clamp(hp-dmg, 0, hp_max)
 	if hp == 0:
 		state = "died"
 
@@ -116,7 +116,7 @@ func spawn_dmg_indicator(damage: int):
 func _on_EnemyHurtBox_area_entered(area):
 	if area.player_or_enemie != self.name:
 		var base_dmg = area.damage
-		self.hp -= base_dmg
+		set_hp(base_dmg)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(base_dmg)
 		print("dmg taken", "  ", area.name, self.name)
