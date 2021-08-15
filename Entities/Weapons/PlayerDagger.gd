@@ -1,6 +1,7 @@
 extends "res://resources/HitBox.gd"
 
 export var speed = 2000
+var player_or_enemie = "player"
 
 func _physics_process(delta):
 	var direction = Vector2.RIGHT.rotated(rotation)
@@ -16,5 +17,5 @@ func _on_VisibilityNotifier2D_screen_exited():
 
 
 func _on_PlayerDagger_body_entered(body):
-	if body.name != "player":
+	if body.name != player_or_enemie:
 		queue_free()

@@ -7,9 +7,7 @@ signal died()
 
 onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
 onready var animator = $AnimationPlayer
-onready var hit_box = $HurtBox
-onready var hurt_box = $HurtBox
-
+onready var hurt_box = $PlayerHurtBox
 const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
 
 export var speed = 250
@@ -27,6 +25,7 @@ var direction = Vector2(0,0)
 var size:int  = 64
 var hp_max: int = 100 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
+var dead = false
 
 func _ready():
 	pass
@@ -36,9 +35,10 @@ func _physics_process(_delta):
 	pass
 
 
-func set_hp(variable):
-	hp = clamp(variable, 0, hp_max)
+func set_hp(dmg):
+	hp = clamp(hp-dmg, 0, hp_max)
 	emit_signal("hp_changed", hp)
+	print(hp, "  ", dmg)
 	if hp == 0:
 		emit_signal("died")
 
@@ -66,9 +66,12 @@ func spawn_dmg_indicator(damage: int):
 	if indicator:
 		indicator.label.text = str(damage)
 
-#unc handle_hit():
-#	var dmg = 20
-#	hp -= dmg
-#	spawn_effect(EFFECT_HIT)
-#	spawn_dmg_indicator(dmg)
-#	print("bad")
+func handle_hit(damage):
+	var dmg = damage
+	set_hp(hp-dmg)
+	spawn_effect(EFFECT_HIT)
+	spawn_dmg_indicator(dmg)
+
+func _on_PlayerHurtBox_area_entered(area):
+	if area.player_or_enemie != "player" and dead == false:
+		set_hp(area.damage)

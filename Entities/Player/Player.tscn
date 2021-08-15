@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=19 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
 [ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
@@ -11,18 +11,41 @@
 [ext_resource path="res://Entities/Effects/Hiteffect.tscn" type="PackedScene" id=9]
 [ext_resource path="res://Entities/Effects/Deatheffect.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=11]
-[ext_resource path="res://resources/HitBox.tscn" type="PackedScene" id=12]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 20.1267, 27.9537 )
 
 [sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 21.3884, 29.6356 )
-
-[sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 21.3884, 29.2152 )
 
-[sub_resource type="Animation" id=4]
+[sub_resource type="Animation" id=7]
+resource_name = "Death"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray(  ),
+"transitions": PoolRealArray(  ),
+"update": 1,
+"values": [  ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 90.0 ]
+}
+
+[sub_resource type="Animation" id=3]
 length = 0.4
 loop = true
 step = 0.08
@@ -51,7 +74,7 @@ tracks/1/keys = {
 "values": [ true ]
 }
 
-[sub_resource type="Animation" id=5]
+[sub_resource type="Animation" id=4]
 length = 0.4
 loop = true
 step = 0.08
@@ -80,7 +103,7 @@ tracks/1/keys = {
 "values": [ false ]
 }
 
-[sub_resource type="Animation" id=6]
+[sub_resource type="Animation" id=5]
 length = 0.4
 loop = true
 step = 0.08
@@ -109,7 +132,7 @@ tracks/1/keys = {
 "values": [ true ]
 }
 
-[sub_resource type="Animation" id=7]
+[sub_resource type="Animation" id=6]
 length = 0.4
 loop = true
 step = 0.08
@@ -156,21 +179,12 @@ smoothing_enabled = true
 [node name="CollisionShape" type="CollisionShape2D" parent="."]
 shape = SubResource( 1 )
 
-[node name="HitBox" parent="." instance=ExtResource( 12 )]
-visible = false
-collision_layer = 2
-collision_mask = 2147483652
-
-[node name="CollisionShape2D" parent="HitBox" index="0"]
-shape = SubResource( 2 )
-
-[node name="HurtBox" parent="." instance=ExtResource( 11 )]
+[node name="PlayerHurtBox" parent="." instance=ExtResource( 11 )]
 collision_layer = 2
 collision_mask = 12
 
-[node name="CollisionShape2D" parent="HurtBox" index="0"]
-visible = false
-shape = SubResource( 3 )
+[node name="CollisionShape2D" parent="PlayerHurtBox" index="0"]
+shape = SubResource( 2 )
 
 [node name="Sprite" type="Sprite" parent="."]
 scale = Vector2( 4, 4 )
@@ -180,10 +194,12 @@ region_enabled = true
 region_rect = Rect2( 0, 80, 16, 16 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/Idle_Left = SubResource( 4 )
-anims/Idle_Right = SubResource( 5 )
-anims/Run_Left = SubResource( 6 )
-anims/Run_Right = SubResource( 7 )
+autoplay = "Idle_Left"
+anims/Death = SubResource( 7 )
+anims/Idle_Left = SubResource( 3 )
+anims/Idle_Right = SubResource( 4 )
+anims/Run_Left = SubResource( 5 )
+anims/Run_Right = SubResource( 6 )
 
 [node name="Statemachine" type="Node" parent="."]
 script = ExtResource( 1 )
@@ -194,6 +210,8 @@ script = ExtResource( 4 )
 
 [node name="Died" type="Node" parent="Statemachine"]
 script = ExtResource( 8 )
+
+[node name="DeathAnimationTimer" type="Timer" parent="Statemachine/Died"]
 
 [node name="Run" type="Node" parent="Statemachine"]
 script = ExtResource( 5 )
@@ -208,8 +226,10 @@ wait_time = 0.64
 script = ExtResource( 7 )
 
 [node name="AttackCooldown" type="Timer" parent="Statemachine/Attack"]
+
+[connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
+[connection signal="area_entered" from="PlayerHurtBox" to="." method="_on_PlayerHurtBox_area_entered"]
+[connection signal="timeout" from="Statemachine/Died/DeathAnimationTimer" to="Statemachine/Died" method="_on_DeathAnimationTimer_timeout"]
 [connection signal="timeout" from="Statemachine/Dash/DashCooldown" to="Statemachine/Dash" method="_on_Timer_timeout"]
 
-[editable path="HitBox"]
-
-[editable path="HurtBox"]
+[editable path="PlayerHurtBox"]

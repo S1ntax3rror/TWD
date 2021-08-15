@@ -22,7 +22,6 @@ func update(_delta: float) -> void:
 func fire(weapon: String):
 	#spawn bullet
 	if weapon == "dagger":
-		print("good")
 		var dagger = owner.dagger.instance()
 		get_tree().current_scene.add_child(dagger)
 		dagger.global_position = owner.global_position

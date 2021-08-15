@@ -4,8 +4,7 @@ extends KinematicBody2D
 onready var sprite = $Sprite
 onready var coll_shape = $CollisionShape2D
 onready var animation_player = $AnimationPlayer
-onready var hit_box = $HurtBox
-onready var hurt_box = $HurtBox
+onready var hurt_box = $EnemyHurtBox
 onready var line_of_sight = $LineOfSight
 
 onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
@@ -16,6 +15,7 @@ var _rng := RandomNumberGenerator.new()
 var path: Array = [] 
 var level_navigaition: Navigation2D = null
 var player = null
+var player_dead = false
 
 export var speed = 200
 export var bullet_speed = 2000
@@ -23,16 +23,19 @@ export var hp_max: int = 100 setget set_max_hp, get_hp_max
 export var ranged_attack_cooldown = 0.2
 export var melee_attack_cooldown = 0.05
 
+var visibility_range = 150
+var attack_range = 300
 var hp: int = hp_max setget set_hp, get_hp
 var size = 64
 var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
 var state = "idle"
 var player_spotted = false
-
+var bullet_name = null
 
 func _ready():
 	yield(get_tree(), "idle_frame")
+	line_of_sight.set_cast_to(Vector2(visibility_range, 0))
 	var tree = get_tree()
 	if tree.has_group("LevelNavigation"):
 		level_navigaition = tree.get_nodes_in_group("LevelNavigation")[0]
@@ -60,17 +63,23 @@ func check_player_in_range() -> bool:
 		return true
 	return false
 
+func check_player_in_attack_range() -> bool:
+	var collider = line_of_sight.get_collider()
+	if collider and collider.is_in_group("Player"):
+		var collision_point = player.global_position
+		if collision_point.distance_to(global_position) <= attack_range:
+			return true
+	return false
 
-func set_hp(variable):
-	hp = clamp(variable, 0, hp_max)
-	emit_signal("hp_changed", hp)
+
+func set_hp(_dmg):
+	hp = clamp(hp, 0, hp_max)
 	if hp == 0:
-		emit_signal("died")
+		state = "died"
 
 
 func set_max_hp(variable):
 	hp_max = max(variable, 0)
-	emit_signal("hp_max_changed", hp_max)
 
 
 func get_hp():
@@ -79,14 +88,6 @@ func get_hp():
 
 func get_hp_max():
 	return hp_max
-
-
-#Handles beeing hit
-func handle_hit():
-	var dmg = 20
-	hp -= dmg
-	spawn_effect(hit_effect)
-	spawn_dmg_indicator(dmg)
 
 
 #Handles enemie death
@@ -104,10 +105,6 @@ func spawn_effect(EFFECT: PackedScene, effect_position: Vector2 = global_positio
 		effect.global_position = effect_position
 		return effect
 
-#activates enemie if player is close enough
-func _on_Vision_body_entered(body):
-	if body.name == "player":
-		state = "run"
 
 #Shows damage taken
 func spawn_dmg_indicator(damage: int):
@@ -116,7 +113,10 @@ func spawn_dmg_indicator(damage: int):
 		indicator.label.text = str(damage)
 
 
-func _on_HurtBox_area_entered(hitbox):
-	var base_dmg = hitbox.damage
-	self.hp -= base_dmg
-	print("dmg taken", "  ", hitbox.name, self.name)
+func _on_EnemyHurtBox_area_entered(area):
+	if area.player_or_enemie != self.name:
+		var base_dmg = area.damage
+		self.hp -= base_dmg
+		spawn_effect(hit_effect)
+		spawn_dmg_indicator(base_dmg)
+		print("dmg taken", "  ", area.name, self.name)
