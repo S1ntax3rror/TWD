@@ -52,8 +52,8 @@ anims/Fly = SubResource( 3 )
 
 [node name="Sprite" parent="." index="3"]
 texture = ExtResource( 2 )
-vframes = 9
 hframes = 28
+vframes = 9
 
 [node name="LineOfSight" parent="." index="4"]
 enabled = true

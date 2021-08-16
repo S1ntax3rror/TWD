@@ -27,6 +27,7 @@ var hp_max: int = 100 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
 var dead = false
 
+
 func _ready():
 	pass
 
@@ -35,11 +36,12 @@ func _physics_process(_delta):
 	pass
 
 
-func set_hp(dmg):
-	hp = clamp(hp-dmg, 0, hp_max)
+func set_hp(variable):
+	hp = clamp(variable, 0, hp_max)
 	emit_signal("hp_changed", hp)
-	print(hp, "  ", dmg)
+	print("hp: ", hp, "  dmg: ", variable)
 	if hp == 0:
+		print("emmit died")
 		emit_signal("died")
 
 
@@ -61,19 +63,15 @@ func spawn_effect(EFFECT: PackedScene, effect_position: Vector2 = global_positio
 		effect.global_position = effect_position
 		return effect
 
+
 func spawn_dmg_indicator(damage: int):
 	var indicator = spawn_effect(DAMAGE_INDICATOR)
 	if indicator:
 		indicator.label.text = str(damage)
 
-func handle_hit(damage):
-	var dmg = damage
-	set_hp(hp-dmg)
-	spawn_effect(hit_effect)
-	spawn_dmg_indicator(dmg)
 
 func _on_PlayerHurtBox_area_entered(area):
 	if area.player_or_enemie != "player" and dead == false:
-		set_hp(area.damage)
+		set_hp(hp-area.damage)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(area.damage)

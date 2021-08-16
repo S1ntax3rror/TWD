@@ -9,14 +9,18 @@ var player_in_attack_range = false
 func _ready():
 	hp = 40
 	hp_max = 40
+
+
 func _physics_process(_delta):
 	if player:
 		line_of_sight.look_at(player.global_position)
 		player_spotted = check_player_in_range()
 
 	if state == "idle":
-		if player_spotted == true and player_dead == false:
-			state = "run"
+		if player:
+			player_dead = player.dead
+			if player_spotted == true and player_dead == false:
+				state = "run"
 
 	elif state == "run":
 		#navigate enemy
@@ -54,6 +58,7 @@ func _physics_process(_delta):
 func move():
 	velocity = move_and_slide(velocity)
 
+
 func fire():
 	#create bullet
 	var bullet = dagger.instance()
@@ -65,5 +70,3 @@ func fire():
 	bullet.global_position = global_position
 	var dagger_rotation = bullet.global_position.direction_to(player.global_position).angle()
 	bullet.rotation = dagger_rotation
-
-

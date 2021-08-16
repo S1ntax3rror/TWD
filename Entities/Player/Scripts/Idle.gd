@@ -24,5 +24,6 @@ func update(_delta: float) -> void:
 		print("TranToDash")
 	if Input.is_action_just_pressed("Attack"):
 		state_machine.transition_to("Attack")
-	if owner.dead:
+	if owner.dead == true:
 		state_machine.transition_to("Died")
+		print("TransitionToDead")
