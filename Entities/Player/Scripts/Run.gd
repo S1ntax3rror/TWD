@@ -60,5 +60,8 @@ func update(_delta: float) -> void:
 	if Input.is_action_just_pressed("Attack"):
 		state_machine.transition_to("Attack")
 	
+	if Input.is_action_just_pressed("switch_weapon"):
+		state_machine.transition_to("SwitchWeapon")
+
 	if owner.dead == true:
 		state_machine.transition_to("Died")

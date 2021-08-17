@@ -6,7 +6,7 @@ onready var coll_shape = $CollisionShape2D
 onready var animation_player = $AnimationPlayer
 onready var hurt_box = $EnemyHurtBox
 onready var line_of_sight = $LineOfSight
-
+onready var health_bar = $HealthBar
 onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
 onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
@@ -19,13 +19,13 @@ var player_dead = false
 
 export var speed = 200
 export var bullet_speed = 2000
-export var hp_max: int = 100 setget set_max_hp, get_hp_max
+export var hp_max: float = 100 setget set_max_hp, get_hp_max
 export var ranged_attack_cooldown = 0.2
 export var melee_attack_cooldown = 0.05
 
 var visibility_range = 150
 var attack_range = 300
-var hp: int = hp_max setget set_hp, get_hp
+var hp: float = hp_max setget set_hp, get_hp
 var size = 64
 var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
@@ -76,6 +76,9 @@ func set_hp(dmg):
 	hp = clamp(hp-dmg, 0, hp_max)
 	if hp == 0:
 		state = "died"
+	if hp != hp_max:
+		health_bar.animate_hp_change(hp)
+		health_bar.show()
 
 
 func set_max_hp(variable):

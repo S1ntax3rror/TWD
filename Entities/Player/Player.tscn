@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=2]
+[gd_scene load_steps=20 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
 [ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
@@ -8,8 +8,10 @@
 [ext_resource path="res://Entities/Player/Scripts/Dash.gd" type="Script" id=6]
 [ext_resource path="res://Entities/Player/Scripts/Attack.gd" type="Script" id=7]
 [ext_resource path="res://Entities/Player/Scripts/Died.gd" type="Script" id=8]
+[ext_resource path="res://UI/HealthBar.tscn" type="PackedScene" id=9]
 [ext_resource path="res://Entities/Effects/Deatheffect.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=11]
+[ext_resource path="res://Entities/Player/SwitchWeapon.gd" type="Script" id=12]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 20.1267, 27.9537 )
@@ -247,6 +249,13 @@ anims/Idle_Right = SubResource( 5 )
 anims/Run_Left = SubResource( 6 )
 anims/Run_Right = SubResource( 7 )
 
+[node name="HealthBar" parent="." instance=ExtResource( 9 )]
+margin_left = -33.1641
+margin_top = -61.9242
+margin_right = 6.83589
+margin_bottom = -21.9242
+rect_scale = Vector2( 2, 1 )
+
 [node name="Statemachine" type="Node" parent="."]
 script = ExtResource( 1 )
 initial_state = NodePath("Idle")
@@ -274,6 +283,8 @@ script = ExtResource( 7 )
 
 [node name="AttackCooldown" type="Timer" parent="Statemachine/Attack"]
 
+[node name="SwitchWeapon" type="Node" parent="Statemachine"]
+script = ExtResource( 12 )
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
 [connection signal="area_entered" from="PlayerHurtBox" to="." method="_on_PlayerHurtBox_area_entered"]
 [connection signal="timeout" from="Statemachine/Died/DeathAnimationTimer" to="Statemachine/Died" method="_on_DeathAnimationTimer_timeout"]

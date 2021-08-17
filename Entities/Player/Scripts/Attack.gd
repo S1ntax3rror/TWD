@@ -19,22 +19,25 @@ func update(_delta: float) -> void:
 		state_machine.transition_to("Idle")
 
 
-func fire(weapon: String):
+func fire(weapon_name: String):
 	#spawn bullet
-	if weapon == "dagger":
-		var dagger = owner.dagger.instance()
-		var dagger_rotation = 0
-		get_tree().current_scene.add_child(dagger)
-		dagger.global_position = owner.global_position
-		if Input.is_action_pressed("attack_left"):
-			dagger_rotation = Vector2.LEFT.angle()
-		elif Input.is_action_pressed("attack_right"):
-			dagger_rotation = Vector2.RIGHT.angle()
-		elif Input.is_action_pressed("attack_up"):
-			dagger_rotation = Vector2.UP.angle()
-		elif Input.is_action_pressed("attack_down"):
-			dagger_rotation = Vector2.DOWN.angle()
-		else:
-			dagger_rotation = dagger.global_position.direction_to(owner.get_global_mouse_position()).angle()
-		dagger.rotation = dagger_rotation
+	var weapon = null
+	if weapon_name == "blaster":
+		weapon = owner.blaster.instance()
+	else:
+		 weapon = owner.dagger.instance()
+	var dagger_rotation = 0
+	get_tree().current_scene.add_child(weapon)
+	weapon.global_position = owner.global_position
+	if Input.is_action_pressed("attack_left"):
+		dagger_rotation = Vector2.LEFT.angle()
+	elif Input.is_action_pressed("attack_right"):
+		dagger_rotation = Vector2.RIGHT.angle()
+	elif Input.is_action_pressed("attack_up"):
+		dagger_rotation = Vector2.UP.angle()
+	elif Input.is_action_pressed("attack_down"):
+		dagger_rotation = Vector2.DOWN.angle()
+	else:
+		dagger_rotation = weapon.global_position.direction_to(owner.get_global_mouse_position()).angle()
+		weapon.rotation = dagger_rotation
 

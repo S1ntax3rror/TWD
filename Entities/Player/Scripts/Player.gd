@@ -6,9 +6,11 @@ signal hp_max_changed(new_hp_max)
 signal died()
 
 onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
+onready var blaster = preload("res://Entities/Weapons/Blaster.tscn")
+const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
 onready var animator = $AnimationPlayer
 onready var hurt_box = $PlayerHurtBox
-const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
+onready var health_bar = $HealthBar
 
 export var speed = 250
 export var dash_range = 2000
@@ -43,6 +45,9 @@ func set_hp(variable):
 	if hp == 0:
 		print("emmit died")
 		emit_signal("died")
+	if hp != hp_max:
+		health_bar.animate_hp_change(hp)
+		health_bar.show()
 
 
 func set_max_hp(variable):

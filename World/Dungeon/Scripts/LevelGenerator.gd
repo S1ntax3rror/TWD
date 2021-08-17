@@ -80,7 +80,6 @@ func _transition_up() -> void:
 	_update_boss_chamber()
 	_state.random_index = -1
 	_state.offset = _state.start_offset
-	print(_state.start_offset)
 	_state.counter = 0
 
 
@@ -118,9 +117,7 @@ func _update_room_type(dir: String) -> void:
 			if _state.counter > 1:
 				type = _rooms.Type.LRTB
 			_state.path[-1].type = type
-			if _state.counter > 1:
-				print("true value", _state.path[-1].type)
-	
+
 	#reset type
 	type = 0
 	
@@ -233,7 +230,6 @@ func _place_start_room() -> void:
 func _place_path_rooms() -> void:
 	for path in _state.path:
 		yield(timer, "timeout")
-		print(path.type)
 		_copy_room(path.offset, path.type)
 	emit_signal("path_completed")
 
@@ -253,7 +249,6 @@ func _copy_room(offset: Vector2, type: int) -> void:
 	var data: Dictionary = _rooms.get_room_data(type)
 	
 	for object in data.objects:
-		print(object)
 		object = object.duplicate()
 		object.position += world_offset
 		level.add_child(object)

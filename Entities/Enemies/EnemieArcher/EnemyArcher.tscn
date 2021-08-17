@@ -1,8 +1,9 @@
 [gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://Entities/Enemies/EnemyBase.tscn" type="PackedScene" id=1]
-[ext_resource path="res://v1.1 dungeon crawler 16x16 pixel pack/remakes/flyingcreatur_blue_lu_attack.png" type="Texture" id=2]
+[ext_resource path="res://Images/remakes/flyingcreatur_blue_lu_attack.png" type="Texture" id=2]
 [ext_resource path="res://Entities/Enemies/EnemieArcher/EnemyArcher.gd" type="Script" id=3]
+
 
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 6.57581
@@ -60,5 +61,12 @@ enabled = true
 [node name="AttackCooldown" type="Timer" parent="." index="5"]
 wait_time = 0.2
 one_shot = true
+
+[node name="HealthBar" parent="." index="6"]
+margin_left = -7.84216
+margin_top = -15.0169
+margin_right = 32.1578
+margin_bottom = 24.9831
+rect_scale = Vector2( 0.5, 0.25 )
 
 [editable path="EnemyHurtBox"]
