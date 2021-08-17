@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://Entities/Enemies/EnemyBase.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
+[ext_resource path="res://v1.1 dungeon crawler 16x16 pixel pack/remakes/flyingcreatur_blue_lu_attack.png" type="Texture" id=2]
 [ext_resource path="res://Entities/Enemies/EnemieArcher/EnemyArcher.gd" type="Script" id=3]
 
 [sub_resource type="CapsuleShape2D" id=1]
@@ -52,8 +52,7 @@ anims/Fly = SubResource( 3 )
 
 [node name="Sprite" parent="." index="3"]
 texture = ExtResource( 2 )
-hframes = 28
-vframes = 9
+hframes = 4
 
 [node name="LineOfSight" parent="." index="4"]
 enabled = true

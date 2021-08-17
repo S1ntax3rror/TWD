@@ -1,4 +1,4 @@
-#Rooms.gd
+	#Rooms.gd
 extends Node2D
 
 enum Type { Side, LR, LRB, LRT, LRTB, Start, End, Special }

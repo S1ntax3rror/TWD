@@ -7,7 +7,7 @@ const STEP_DOWN := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Ve
 const STEP_UP := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Vector2.UP]
 
 export (PackedScene) var Rooms := preload("res://World/Dungeon/Rooms.tscn")
-export var grid_size := Vector2(20, 20)
+export var grid_size := Vector2(10, 10)
 
 var _rooms: Node2D = null
 var _rng := RandomNumberGenerator.new()
@@ -49,7 +49,7 @@ func _generate_level() -> void:
 		_update_next_position("down")
 		_update_counter("down")
 	_transition_up()
-	while _state.offset.y > 0:
+	while _state.offset.y >= 0:
 		_update_room_type("up")
 		_update_next_position("up")
 		_update_counter("up")
@@ -63,14 +63,14 @@ func _generate_level() -> void:
 func _reset() -> void:
 	level.clear()
 	_state = {
-		"potential_boss": [],
-		"start_offset": Vector2.ZERO,
-		"random_index": -1,
-		"offset": Vector2.ZERO,
-		"delta": Vector2.ZERO,
-		"counter": 0,
-		"path": [],
-		"empty_cells": {}
+		"potential_boss": [], # potential positions of bossroom
+		"start_offset": Vector2.ZERO, # position of start_room
+		"random_index": -1, # Random index to pick a direction from the STEP constant array from last lesson
+		"offset": Vector2.ZERO, # Current position on the grid
+		"delta": Vector2.ZERO, # the direction towards which to move on the next step
+		"counter": 0, # The number of times the walker moved down without interruption
+		"path": [], # The level's unobstructed path
+		"empty_cells": {} # Coordinates of the cells we haven't populated yet
 	}
 	for x in range(grid_size.x):
 		for y in range(grid_size.y):
@@ -97,32 +97,34 @@ func _update_start_position() -> void:
 
 
 func _update_room_type(dir: String) -> void:
+	#Update prev room if needed
+	var type: int = 0
 	if not _state.path.empty() and dir == "down":
 		var last: Dictionary = _state.path.back()
 
 		if last.type in _rooms.BOTTOM_CLOSED and _state.delta.is_equal_approx(Vector2.DOWN):
 			var index := _rng.randi_range(0, _rooms.BOTTOM_OPENED.size() - 1)
-			var type: int = (
-				_rooms.BOTTOM_OPENED[index]
-				if _state.counter < 2
-				else _rooms.Type.LRTB
-			)
+			type = _rooms.BOTTOM_OPENED[index]
+			if _state.counter > 1:
+				type = _rooms.Type.LRTB
 			_state.path[-1].type = type
 	
 	elif not _state.path.empty() and dir == "up":
 		var last: Dictionary = _state.path.back()
 		
-		if last.type in _rooms.TOP_CLOSED and _state.delta.is_equal_approx(Vector2.DOWN):
+		if last.type in _rooms.TOP_CLOSED and _state.delta.is_equal_approx(Vector2.UP):
 			var index := _rng.randi_range(0, _rooms.TOP_OPENED.size() - 1)
-			var type: int = (
-				_rooms.TOP_OPENED[index]
-				if _state.counter < 2
-				else _rooms.Type.LRTB
-			)
+			type = _rooms.TOP_OPENED[index]
+			if _state.counter > 1:
+				type = _rooms.Type.LRTB
 			_state.path[-1].type = type
+			if _state.counter > 1:
+				print("true value", _state.path[-1].type)
 	
+	#reset type
+	type = 0
 	
-	var type : int = 0
+	#set next roomtype
 	if _state.delta.is_equal_approx(Vector2.DOWN):
 		type = _rooms.Type.LRT
 	elif _state.delta.is_equal_approx(Vector2.UP):
@@ -231,6 +233,7 @@ func _place_start_room() -> void:
 func _place_path_rooms() -> void:
 	for path in _state.path:
 		yield(timer, "timeout")
+		print(path.type)
 		_copy_room(path.offset, path.type)
 	emit_signal("path_completed")
 

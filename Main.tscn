@@ -14,4 +14,3 @@ script = ExtResource( 1 )
 [node name="LevelGenerator" parent="Navigation2D" instance=ExtResource( 3 )]
 
 [node name="player" parent="." instance=ExtResource( 2 )]
-position = Vector2( -1.01074, 4.84335 )
