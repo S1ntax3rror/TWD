@@ -4,7 +4,6 @@
 [ext_resource path="res://Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/weapon_sword_1.png" type="Texture" id=2]
 [ext_resource path="res://Entities/Weapons/PlayerDagger.gd" type="Script" id=3]
 
-
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 7.88625, 3.43606 )
 
@@ -28,5 +27,9 @@ texture = ExtResource( 2 )
 position = Vector2( -0.222725, -0.445451 )
 scale = Vector2( 0.977728, 0.599096 )
 
+[node name="DeleteTimer" type="Timer" parent="." index="3"]
+
 [connection signal="body_entered" from="." to="." method="_on_PlayerDagger_body_entered"]
+[connection signal="screen_entered" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_entered"]
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]
+[connection signal="timeout" from="DeleteTimer" to="." method="_on_DeleteTimer_timeout"]

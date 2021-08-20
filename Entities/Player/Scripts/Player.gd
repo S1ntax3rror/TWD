@@ -5,12 +5,13 @@ signal hp_changed(new_hp)
 signal hp_max_changed(new_hp_max)
 signal died()
 
+const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
+
 onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
 onready var blaster = preload("res://Entities/Weapons/Blaster.tscn")
-const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
 onready var animator = $AnimationPlayer
 onready var hurt_box = $PlayerHurtBox
-onready var health_bar = $HealthBar
+onready var interface = $CanvasLayer/Interface
 
 export var speed = 250
 export var dash_range = 2000
@@ -28,10 +29,11 @@ var size:int  = 64
 var hp_max: int = 100 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
 var dead = false
+var gold = 100
 
 
 func _ready():
-	pass
+	interface.initialize(hp_max, gold)
 
 
 func _physics_process(_delta):
@@ -41,13 +43,9 @@ func _physics_process(_delta):
 func set_hp(variable):
 	hp = clamp(variable, 0, hp_max)
 	emit_signal("hp_changed", hp)
-	print("hp: ", hp, "  dmg: ", variable)
 	if hp == 0:
-		print("emmit died")
 		emit_signal("died")
-	if hp != hp_max:
-		health_bar.animate_hp_change(hp)
-		health_bar.show()
+	interface.change_hp(hp)
 
 
 func set_max_hp(variable):

@@ -1,5 +1,6 @@
 extends "res://resources/HitBox.gd"
 
+onready var timer = $Timer
 export var speed = 4000
 var player_or_enemie = "player"
 
@@ -16,9 +17,20 @@ func destroy():
 
 
 func _on_VisibilityNotifier2D_screen_exited():
-	queue_free()
+	timer.start()
 
 
 func _on_PlayerDagger_body_entered(body):
 	if body.name != player_or_enemie:
 		queue_free()
+
+
+
+
+func _on_Timer_timeout():
+	queue_free()
+
+
+func _on_VisibilityNotifier2D_screen_entered():
+	timer.stop()
+	

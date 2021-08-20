@@ -32,6 +32,7 @@ var direction = Vector2(0,0)
 var state = "idle"
 var player_spotted = false
 var bullet_name = null
+var worth = 10
 
 func _ready():
 	yield(get_tree(), "idle_frame")
@@ -96,6 +97,9 @@ func get_hp_max():
 #Handles enemie death
 func death():
 	spawn_effect(death_effect)
+	if player:
+		var gold = _rng.randi_range(worth/3*2,worth)
+		player.interface.gold_update(gold)
 	queue_free()
 
 

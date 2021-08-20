@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=21 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
 [ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
@@ -8,10 +8,11 @@
 [ext_resource path="res://Entities/Player/Scripts/Dash.gd" type="Script" id=6]
 [ext_resource path="res://Entities/Player/Scripts/Attack.gd" type="Script" id=7]
 [ext_resource path="res://Entities/Player/Scripts/Died.gd" type="Script" id=8]
-[ext_resource path="res://UI/HealthBar.tscn" type="PackedScene" id=9]
+[ext_resource path="res://UI/Scenes/HealthBar.tscn" type="PackedScene" id=9]
 [ext_resource path="res://Entities/Effects/Deatheffect.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=11]
 [ext_resource path="res://Entities/Player/SwitchWeapon.gd" type="Script" id=12]
+[ext_resource path="res://UI/Scenes/Interface.tscn" type="PackedScene" id=13]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 20.1267, 27.9537 )
@@ -220,6 +221,10 @@ script = ExtResource( 3 )
 speed = 500
 EFFECT_DIED = ExtResource( 10 )
 
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Interface" parent="CanvasLayer" instance=ExtResource( 13 )]
+
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
 smoothing_enabled = true
@@ -285,6 +290,7 @@ script = ExtResource( 7 )
 
 [node name="SwitchWeapon" type="Node" parent="Statemachine"]
 script = ExtResource( 12 )
+
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
 [connection signal="area_entered" from="PlayerHurtBox" to="." method="_on_PlayerHurtBox_area_entered"]
 [connection signal="timeout" from="Statemachine/Died/DeathAnimationTimer" to="Statemachine/Died" method="_on_DeathAnimationTimer_timeout"]

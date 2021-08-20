@@ -30,6 +30,7 @@ func fire(weapon_name: String):
 	get_tree().current_scene.add_child(weapon)
 	weapon.global_position = owner.global_position
 	if Input.is_action_pressed("attack_left"):
+		print("ture")
 		dagger_rotation = Vector2.LEFT.angle()
 	elif Input.is_action_pressed("attack_right"):
 		dagger_rotation = Vector2.RIGHT.angle()
@@ -39,5 +40,5 @@ func fire(weapon_name: String):
 		dagger_rotation = Vector2.DOWN.angle()
 	else:
 		dagger_rotation = weapon.global_position.direction_to(owner.get_global_mouse_position()).angle()
-		weapon.rotation = dagger_rotation
+	weapon.rotation = dagger_rotation
 

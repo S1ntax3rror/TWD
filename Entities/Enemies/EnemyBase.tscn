@@ -2,7 +2,7 @@
 
 [ext_resource path="res://Entities/Enemies/EnemyBase.gd" type="Script" id=1]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=2]
-[ext_resource path="res://UI/HealthBar.tscn" type="PackedScene" id=3]
+[ext_resource path="res://UI/Scenes/HealthBar.tscn" type="PackedScene" id=3]
 
 [node name="EnemyBase" type="KinematicBody2D"]
 collision_layer = 4
@@ -22,6 +22,7 @@ cast_to = Vector2( 70, 0 )
 collision_mask = 2147483651
 
 [node name="HealthBar" parent="." instance=ExtResource( 3 )]
+
 [connection signal="area_entered" from="EnemyHurtBox" to="." method="_on_EnemyHurtBox_area_entered"]
 
 [editable path="EnemyHurtBox"]
