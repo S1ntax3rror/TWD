@@ -7,9 +7,9 @@ var weapon_cooldown: float = 0.2
 
 func update(_delta: float) -> void:
 	
-	if Input.is_action_pressed("Attack"):
+	if Input.is_action_pressed("Attack") or Input.is_action_pressed("attack_down") or Input.is_action_pressed("attack_up") or Input.is_action_pressed("attack_left") or Input.is_action_pressed("attack_right"):
 		fire(owner.weapon)
-
+		print("attack")
 	#Transitions to the correct state
 	if Input.is_action_pressed("move_down") or Input.is_action_pressed("move_up") or Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right"):
 		state_machine.transition_to("Run")
@@ -33,5 +33,7 @@ func fire(weapon_name: String):
 	var horizontal_input_strength = Input.get_action_strength("attack_right") - Input.get_action_strength("attack_left")
 	var vertikal_input_strength = Input.get_action_strength("attack_down") - Input.get_action_strength("attack_up")
 	weapon_rotation = Vector2(horizontal_input_strength, vertikal_input_strength).angle()
+	if Input.is_action_pressed("Attack"):
+		weapon_rotation = weapon.global_position.direction_to(owner.get_global_mouse_position()).angle()
 	weapon.rotation = weapon_rotation
 

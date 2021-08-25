@@ -124,9 +124,7 @@ func spawn_dmg_indicator(damage: int):
 func _on_EnemyHurtBox_area_entered(area):
 	if area.player_or_enemie != self.name:
 		var base_dmg = area.damage
-		print(hp)
 		set_hp(hp-base_dmg)
-		print(base_dmg, hp)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(base_dmg)
 		print("dmg taken", "  ", area.name, self.name)

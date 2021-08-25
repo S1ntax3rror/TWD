@@ -10,8 +10,6 @@ var death_played = false
 
 func _ready():
 	animation_player.play("Idle")
-	set_max_hp(500)
-	hp = 500
 
 
 func _physics_process(delta):
@@ -60,6 +58,7 @@ func protect():
 
 
 func boss_death():
+	health_bar.hide()
 	animation_player.play("death")
 	yield(animation_player, "animation_finished")
 	animation_player.stop()

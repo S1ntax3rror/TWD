@@ -22,7 +22,7 @@ func update(_delta: float) -> void:
 	if Input.is_action_just_pressed("Dash"):
 		state_machine.transition_to("Dash")
 		print("TranToDash")
-	if Input.is_action_just_pressed("Attack"):
+	if Input.is_action_just_pressed("Attack") or Input.is_action_just_pressed("attack_down") or Input.is_action_just_pressed("attack_up") or Input.is_action_just_pressed("attack_left") or Input.is_action_just_pressed("attack_right"):
 		state_machine.transition_to("Attack")
 	if Input.is_action_just_pressed("switch_weapon"):
 		state_machine.transition_to("SwitchWeapon")
