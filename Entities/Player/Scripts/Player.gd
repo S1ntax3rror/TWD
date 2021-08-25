@@ -5,7 +5,7 @@ signal hp_changed(new_hp)
 signal hp_max_changed(new_hp_max)
 signal died()
 
-const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
+const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
 
 onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
 onready var blaster = preload("res://Entities/Weapons/Blaster.tscn")
@@ -43,9 +43,6 @@ func _physics_process(_delta):
 func set_hp(variable):
 	hp = clamp(variable, 0, hp_max)
 	emit_signal("hp_changed", hp)
-	if hp == 0:
-		emit_signal("died")
-	interface.change_hp(hp)
 
 
 func set_max_hp(variable):
@@ -78,3 +75,13 @@ func _on_PlayerHurtBox_area_entered(area):
 		set_hp(hp-area.damage)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(area.damage)
+
+
+func _on_player_hp_changed(new_hp):
+	interface.change_hp(hp)
+	if hp == 0:
+		emit_signal("died")
+
+
+func _on_player_hp_max_changed(new_hp_max):
+	pass # Replace with function body.

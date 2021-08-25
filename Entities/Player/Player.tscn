@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=20 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
 [ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
@@ -8,7 +8,6 @@
 [ext_resource path="res://Entities/Player/Scripts/Dash.gd" type="Script" id=6]
 [ext_resource path="res://Entities/Player/Scripts/Attack.gd" type="Script" id=7]
 [ext_resource path="res://Entities/Player/Scripts/Died.gd" type="Script" id=8]
-[ext_resource path="res://UI/Scenes/HealthBar.tscn" type="PackedScene" id=9]
 [ext_resource path="res://Entities/Effects/Deatheffect.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=11]
 [ext_resource path="res://Entities/Player/SwitchWeapon.gd" type="Script" id=12]
@@ -244,7 +243,7 @@ scale = Vector2( 4, 4 )
 texture = ExtResource( 2 )
 flip_h = true
 region_enabled = true
-region_rect = Rect2( 80, 80, 16, 16 )
+region_rect = Rect2( 0, 80, 16, 16 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "Idle_Left"
@@ -253,13 +252,6 @@ anims/Idle_Left = SubResource( 4 )
 anims/Idle_Right = SubResource( 5 )
 anims/Run_Left = SubResource( 6 )
 anims/Run_Right = SubResource( 7 )
-
-[node name="HealthBar" parent="." instance=ExtResource( 9 )]
-margin_left = -33.1641
-margin_top = -61.9242
-margin_right = 6.83589
-margin_bottom = -21.9242
-rect_scale = Vector2( 2, 1 )
 
 [node name="Statemachine" type="Node" parent="."]
 script = ExtResource( 1 )
@@ -292,6 +284,8 @@ script = ExtResource( 7 )
 script = ExtResource( 12 )
 
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
+[connection signal="hp_changed" from="." to="." method="_on_player_hp_changed"]
+[connection signal="hp_max_changed" from="." to="." method="_on_player_hp_max_changed"]
 [connection signal="area_entered" from="PlayerHurtBox" to="." method="_on_PlayerHurtBox_area_entered"]
 [connection signal="timeout" from="Statemachine/Died/DeathAnimationTimer" to="Statemachine/Died" method="_on_DeathAnimationTimer_timeout"]
 [connection signal="timeout" from="Statemachine/Dash/DashCooldown" to="Statemachine/Dash" method="_on_Timer_timeout"]

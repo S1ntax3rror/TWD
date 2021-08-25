@@ -1,6 +1,9 @@
 class_name EnemyBase
 extends KinematicBody2D
 
+signal hp_changed(new_hp)
+signal hp_max_changed(new_hp_max)
+
 onready var sprite = $Sprite
 onready var coll_shape = $CollisionShape2D
 onready var animation_player = $AnimationPlayer
@@ -9,7 +12,7 @@ onready var line_of_sight = $LineOfSight
 onready var health_bar = $HealthBar
 onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
 onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
-const DAMAGE_INDICATOR = preload("res://UI/DamageIndicator.tscn")
+const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
 
 var _rng := RandomNumberGenerator.new()
 var path: Array = [] 
@@ -23,9 +26,9 @@ export var hp_max: float = 100 setget set_max_hp, get_hp_max
 export var ranged_attack_cooldown = 0.2
 export var melee_attack_cooldown = 0.05
 
-var visibility_range = 150
-var attack_range = 300
-var hp: float = hp_max setget set_hp, get_hp
+export var visibility_range = 150
+export var attack_range = 300
+export var hp: float = hp_max setget set_hp, get_hp
 var size = 64
 var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
@@ -64,6 +67,7 @@ func check_player_in_range() -> bool:
 		return true
 	return false
 
+
 func check_player_in_attack_range() -> bool:
 	var collider = line_of_sight.get_collider()
 	if collider and collider.is_in_group("Player"):
@@ -73,13 +77,10 @@ func check_player_in_attack_range() -> bool:
 	return false
 
 
-func set_hp(dmg):
-	hp = clamp(hp-dmg, 0, hp_max)
-	if hp == 0:
-		state = "died"
-	if hp != hp_max:
-		health_bar.animate_hp_change(hp)
-		health_bar.show()
+func set_hp(setter_hp):
+	hp = clamp(setter_hp, 0, hp_max)
+	emit_signal("hp_changed", hp)
+	
 
 
 func set_max_hp(variable):
@@ -123,7 +124,19 @@ func spawn_dmg_indicator(damage: int):
 func _on_EnemyHurtBox_area_entered(area):
 	if area.player_or_enemie != self.name:
 		var base_dmg = area.damage
-		set_hp(base_dmg)
+		print(hp)
+		set_hp(hp-base_dmg)
+		print(base_dmg, hp)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(base_dmg)
 		print("dmg taken", "  ", area.name, self.name)
+
+
+func _on_EnemyBase_hp_changed(new_hp):
+	if hp == 0:
+		state = "died"
+	if hp != hp_max:
+		if not health_bar.is_visible_in_tree():
+			health_bar.show()
+		health_bar.animate_hp_change(new_hp)
+	

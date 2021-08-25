@@ -62,10 +62,10 @@ wait_time = 0.2
 one_shot = true
 
 [node name="HealthBar" parent="." index="6"]
-margin_left = -7.84216
-margin_top = -15.0169
-margin_right = 32.1578
-margin_bottom = 24.9831
+margin_left = -9.125
+margin_top = -11.75
+margin_right = 26.875
+margin_bottom = 3.25
 rect_scale = Vector2( 0.5, 0.25 )
 
 [editable path="EnemyHurtBox"]

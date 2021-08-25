@@ -5,6 +5,7 @@ onready var timer = $DeathAnimationTimer
 var finished = false
 
 func enter(_msg := {}) -> void:
+	print("diedWorks")
 	owner.spawn_effect(owner.EFFECT_DIED)
 	owner.animator.play("Death")
 	timer.start(1)
@@ -15,6 +16,7 @@ func update(_delta: float) -> void:
 		owner.dead = false
 		owner.set_hp(owner.hp_max)
 		owner.animator.play("Idle_Left")
+		owner.interface.show()
 		state_machine.transition_to("Idle")
 
 

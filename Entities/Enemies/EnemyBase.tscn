@@ -23,6 +23,7 @@ collision_mask = 2147483651
 
 [node name="HealthBar" parent="." instance=ExtResource( 3 )]
 
+[connection signal="hp_changed" from="." to="." method="_on_EnemyBase_hp_changed"]
 [connection signal="area_entered" from="EnemyHurtBox" to="." method="_on_EnemyHurtBox_area_entered"]
 
 [editable path="EnemyHurtBox"]
