@@ -16,20 +16,19 @@ height = 18.5
 radius = 6.5
 height = 18.5
 
-[sub_resource type="CapsuleShape2D" id=4]
+[sub_resource type="CapsuleShape2D" id=7]
 radius = 10.125
 height = 25.0
 
-[sub_resource type="CapsuleShape2D" id=5]
+[sub_resource type="CapsuleShape2D" id=4]
 radius = 6.5
-height = 18.5
+height = 18.482
 
-[sub_resource type="CapsuleShape2D" id=6]
+[sub_resource type="CapsuleShape2D" id=5]
 radius = 7.25
 height = 18.25
 
-[sub_resource type="Animation" id=7]
-resource_name = "Idle_Left"
+[sub_resource type="Animation" id=8]
 loop = true
 step = 0.2
 tracks/0/type = "value"
@@ -57,7 +56,7 @@ tracks/1/keys = {
 "values": [ true ]
 }
 
-[sub_resource type="Animation" id=8]
+[sub_resource type="Animation" id=9]
 loop = true
 step = 0.2
 tracks/0/type = "value"
@@ -193,7 +192,7 @@ tracks/10/keys = {
 "values": [ 0.0 ]
 }
 
-[sub_resource type="Animation" id=9]
+[sub_resource type="Animation" id=10]
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:frame")
 tracks/0/interp = 1
@@ -207,7 +206,7 @@ tracks/0/keys = {
 "values": [ 31, 32, 33, 34, 35, 36, 37 ]
 }
 
-[sub_resource type="Animation" id=10]
+[sub_resource type="Animation" id=11]
 loop = true
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:frame")
@@ -222,7 +221,7 @@ tracks/0/keys = {
 "values": [ 11, 12, 13, 14, 15, 16, 17 ]
 }
 
-[sub_resource type="Animation" id=11]
+[sub_resource type="Animation" id=12]
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:frame")
 tracks/0/interp = 1
@@ -236,7 +235,7 @@ tracks/0/keys = {
 "values": [ 20, 21, 22, 23, 24, 25, 26, 27, 28 ]
 }
 
-[sub_resource type="Animation" id=12]
+[sub_resource type="Animation" id=13]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:frame")
@@ -382,37 +381,36 @@ position = Vector2( 17, 0 )
 shape = SubResource( 3 )
 
 [node name="EnemyHurtBox" parent="." index="3"]
-visible = false
 gravity = 0.0
 
 [node name="CollisionShape2D" parent="EnemyHurtBox" index="0"]
 position = Vector2( 0, -3 )
-shape = SubResource( 4 )
+shape = SubResource( 7 )
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="EnemyHurtBox" index="1"]
 modulate = Color( 0, 0.65098, 0, 1 )
-position = Vector2( -17, 0 )
-shape = SubResource( 5 )
+position = Vector2( -17.1768, -0.265163 )
+shape = SubResource( 4 )
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="EnemyHurtBox" index="2"]
 modulate = Color( 0, 0.65098, 0, 1 )
 position = Vector2( 17, 0 )
-shape = SubResource( 6 )
+shape = SubResource( 5 )
 
 [node name="AnimationPlayer" parent="." index="4"]
 autoplay = "Idle_Right"
-anims/Idle_Left = SubResource( 7 )
-anims/Idle_Right = SubResource( 8 )
-anims/Protect = SubResource( 9 )
-anims/Stunned = SubResource( 10 )
-anims/SwordThrow = SubResource( 11 )
-anims/death = SubResource( 12 )
+anims/Idle_Left = SubResource( 8 )
+anims/Idle_Right = SubResource( 9 )
+anims/Protect = SubResource( 10 )
+anims/Stunned = SubResource( 11 )
+anims/SwordThrow = SubResource( 12 )
+anims/death = SubResource( 13 )
 
 [node name="Sprite" parent="." index="5"]
 texture = ExtResource( 3 )
 flip_h = true
-vframes = 10
 hframes = 10
+vframes = 10
 frame = 1
 
 [node name="LineOfSight" parent="." index="6"]
@@ -436,6 +434,7 @@ autostart = true
 [node name="ActionIndicatorDelay" type="Timer" parent="." index="10"]
 one_shot = true
 autostart = true
+
 [connection signal="timeout" from="StunDelay" to="." method="_on_StunDelay_timeout"]
 [connection signal="timeout" from="StunAttackDelay" to="." method="_on_StunDelay_timeout"]
 [connection signal="timeout" from="ActionIndicatorDelay" to="." method="_on_StunDelay_timeout"]

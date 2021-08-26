@@ -2,7 +2,6 @@ extends "res://resources/HitBox.gd"
 
 onready var timer = $Timer
 export var speed = 4000
-var player_or_enemie = "player"
 
 func _ready():
 	damage = 15

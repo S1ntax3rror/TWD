@@ -4,12 +4,11 @@ onready var StunTimer = $StunDelay
 onready var StunAttackTimer = $StunAttackDelay
 onready var ActionIndicatiorTimer = $ActionIndicatorDelay
 
-
 var actions = ["laser_attack", "stomp", "stun", "spawn", "protect"]
 var death_played = false
 
 func _ready():
-	animation_player.play("Idle")
+	pass
 
 
 func _physics_process(delta):
