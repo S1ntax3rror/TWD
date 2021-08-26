@@ -3,13 +3,16 @@ extends EnemyBase
 onready var StunTimer = $StunDelay
 onready var StunAttackTimer = $StunAttackDelay
 onready var ActionIndicatiorTimer = $ActionIndicatorDelay
-
+onready var Laser_Weapon = $Laser
 
 var actions = ["laser_attack", "stomp", "stun", "spawn", "protect"]
 var death_played = false
 
 func _ready():
 	animation_player.play("Idle")
+	Laser_Weapon.show()
+	Laser_Weapon.set_is_casting(true)
+	Laser_Weapon.cast_beam(Vector2.LEFT)
 
 
 func _physics_process(delta):
@@ -32,7 +35,9 @@ func stunned():
 
 
 func laser_attack():
-	print("laser")
+#	Laser_Weapon.show()
+#	Laser_Weapon.set_is_casting(true)
+	pass
 
 
 func stomp():
