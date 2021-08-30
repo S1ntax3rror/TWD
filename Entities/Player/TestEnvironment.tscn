@@ -27,8 +27,8 @@ position = Vector2( 895.762, 347.881 )
 scale = Vector2( 4, 4 )
 texture = ExtResource( 5 )
 normal_map = ExtResource( 5 )
-vframes = 10
 hframes = 25
+vframes = 10
 
 [node name="Viggi" parent="." instance=ExtResource( 4 )]
 position = Vector2( 276.114, 348.762 )

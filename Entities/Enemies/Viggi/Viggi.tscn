@@ -3,19 +3,19 @@
 [ext_resource path="res://Entities/Enemies/EnemyBase.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Entities/Enemies/Viggi/Viggi.gd" type="Script" id=2]
 [ext_resource path="res://Images/remakes/Boss/Viggi_sheet.png" type="Texture" id=3]
-[ext_resource path="res://Entities/Weapons/Laser.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Entities/Weapons/Laser2.0.tscn" type="PackedScene" id=4]
 
 [sub_resource type="CapsuleShape2D" id=1]
-radius = 9.21898
-height = 25.2453
-
-[sub_resource type="CapsuleShape2D" id=2]
 radius = 6.0
 height = 18.5
 
-[sub_resource type="CapsuleShape2D" id=3]
+[sub_resource type="CapsuleShape2D" id=2]
 radius = 6.5
 height = 18.5
+
+[sub_resource type="CapsuleShape2D" id=3]
+radius = 9.21898
+height = 25.2453
 
 [sub_resource type="CapsuleShape2D" id=4]
 radius = 10.125
@@ -30,7 +30,6 @@ radius = 7.25
 height = 18.25
 
 [sub_resource type="Animation" id=7]
-resource_name = "Idle_Left"
 loop = true
 step = 0.2
 tracks/0/type = "value"
@@ -367,24 +366,22 @@ scale = Vector2( 4, 4 )
 script = ExtResource( 2 )
 hp = 100.0
 
-[node name="CollisionShape2D" parent="." index="0"]
-visible = false
-position = Vector2( 0, -3 )
-shape = SubResource( 1 )
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="1"]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." index="0"]
 visible = false
 position = Vector2( -17, 0 )
-shape = SubResource( 2 )
+shape = SubResource( 1 )
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="." index="2"]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." index="1"]
 visible = false
 position = Vector2( 17, 0 )
+shape = SubResource( 2 )
+
+[node name="CollisionShape2D" parent="." index="2"]
+visible = false
+position = Vector2( 0, -3 )
 shape = SubResource( 3 )
 
-[node name="Laser" parent="." index="3" instance=ExtResource( 4 )]
-
-[node name="EnemyHurtBox" parent="." index="4"]
+[node name="EnemyHurtBox" parent="." index="3"]
 visible = false
 gravity = 0.0
 
@@ -402,6 +399,10 @@ modulate = Color( 0, 0.65098, 0, 1 )
 position = Vector2( 17, 0 )
 shape = SubResource( 6 )
 
+[node name="Laser" parent="." index="4" instance=ExtResource( 4 )]
+visible = false
+position = Vector2( -0.420456, -17.6588 )
+
 [node name="AnimationPlayer" parent="." index="5"]
 autoplay = "Idle_Right"
 anims/Idle_Left = SubResource( 7 )
@@ -414,31 +415,32 @@ anims/death = SubResource( 12 )
 [node name="Sprite" parent="." index="6"]
 texture = ExtResource( 3 )
 flip_h = true
-vframes = 10
 hframes = 10
+vframes = 10
 frame = 1
 
 [node name="LineOfSight" parent="." index="7"]
 visible = false
 
-[node name="HealthBar" parent="." index="8"]
+[node name="StunDelay" type="Timer" parent="." index="8"]
+one_shot = true
+autostart = true
+
+[node name="StunAttackDelay" type="Timer" parent="." index="9"]
+one_shot = true
+autostart = true
+
+[node name="ActionIndicatorDelay" type="Timer" parent="." index="10"]
+one_shot = true
+autostart = true
+
+[node name="HealthBar" parent="." index="11"]
 visible = false
 margin_left = -48.0676
 margin_top = -41.0561
 margin_right = 48.9324
 margin_bottom = -31.0561
 
-[node name="StunDelay" type="Timer" parent="." index="9"]
-one_shot = true
-autostart = true
-
-[node name="StunAttackDelay" type="Timer" parent="." index="10"]
-one_shot = true
-autostart = true
-
-[node name="ActionIndicatorDelay" type="Timer" parent="." index="11"]
-one_shot = true
-autostart = true
 [connection signal="timeout" from="StunDelay" to="." method="_on_StunDelay_timeout"]
 [connection signal="timeout" from="StunAttackDelay" to="." method="_on_StunDelay_timeout"]
 [connection signal="timeout" from="ActionIndicatorDelay" to="." method="_on_StunDelay_timeout"]

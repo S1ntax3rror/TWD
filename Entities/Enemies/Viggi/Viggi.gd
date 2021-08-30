@@ -10,9 +10,6 @@ var death_played = false
 
 func _ready():
 	animation_player.play("Idle")
-	Laser_Weapon.show()
-	Laser_Weapon.set_is_casting(true)
-	Laser_Weapon.cast_beam(Vector2.LEFT)
 
 
 func _physics_process(delta):
@@ -35,13 +32,15 @@ func stunned():
 
 
 func laser_attack():
-#	Laser_Weapon.show()
-#	Laser_Weapon.set_is_casting(true)
-	pass
+	Laser_Weapon.show()
+	Laser_Weapon.set_is_casting(true)
+	var laser_dir = Vector2(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1))
+	Laser_Weapon.cast_beam(laser_dir)
 
 
 func stomp():
-	print("stomp")
+	pass
+	#print("stomp")
 
 
 func stun():
@@ -53,13 +52,14 @@ func stun():
 
 
 func spawn():
-	print("spawn")
+	pass
+	#print("spawn")
 
 func protect():
 	animation_player.play("Protect")
 	yield(animation_player, "animation_finished")
 	animation_player.play_backwards("Protect")
-	print("protect")
+	#print("protect")
 
 
 func boss_death():

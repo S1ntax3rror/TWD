@@ -71,10 +71,11 @@ func spawn_dmg_indicator(damage: int):
 
 
 func _on_PlayerHurtBox_area_entered(area):
-	if area.player_or_enemie != "player" and dead == false:
+	if area.player_or_enemie != self.name and dead == false:
 		set_hp(hp-area.damage)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(area.damage)
+		print("dmg taken", "  ", area.name, self.name)
 
 
 func _on_player_hp_changed(new_hp):

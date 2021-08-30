@@ -4,7 +4,6 @@ onready var timer = $DeleteTimer
 
 export var speed = 1000
 
-var player_or_enemie = "player"
 
 func _ready():
 	damage = 10
