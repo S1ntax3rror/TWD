@@ -18,6 +18,7 @@ var beam_dir: Vector2
 func _ready() -> void:
 	set_physics_process(false)
 	player_or_enemie = self.name
+	damage = 100
 
 
 #func _unhandled_input(event: InputEvent):

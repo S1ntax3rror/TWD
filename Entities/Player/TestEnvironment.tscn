@@ -4,7 +4,7 @@
 [ext_resource path="res://Entities/Player/TestEnvironment.gd" type="Script" id=2]
 [ext_resource path="res://Entities/Player/Player.tscn" type="PackedScene" id=3]
 [ext_resource path="res://Entities/Enemies/Viggi/Viggi.tscn" type="PackedScene" id=4]
-[ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=5]
+[ext_resource path="res://Entities/Enemies/Viggi/Minion.tscn" type="PackedScene" id=6]
 
 [node name="TestEnvironment" type="Node2D"]
 position = Vector2( 78.0434, 45.272 )
@@ -22,13 +22,10 @@ tile_data = PoolIntArray( 65525, 0, 262150, 65526, 0, 262152, 65527, 0, 262152, 
 [node name="player" parent="." instance=ExtResource( 3 )]
 position = Vector2( 663.002, 524.675 )
 
-[node name="Sprite2" type="Sprite" parent="."]
-position = Vector2( 895.762, 347.881 )
-scale = Vector2( 4, 4 )
-texture = ExtResource( 5 )
-normal_map = ExtResource( 5 )
-hframes = 25
-vframes = 10
-
 [node name="Viggi" parent="." instance=ExtResource( 4 )]
 position = Vector2( 276.114, 348.762 )
+
+[node name="Minion" parent="." instance=ExtResource( 6 )]
+position = Vector2( 380.174, 487.973 )
+scale = Vector2( 2, 2 )
+visibility_range = 500
