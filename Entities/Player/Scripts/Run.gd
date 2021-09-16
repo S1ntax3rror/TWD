@@ -1,9 +1,13 @@
 # Run.gd
 extends State
 
+func enter(_msg := {}) -> void:
+	owner.walk_sound.stream_paused = false
 
 func update(_delta: float) -> void:
 	#calculate input direciton
+	if owner.walk_sound.is_playing() == false:
+		owner.walk_sound.play()
 	var input_direction_x: float = (
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
 	)
@@ -49,7 +53,7 @@ func update(_delta: float) -> void:
 
 
 	#check if Transition is needed
-	if is_equal_approx(input_direction_x, 0.0) and is_equal_approx(input_direction_y, 0.0):
+	if is_equal_approx(owner.velocity.x, 0.0) and is_equal_approx(owner.velocity.y, 0.0):
 		state_machine.transition_to("Idle")
 		print("TranToIdle")
 

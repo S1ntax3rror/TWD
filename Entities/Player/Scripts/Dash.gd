@@ -9,6 +9,7 @@ func enter(_msg := {}) -> void:
 	transition = false
 	timer.start(owner.dash_time)
 	owner.velocity = Vector2(100,100)
+	owner.dash_sound.play()
 
 #Dash 
 func update(_delta: float) -> void:

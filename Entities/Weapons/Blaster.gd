@@ -1,8 +1,11 @@
 extends "res://resources/HitBox.gd"
 
-onready var timer = $Timer
+onready var delete_timer = $Timer
+onready var blaster_sound = $BlaserSound
+onready var audio_timer = $AudioTimer
 export var speed = 4000
 var player_or_enemie = "player"
+var playback_time := 0.0
 
 func _ready():
 	damage = 15
@@ -13,24 +16,29 @@ func _physics_process(delta):
 
 
 func destroy():
+	if blaster_sound.playing == true:
+		playback_time = blaster_sound.get_playback_position()
+		audio_timer.start(0.2-playback_time)
+		self.monitorable = false
+		self.monitorable = false
+		self.visible = false
+		yield(audio_timer, "timeout")
+	blaster_sound.stop()
 	queue_free()
 
 
 func _on_VisibilityNotifier2D_screen_exited():
-	timer.start()
+	destroy()
 
 
 func _on_PlayerDagger_body_entered(body):
 	if body.name != player_or_enemie:
-		queue_free()
+		destroy()
 
 
 
 
 func _on_Timer_timeout():
-	queue_free()
+	destroy()
 
 
-func _on_VisibilityNotifier2D_screen_entered():
-	timer.stop()
-	

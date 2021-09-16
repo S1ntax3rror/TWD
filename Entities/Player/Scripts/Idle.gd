@@ -4,6 +4,7 @@ extends State
 #Set speed to 0
 func enter(_msg := {}) -> void:
 	owner.velocity = Vector2.ZERO
+	owner.walk_sound.stream_paused = true
 
 
 func update(_delta: float) -> void:

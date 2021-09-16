@@ -5,11 +5,11 @@ onready var timer = $DeathAnimationTimer
 var finished = false
 
 func enter(_msg := {}) -> void:
-	print("diedWorks")
 	owner.spawn_effect(owner.EFFECT_DIED)
 	owner.animator.play("Death")
 	timer.start(1)
 	owner.rotation = 0
+	owner.death_sound.play()
 
 func update(_delta: float) -> void:
 	if Input.is_action_pressed("revive") and timer.is_stopped():

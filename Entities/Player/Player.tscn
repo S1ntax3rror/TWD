@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
 [ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
@@ -8,10 +8,13 @@
 [ext_resource path="res://Entities/Player/Scripts/Dash.gd" type="Script" id=6]
 [ext_resource path="res://Entities/Player/Scripts/Attack.gd" type="Script" id=7]
 [ext_resource path="res://Entities/Player/Scripts/Died.gd" type="Script" id=8]
+[ext_resource path="res://resources/SoundsAndMusic/Laufe.wav" type="AudioStream" id=9]
 [ext_resource path="res://Entities/Effects/Deatheffect.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=11]
 [ext_resource path="res://Entities/Player/SwitchWeapon.gd" type="Script" id=12]
 [ext_resource path="res://UI/Scenes/Interface.tscn" type="PackedScene" id=13]
+[ext_resource path="res://resources/SoundsAndMusic/Dash_2.0.wav" type="AudioStream" id=14]
+[ext_resource path="res://resources/SoundsAndMusic/Death.wav" type="AudioStream" id=15]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 20.1267, 27.9537 )
@@ -252,6 +255,19 @@ anims/Idle_Left = SubResource( 4 )
 anims/Idle_Right = SubResource( 5 )
 anims/Run_Left = SubResource( 6 )
 anims/Run_Right = SubResource( 7 )
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 15 )
+
+[node name="Walksound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 9 )
+volume_db = -10.0
+pitch_scale = 1.25
+autoplay = true
+
+[node name="Dashsound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 14 )
+volume_db = -10.0
 
 [node name="Statemachine" type="Node" parent="."]
 script = ExtResource( 1 )

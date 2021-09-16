@@ -12,6 +12,9 @@ onready var blaster = preload("res://Entities/Weapons/Blaster.tscn")
 onready var animator = $AnimationPlayer
 onready var hurt_box = $PlayerHurtBox
 onready var interface = $CanvasLayer/Interface
+onready var walk_sound = $Walksound
+onready var dash_sound = $Dashsound
+onready var death_sound = $DeathSound
 
 export var speed = 250
 export var dash_range = 2000
@@ -49,7 +52,6 @@ func set_max_hp(variable):
 	hp_max = max(variable, 0)
 	emit_signal("hp_max_changed", hp_max)
 	self.hp = hp
-
 
 func get_hp():
 	return hp

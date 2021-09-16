@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/Dagger.wav-559850d8ecb4422e5be34cfd0c0d1104.sample"
+
+[deps]
+
+source_file="res://resources/SoundsAndMusic/Dagger.wav"
+dest_files=[ "res://.import/Dagger.wav-559850d8ecb4422e5be34cfd0c0d1104.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0
