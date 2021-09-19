@@ -74,7 +74,6 @@ func protect():
 	animation_player.play("Protect")
 	yield(animation_player, "animation_finished")
 	animation_player.play_backwards("Protect")
-	#print("protect")
 	action()
 
 

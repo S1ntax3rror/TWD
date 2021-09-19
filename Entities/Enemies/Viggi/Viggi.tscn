@@ -415,8 +415,8 @@ anims/death = SubResource( 12 )
 [node name="Sprite" parent="." index="6"]
 texture = ExtResource( 3 )
 flip_h = true
-hframes = 10
 vframes = 10
+hframes = 10
 frame = 1
 
 [node name="LineOfSight" parent="." index="7"]
@@ -432,7 +432,6 @@ margin_left = -48.0676
 margin_top = -41.0561
 margin_right = 48.9324
 margin_bottom = -31.0561
-
 [connection signal="timeout" from="StunDelay" to="." method="_on_StunDelay_timeout"]
 
 [editable path="EnemyHurtBox"]

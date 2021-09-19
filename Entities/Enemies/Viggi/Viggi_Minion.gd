@@ -38,10 +38,6 @@ func _physics_process(delta):
 		if path.size() > 0:
 			while position.distance_to(path[0]) < jump_range:
 				path.pop_front()
-				print("nonoonooo")
-		print(path)
-		if path.size() > 0:
-			print(global_position.distance_to(path[0]))
 		if path.size() > 0:
 			tween.start()
 			tween.interpolate_property(self, "position", position, path[0], 2,Tween.TRANS_EXPO, Tween.EASE_IN_OUT)

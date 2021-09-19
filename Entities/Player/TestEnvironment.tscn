@@ -7,7 +7,7 @@
 [ext_resource path="res://Entities/Enemies/Viggi/Minion.tscn" type="PackedScene" id=6]
 
 [node name="TestEnvironment" type="Node2D"]
-position = Vector2( 78.0434, 45.272 )
+position = Vector2( 78.0434, 53.7477 )
 script = ExtResource( 2 )
 
 [node name="Navigation2D" type="Navigation2D" parent="." groups=[
