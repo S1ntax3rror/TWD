@@ -15,10 +15,12 @@ func _physics_process(_delta):
 	if player:
 		line_of_sight.look_at(player.global_position)
 		player_spotted = check_player_in_range()
+		player_dead = player.dead
+		if player_spotted:
+			player_in_attack_range = check_player_in_attack_range()
 
 	if state == "idle":
 		if player:
-			player_dead = player.dead
 			if player_spotted == true and player_dead == false:
 				state = "run"
 
@@ -30,8 +32,6 @@ func _physics_process(_delta):
 		move()
 		
 		#check if state transition is needed
-		player_spotted = check_player_in_range()
-		player_in_attack_range = check_player_in_attack_range()
 		if player_spotted == false:
 			state = "idle"
 		if player_in_attack_range:
@@ -43,9 +43,6 @@ func _physics_process(_delta):
 			fire()
 		
 		#check if state transition is needed
-		player_spotted = check_player_in_range()
-		player_in_attack_range = check_player_in_attack_range()
-		player_dead = player.dead
 		if player_spotted and player_in_attack_range == false:
 			state = "run"
 		elif player_spotted == false or player_dead == true:

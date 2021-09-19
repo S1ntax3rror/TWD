@@ -4,8 +4,11 @@ onready var delete_timer = $DeleteTimer
 onready var blaster_sound = $BlaserSound
 onready var audio_timer = $AudioTimer
 export var speed = 4000
+<<<<<<< HEAD
 var player_or_enemie = "player"
 var playback_time := 0.0
+=======
+>>>>>>> 38070f386668dd2f01d160a9206c7322e0a558e4
 
 func _ready():
 	damage = 15

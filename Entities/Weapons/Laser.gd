@@ -9,13 +9,14 @@ onready var beam_particles := $BeamParticles2D
 onready var fill := $FillLine2D
 onready var tween := $Tween
 onready var line_width: float = fill.width
+onready var hit_box = $HitBox
 
 var is_casting := false setget set_is_casting
-
+var beam_dir: Vector2
 
 func _ready() -> void:
 	set_physics_process(false)
-#	fill.points[1] = Vector2.ZERO
+	hit_box.player_or_enemie = self.name
 
 
 #func _unhandled_input(event: InputEvent):
@@ -24,27 +25,27 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	pass
+	cast_beam(beam_dir)
 
 
 func set_is_casting(cast: bool) -> void:
 	is_casting = cast
-#
-#	if is_casting:
-#		cast_to = Vector2.ZERO
-#		fill.points[1] = cast_to
-#		appear()
-#	else:
-#		
-#		disappear()
+	if is_casting:
+		cast_to = Vector2.ZERO
+		fill.points[1] = cast_to
+		appear()
+	else:
+		
+		disappear()
 	
-#	set_physics_process(is_casting)
-#	collision_particles.emitting = is_casting
+	set_physics_process(is_casting)
+	collision_particles.emitting = is_casting
 #	beam_particles.emitting = is_casting
-#	casting_particles.emitting = is_casting
+	casting_particles.emitting = is_casting
 
 
 func cast_beam(dir: Vector2) -> void:
+	beam_dir = dir
 	cast_to = Vector2(1,1) * dir * max_length
 	var cast_point := cast_to
 	# Required, the raycast's collisions update one frame after moving otherwise, making the laser
@@ -52,29 +53,34 @@ func cast_beam(dir: Vector2) -> void:
 	force_raycast_update()
 	if is_colliding():
 		cast_point = to_local(get_collision_point())
-		print(cast_point)
-		print(get_collision_point())
-
-#		collision_particles.process_material.direction = Vector3(dir.x*-1, dir.y*-1, 0)
+		collision_particles.process_material.direction = Vector3(dir.x*-1, dir.y*-1, 0)
 	
 	fill.points[0] = Vector2.ZERO
 	fill.points[1] = cast_point
+
+	collision_particles.emitting = is_colliding()
+	collision_particles.position = cast_point
 	
-#	collision_particles.emitting = is_colliding()
-#	collision_particles.position = cast_point
+	hit_box.global_position = Vector2(700, 250)
+#	to_global(cast_point)
 #	beam_particles.position = cast_point * 0.5
-#	beam_particles.process_material.emission_box_extents.x = cast_point.length() * 0.5
+#	beam_particles.process_material.emission_box_extents = Vector3(dir.x *cast_point.length() * 0.5, dir.y*cast_point.length() * 0.5, 0)
+#	beam_particles.process_material.direction = Vector3(dir.x, dir.y, 0)
+#	if global_position.distance_to(cast_point) < 1000:
+#		beam_particles.lifetime = 0.1
+#	else:
+#		beam_particles.lifetime = 0.3
 
 
-#func appear() -> void:
-#	if tween.is_active():
-#		tween.stop_all()
-#	tween.interpolate_property(fill, "width", 0, line_width, growth_time * 2)
-#	tween.start()
-#
-#
-#func disappear() -> void:
-#	if tween.is_active():
-#		tween.stop_all()
-#	tween.interpolate_property(fill, "width", fill.width, 0, growth_time)
-#	tween.start()
+func appear() -> void:
+	if tween.is_active():
+		tween.stop_all()
+	tween.interpolate_property(fill, "width", 0, line_width, growth_time * 10)
+	tween.start()
+
+
+func disappear() -> void:
+	if tween.is_active():
+		tween.stop_all()
+	tween.interpolate_property(fill, "width", fill.width, 0, growth_time)
+	tween.start()

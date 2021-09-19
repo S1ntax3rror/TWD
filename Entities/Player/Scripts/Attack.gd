@@ -27,6 +27,7 @@ func fire(weapon_name: String):
 	else:
 		 weapon = owner.dagger.instance()
 	var weapon_rotation = 0
+	weapon.player_or_enemie = owner.name
 	get_tree().current_scene.add_child(weapon)
 	weapon.global_position = owner.global_position
 	#calc rotation

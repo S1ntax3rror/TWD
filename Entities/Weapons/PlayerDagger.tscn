@@ -6,7 +6,7 @@
 [ext_resource path="res://resources/SoundsAndMusic/Dagger.wav" type="AudioStream" id=4]
 
 [sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 7.88625, 3.43606 )
+extents = Vector2( 7.66677, 3.59921 )
 
 [node name="Dagger" instance=ExtResource( 1 )]
 scale = Vector2( 2, 2 )
@@ -15,20 +15,18 @@ collision_layer = 8
 collision_mask = 7
 script = ExtResource( 3 )
 
-[node name="CollisionShape2D" parent="." index="0" groups=[
-"projectile",
-]]
-shape = SubResource( 1 )
-
-[node name="Sprite" type="Sprite" parent="." index="1"]
+[node name="Sprite" type="Sprite" parent="." index="0"]
 rotation = 0.785232
 texture = ExtResource( 2 )
 
-[node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="." index="2"]
+[node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="." index="1"]
 position = Vector2( -0.222725, -0.445451 )
 scale = Vector2( 0.977728, 0.599096 )
 
-[node name="DeleteTimer" type="Timer" parent="." index="3"]
+[node name="DeleteTimer" type="Timer" parent="." index="2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3"]
+shape = SubResource( 1 )
 
 [node name="AudioTimer" type="Timer" parent="." index="4"]
 
