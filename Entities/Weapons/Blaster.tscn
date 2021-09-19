@@ -39,4 +39,4 @@ autoplay = true
 [node name="AudioTimer" type="Timer" parent="."]
 [connection signal="body_entered" from="." to="." method="_on_PlayerDagger_body_entered"]
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]
-[connection signal="timeout" from="DeleteTimer" to="." method="_on_Timer_timeout"]
+[connection signal="timeout" from="DeleteTimer" to="." method="_on_DeleteTimer_timeout"]

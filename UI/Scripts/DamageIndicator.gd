@@ -11,4 +11,5 @@ func _ready():
 
 func _process(delta):
 	global_position += SPEED*SHIFT_DIRECTION*delta
+# warning-ignore:narrowing_conversion
 	SPEED = max(SPEED - FRICTION*delta, 0)

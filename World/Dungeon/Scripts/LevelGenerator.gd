@@ -88,7 +88,11 @@ func _update_start_position() -> void:
 	#var to change start position area
 	var div := 5
 	var mul := 2
+# warning-ignore:narrowing_conversion
+# warning-ignore:narrowing_conversion
 	var x := _rng.randi_range(grid_size.x/div*mul, grid_size.x - grid_size.x/div*mul)
+# warning-ignore:narrowing_conversion
+# warning-ignore:narrowing_conversion
 	var y := _rng.randi_range(grid_size.y/div*mul, grid_size.y - grid_size.y/div*mul)
 	_state.offset = Vector2(x, y)
 	_state.start_offset = Vector2(x,y)

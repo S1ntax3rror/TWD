@@ -22,16 +22,17 @@ func destroy():
 	if dagger_sound.playing == true:
 		playback_time = dagger_sound.get_playback_position()
 		audio_timer.start(0.2-playback_time)
-		self.monitorable = false
-		self.monitorable = false
+		self.set_deferred("monitorable", false)
+		self.set_deferred("monitoring", false)
 		self.visible = false
+		set_physics_process(false)
 		yield(audio_timer, "timeout")
 	dagger_sound.stop()
 	queue_free()
 
 
 func _on_VisibilityNotifier2D_screen_exited():
-	delete_timer.start(0.5)
+	destroy()
 
 
 func _on_PlayerDagger_body_entered(body):

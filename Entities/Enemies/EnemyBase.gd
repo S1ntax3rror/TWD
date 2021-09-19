@@ -2,7 +2,7 @@ class_name EnemyBase
 extends KinematicBody2D
 
 signal hp_changed(new_hp)
-signal hp_max_changed(new_hp_max)
+#signal hp_max_changed(new_hp_max)
 
 onready var sprite = $Sprite
 onready var coll_shape = $CollisionShape2D

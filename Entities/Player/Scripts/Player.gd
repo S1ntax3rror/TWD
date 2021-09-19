@@ -44,11 +44,13 @@ func _physics_process(_delta):
 
 
 func set_hp(variable):
+# warning-ignore:narrowing_conversion
 	hp = clamp(variable, 0, hp_max)
 	emit_signal("hp_changed", hp)
 
 
 func set_max_hp(variable):
+# warning-ignore:narrowing_conversion
 	hp_max = max(variable, 0)
 	emit_signal("hp_max_changed", hp_max)
 	self.hp = hp
@@ -80,10 +82,11 @@ func _on_PlayerHurtBox_area_entered(area):
 
 
 func _on_player_hp_changed(new_hp):
-	interface.change_hp(hp)
+	interface.change_hp(new_hp)
 	if hp == 0:
 		emit_signal("died")
 
 
+# warning-ignore:unused_argument
 func _on_player_hp_max_changed(new_hp_max):
 	pass # Replace with function body.

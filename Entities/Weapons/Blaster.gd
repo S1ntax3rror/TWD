@@ -1,6 +1,6 @@
 extends "res://resources/HitBox.gd"
 
-onready var delete_timer = $Timer
+onready var delete_timer = $DeleteTimer
 onready var blaster_sound = $BlaserSound
 onready var audio_timer = $AudioTimer
 export var speed = 4000
@@ -19,9 +19,10 @@ func destroy():
 	if blaster_sound.playing == true:
 		playback_time = blaster_sound.get_playback_position()
 		audio_timer.start(0.2-playback_time)
-		self.monitorable = false
-		self.monitorable = false
+		self.set_deferred("monitorable", false)
+		self.set_deferred("monitoring", false)
 		self.visible = false
+		set_physics_process(false)
 		yield(audio_timer, "timeout")
 	blaster_sound.stop()
 	queue_free()
@@ -36,9 +37,5 @@ func _on_PlayerDagger_body_entered(body):
 		destroy()
 
 
-
-
-func _on_Timer_timeout():
+func _on_DeleteTimer_timeout():
 	destroy()
-
-
