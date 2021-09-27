@@ -1,7 +1,7 @@
 [gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
-[ext_resource path="res://Entities/full spritesheet.png" type="Texture" id=2]
+[ext_resource path="res://resources/Images/full spritesheet.png" type="Texture" id=2]
 [ext_resource path="res://Entities/Player/Scripts/Player.gd" type="Script" id=3]
 [ext_resource path="res://Entities/Player/Scripts/Idle.gd" type="Script" id=4]
 [ext_resource path="res://Entities/Player/Scripts/Run.gd" type="Script" id=5]
@@ -11,7 +11,7 @@
 [ext_resource path="res://resources/SoundsAndMusic/Laufe.wav" type="AudioStream" id=9]
 [ext_resource path="res://Entities/Effects/Deatheffect.tscn" type="PackedScene" id=10]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=11]
-[ext_resource path="res://Entities/Player/SwitchWeapon.gd" type="Script" id=12]
+[ext_resource path="res://Entities/Player/Scripts/SwitchWeapon.gd" type="Script" id=12]
 [ext_resource path="res://UI/Scenes/Interface.tscn" type="PackedScene" id=13]
 [ext_resource path="res://resources/SoundsAndMusic/Dash_2.0.wav" type="AudioStream" id=14]
 [ext_resource path="res://resources/SoundsAndMusic/Death.wav" type="AudioStream" id=15]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=2]
 
-[ext_resource path="res://Images/GdQuest/counter/rupees/icon.png" type="Texture" id=1]
+[ext_resource path="res://resources/Images/GdQuest/counter/rupees/icon.png" type="Texture" id=1]
 [ext_resource path="res://UI/Scenes/Counter.tscn" type="PackedScene" id=2]
 [ext_resource path="res://UI/Scripts/GoldCounter.gd" type="Script" id=3]
 

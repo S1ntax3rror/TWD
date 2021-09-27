@@ -1,19 +1,19 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://Entities/Enemies/EnemyBase.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Entities/Enemies/Viggi/Viggi_Minion.gd" type="Script" id=2]
-[ext_resource path="res://Images/remakes/pink_slim_running.png" type="Texture" id=3]
+[ext_resource path="res://resources/Images/remakes/pink_slim_running.png" type="Texture" id=3]
+[ext_resource path="res://resources/Scripts/HitBox.gd" type="Script" id=4]
 
-[sub_resource type="CapsuleShape2D" id=2]
+[sub_resource type="CapsuleShape2D" id=1]
 radius = 5.8
 height = 4.8
 
-[sub_resource type="CapsuleShape2D" id=3]
-radius = 6.44333
-height = 4.9712
+[sub_resource type="CapsuleShape2D" id=5]
+radius = 5.96798
+height = 4.85926
 
-[sub_resource type="Animation" id=1]
-resource_name = "Idle"
+[sub_resource type="Animation" id=3]
 length = 2.2
 loop = true
 step = 0.2
@@ -30,6 +30,10 @@ tracks/0/keys = {
 "values": [ 0, 1, 2, 3, 4, 4, 3, 2, 1, 0, 0 ]
 }
 
+[sub_resource type="CapsuleShape2D" id=4]
+radius = 6.11663
+height = 4.68275
+
 [node name="Minion" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
 visibility_range = 10000
@@ -37,15 +41,19 @@ visibility_range = 10000
 [node name="CollisionShape2D" parent="." index="0"]
 position = Vector2( 0, 1 )
 rotation = 1.5708
-shape = SubResource( 2 )
+shape = SubResource( 1 )
+
+[node name="EnemyHurtBox" parent="." index="1"]
+collision_layer = 4
+collision_mask = 15
 
 [node name="CollisionShape2D" parent="EnemyHurtBox" index="0"]
-position = Vector2( 0, 1 )
+position = Vector2( 0, 1.04056 )
 rotation = 1.5708
-shape = SubResource( 3 )
+shape = SubResource( 5 )
 
 [node name="AnimationPlayer" parent="." index="2"]
-anims/Idle = SubResource( 1 )
+anims/Idle = SubResource( 3 )
 
 [node name="Sprite" parent="." index="3"]
 texture = ExtResource( 3 )
@@ -61,5 +69,16 @@ margin_bottom = -7.05546
 [node name="Timer" type="Timer" parent="." index="6"]
 
 [node name="Tween" type="Tween" parent="." index="7"]
+
+[node name="HitBox" type="Area2D" parent="." index="8"]
+monitoring = false
+collision_layer = 4
+collision_mask = 15
+script = ExtResource( 4 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2( 0, 1.11488 )
+rotation = 1.5708
+shape = SubResource( 4 )
 
 [editable path="EnemyHurtBox"]

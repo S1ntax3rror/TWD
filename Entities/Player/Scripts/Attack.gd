@@ -26,6 +26,7 @@ func fire(weapon_name: String):
 		weapon = owner.blaster.instance()
 	else:
 		 weapon = owner.dagger.instance()
+	weapon.add_to_group("HurtsEnemie")
 	var weapon_rotation = 0
 	weapon.player_or_enemie = owner.name
 	get_tree().current_scene.add_child(weapon)

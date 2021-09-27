@@ -9,6 +9,7 @@ var player_in_attack_range = false
 func _ready():
 	hp = 40
 	hp_max = 40
+	enemie_type = "archer"
 
 
 func _physics_process(_delta):

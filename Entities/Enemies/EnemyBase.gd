@@ -10,6 +10,7 @@ onready var animation_player = $AnimationPlayer
 onready var hurt_box = $EnemyHurtBox
 onready var line_of_sight = $LineOfSight
 onready var health_bar = $HealthBar
+onready var knockback_tween = $KnockbackTween
 onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
 onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
@@ -34,8 +35,13 @@ var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
 var state = "idle"
 var player_spotted = false
+var receives_knockback = true
 var bullet_name = null
 var worth = 10
+var named = "unnamed"
+var knockback_modifier = 5
+var enemie_type : String
+
 
 func _ready():
 	yield(get_tree(), "idle_frame")
@@ -95,6 +101,16 @@ func get_hp_max():
 	return hp_max
 
 
+func receive_knockback(damage_source_pos: Vector2, received_damage: int):
+	if receives_knockback:
+		var knockback_direction = damage_source_pos.direction_to(self.global_position)
+		var knockback_strength = received_damage * knockback_modifier
+		var knockback = knockback_direction * knockback_strength
+		
+		knockback_tween.interpolate_property(self, "global_position", global_position, global_position+knockback, 0.05, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+		knockback_tween.start()
+
+
 #Handles enemie death
 func death():
 	spawn_effect(death_effect)
@@ -122,12 +138,14 @@ func spawn_dmg_indicator(damage: int):
 
 
 func _on_EnemyHurtBox_area_entered(area):
-	if area.player_or_enemie != self.name:
+	if area.is_in_group("HurtsEnemie"):
 		var base_dmg = area.damage
 		set_hp(hp-base_dmg)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(base_dmg)
-		print("dmg taken", "  ", area.name, self.name)
+		
+		receive_knockback(area.global_position, base_dmg)
+		
 
 
 func _on_EnemyBase_hp_changed(new_hp):
