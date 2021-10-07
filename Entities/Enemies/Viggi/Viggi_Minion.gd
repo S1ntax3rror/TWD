@@ -14,7 +14,6 @@ func _ready():
 
 
 func _physics_process(_delta):
-		
 	if player and level_navigaition:
 		generate_path()
 		navigate()

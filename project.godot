@@ -42,6 +42,10 @@ config/name="RoguelikeMA"
 run/main_scene="res://Main.tscn"
 config/icon="res://icon.png"
 
+[autoload]
+
+AL="*res://autoload.gd"
+
 [input]
 
 Dash={
@@ -116,7 +120,14 @@ switch_weapon={
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Enemie"
 2d_physics/layer_4="Weapons"
+2d_physics/layer_5="Boss"
 
 [physics]
 
+common/physics_fps=144
 common/enable_pause_aware_picking=true
+
+[rendering]
+
+limits/buffers/canvas_polygon_buffer_size_kb=512
+limits/buffers/canvas_polygon_index_buffer_size_kb=512

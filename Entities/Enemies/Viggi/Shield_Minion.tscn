@@ -1,0 +1,159 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://Entities/Enemies/EnemyBase.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Entities/Enemies/Viggi/Shield_Minion.gd" type="Script" id=2]
+[ext_resource path="res://resources/Images/remakes/shield_minion/3.png" type="Texture" id=3]
+[ext_resource path="res://resources/Images/remakes/shield_minion/1.png" type="Texture" id=4]
+[ext_resource path="res://resources/Images/remakes/shield_minion/0.png" type="Texture" id=5]
+[ext_resource path="res://resources/Images/remakes/shield_minion/6.png" type="Texture" id=6]
+[ext_resource path="res://resources/Images/remakes/shield_minion/5.png" type="Texture" id=7]
+[ext_resource path="res://resources/Images/remakes/shield_minion/4.png" type="Texture" id=8]
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 29.3903, 23.7412 )
+
+[sub_resource type="RectangleShape2D" id=5]
+extents = Vector2( 30.5296, 24.685 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "start"
+length = 1.25
+step = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprites/Sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprites/Sprite2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.2, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprites/Sprite3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.4, 0.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Sprites/Sprite4:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0.6, 0.8 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Sprites/Sprite5:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0.8, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Sprites/Sprite6:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+
+[node name="Shield_Minion" groups=[
+"shield_minion",
+] instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2( 0.235962, 1.7079 )
+rotation = 1.5708
+shape = SubResource( 4 )
+
+[node name="EnemyHurtBox" parent="." index="1"]
+collision_layer = 4
+collision_mask = 15
+
+[node name="CollisionShape2D" parent="EnemyHurtBox" index="0"]
+position = Vector2( 0.235977, 1.5125 )
+rotation = 1.5708
+shape = SubResource( 5 )
+
+[node name="AnimationPlayer" parent="." index="2"]
+autoplay = "start"
+anims/start = SubResource( 3 )
+
+[node name="Sprite" parent="." index="3"]
+visible = false
+scale = Vector2( 4, 4 )
+hframes = 6
+frame = 2
+
+[node name="HealthBar" parent="." index="5"]
+margin_left = -34.8316
+margin_top = -49.3826
+margin_right = 35.1684
+margin_bottom = -40.3826
+
+[node name="Sprites" type="Node2D" parent="." index="7"]
+scale = Vector2( 3.5, 4 )
+
+[node name="Sprite" type="Sprite" parent="Sprites" index="0"]
+visible = false
+texture = ExtResource( 5 )
+
+[node name="Sprite2" type="Sprite" parent="Sprites" index="1"]
+visible = false
+texture = ExtResource( 4 )
+
+[node name="Sprite3" type="Sprite" parent="Sprites" index="2"]
+visible = false
+texture = ExtResource( 3 )
+
+[node name="Sprite4" type="Sprite" parent="Sprites" index="3"]
+visible = false
+texture = ExtResource( 8 )
+
+[node name="Sprite5" type="Sprite" parent="Sprites" index="4"]
+visible = false
+texture = ExtResource( 7 )
+
+[node name="Sprite6" type="Sprite" parent="Sprites" index="5"]
+texture = ExtResource( 6 )
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_animation_finished"]
+[connection signal="animation_started" from="AnimationPlayer" to="." method="_on_AnimationPlayer_animation_started"]
+
+[editable path="EnemyHurtBox"]

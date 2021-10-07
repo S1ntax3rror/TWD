@@ -44,9 +44,12 @@ func _physics_process(_delta):
 
 
 func set_hp(variable):
+	if AL.boss_death == true:
+		pass
+	else:
 # warning-ignore:narrowing_conversion
-	hp = clamp(variable, 0, hp_max)
-	emit_signal("hp_changed", hp)
+		hp = clamp(variable, 0, hp_max)
+		emit_signal("hp_changed", hp)
 
 
 func set_max_hp(variable):

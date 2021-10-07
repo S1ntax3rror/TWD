@@ -520,7 +520,7 @@ tracks/10/keys = {
 "values": [ Vector2( -0.166855, -2.83315 ), Vector2( 0.834274, -0.997742 ), Vector2( 0.33371, -0.997742 ), Vector2( 0.33371, -0.997742 ) ]
 }
 
-[sub_resource type="Animation" id=12]
+[sub_resource type="Animation" id=10]
 length = 2.0
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:frame")
@@ -647,6 +647,8 @@ tracks/9/keys = {
 "Boss",
 ] instance=ExtResource( 1 )]
 scale = Vector2( 4, 4 )
+collision_layer = 16
+collision_mask = 10
 script = ExtResource( 2 )
 hp = 100.0
 
@@ -690,7 +692,7 @@ autoplay = "Idle_Right"
 anims/Idle_Left = SubResource( 7 )
 anims/Idle_Right = SubResource( 8 )
 anims/Protect = SubResource( 9 )
-anims/death = SubResource( 12 )
+anims/death = SubResource( 10 )
 
 [node name="Sprite" parent="." index="6"]
 texture = ExtResource( 3 )
@@ -715,5 +717,7 @@ position = Vector2( -17.9126, 17.6866 )
 
 [node name="MinionSpawnPoint" type="Position2D" parent="." index="12"]
 position = Vector2( 17.4068, 18.8546 )
+
+[node name="Boss_Stun_Timer" type="Timer" parent="." index="13"]
 
 [editable path="EnemyHurtBox"]

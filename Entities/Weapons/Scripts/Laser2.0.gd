@@ -19,7 +19,7 @@ var beam_dir: Vector2
 func _ready() -> void:
 	set_physics_process(false)
 	player_or_enemie = self.name
-	damage = 0
+	damage = 25
 
 
 #func _unhandled_input(event: InputEvent):
@@ -68,8 +68,10 @@ func cast_beam(dir: Vector2) -> void:
 
 
 func appear() -> void:
+	fill.visible = true
 	if tween.is_active():
 		tween.stop_all()
+	fill.width = 10
 	tween.interpolate_property(fill, "width", 0, fill.width, growth_time * 5)
 	tween.start()
 

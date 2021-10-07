@@ -20,16 +20,17 @@ var path: Array = []
 var level_navigaition: Navigation2D = null
 var player = null
 var player_dead = false
+var hp_max: float = 100 setget set_max_hp, get_hp_max
 
 export var speed = 200
 export var bullet_speed = 2000
-export var hp_max: float = 100 setget set_max_hp, get_hp_max
-export var ranged_attack_cooldown = 0.2
 export var melee_attack_cooldown = 0.05
-
-export var visibility_range = 150
-export var attack_range = 300
+export var shield = 0.1
 export var hp: float = hp_max setget set_hp, get_hp
+
+var visibility_range = 150
+var attack_range = 300
+var ranged_attack_cooldown = 0.2
 var size = 64
 var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
@@ -140,12 +141,12 @@ func spawn_dmg_indicator(damage: int):
 func _on_EnemyHurtBox_area_entered(area):
 	if area.is_in_group("HurtsEnemie"):
 		var base_dmg = area.damage
-		set_hp(hp-base_dmg)
+		var true_dmg = AL.calc_dmg(base_dmg, shield)
+		set_hp(hp-true_dmg)
 		spawn_effect(hit_effect)
 		spawn_dmg_indicator(base_dmg)
 		
 		receive_knockback(area.global_position, base_dmg)
-		
 
 
 func _on_EnemyBase_hp_changed(new_hp):

@@ -9,7 +9,7 @@
 radius = 5.8
 height = 4.8
 
-[sub_resource type="CapsuleShape2D" id=5]
+[sub_resource type="CapsuleShape2D" id=2]
 radius = 5.96798
 height = 4.85926
 
@@ -36,7 +36,6 @@ height = 4.68275
 
 [node name="Minion" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
-visibility_range = 10000
 
 [node name="CollisionShape2D" parent="." index="0"]
 position = Vector2( 0, 1 )
@@ -50,7 +49,7 @@ collision_mask = 15
 [node name="CollisionShape2D" parent="EnemyHurtBox" index="0"]
 position = Vector2( 0, 1.04056 )
 rotation = 1.5708
-shape = SubResource( 5 )
+shape = SubResource( 2 )
 
 [node name="AnimationPlayer" parent="." index="2"]
 anims/Idle = SubResource( 3 )
@@ -58,7 +57,7 @@ anims/Idle = SubResource( 3 )
 [node name="Sprite" parent="." index="3"]
 texture = ExtResource( 3 )
 hframes = 6
-frame = 4
+frame = 1
 
 [node name="HealthBar" parent="." index="5"]
 margin_left = -8.0
