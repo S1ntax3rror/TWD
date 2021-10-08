@@ -75,6 +75,11 @@ func _reset() -> void:
 	for x in range(grid_size.x):
 		for y in range(grid_size.y):
 			_state.empty_cells[Vector2(x,y)] = 0
+	
+	var removeables = get_tree().get_nodes_in_group("remove_on_reset")
+	
+	for obj in removeables:
+		obj.queue_free()
 
 func _transition_up() -> void:
 	_update_boss_chamber()
@@ -255,6 +260,7 @@ func _copy_room(offset: Vector2, type: int) -> void:
 	for object in data.objects:
 		object = object.duplicate()
 		object.position += world_offset
+		object.add_to_group("remove_on_reset")
 		level.add_child(object)
 	
 	for d in data.tilemap:

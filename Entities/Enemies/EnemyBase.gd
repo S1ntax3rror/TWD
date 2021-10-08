@@ -48,8 +48,10 @@ func _ready():
 	yield(get_tree(), "idle_frame")
 	line_of_sight.set_cast_to(Vector2(visibility_range, 0))
 	var tree = get_tree()
-	if tree.has_group("LevelNavigation"):
+	if tree.has_group("LevelNavigation") and AL.bossfight == false:
 		level_navigaition = tree.get_nodes_in_group("LevelNavigation")[0]
+	elif tree.has_group("LevelNavigation") and AL.bossfight == true:
+		level_navigaition = tree.get_nodes_in_group("LevelNavigation")[1]
 	if tree.has_group("Player"):
 		player = tree.get_nodes_in_group("Player")[0]
 

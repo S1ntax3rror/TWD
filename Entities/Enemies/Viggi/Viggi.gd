@@ -21,7 +21,7 @@ var action_range = 1
 func _ready():
 	animation_player.play("Idle_Left")
 	action()
-	hp = 1
+	hp = 500
 	hp_max = 500
 	enemie_type = "viggi"
 	knockback_modifier = 0
@@ -48,7 +48,7 @@ func action():
 	print("stoping")
 	#play action
 	if state != "died":
-		if hp < hp_max*0.3 and not AL.shield_used:
+		if hp < hp_max*0.3 and AL.shield_used == false:
 			protect()
 			AL.shield_used = true
 			var dummy = _rng.randi_range(0,4)
@@ -57,7 +57,7 @@ func action():
 		
 		else:
 			var current_action = actions[_rng.randi_range(0,action_range)]
-#			var current_action = actions[_rng.randi_range(2,2)]
+#			var current_action = actions[_rng.randi_range(1,1)]
 			call(current_action)
 
 func select_animation():

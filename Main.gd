@@ -2,6 +2,7 @@ extends Node2D
 
 onready var player = $player
 onready var level_gen = $Navigation2D/LevelGenerator
+var boss_level = preload("res://World/Bossplane.tscn")
 
 func _ready():
 #	var screen := OS.get_screen_size()
@@ -17,4 +18,12 @@ func _ready():
 	
 
 func _physics_process(_delta):
-	pass
+	if AL.bossplane == true:
+		AL.bossplane = false
+		AL.bossfight = true
+		level_gen._reset()
+		var new_plane = boss_level.instance()
+		get_tree().current_scene.add_child(new_plane)
+		player.global_position = get_tree().get_nodes_in_group("Player_spawn")[0].global_position
+		print(get_tree().get_nodes_in_group("Player_spawn")[0])
+		

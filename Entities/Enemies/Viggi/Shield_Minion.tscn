@@ -9,10 +9,10 @@
 [ext_resource path="res://resources/Images/remakes/shield_minion/5.png" type="Texture" id=7]
 [ext_resource path="res://resources/Images/remakes/shield_minion/4.png" type="Texture" id=8]
 
-[sub_resource type="RectangleShape2D" id=4]
+[sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 29.3903, 23.7412 )
 
-[sub_resource type="RectangleShape2D" id=5]
+[sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 30.5296, 24.685 )
 
 [sub_resource type="Animation" id=3]
@@ -95,12 +95,13 @@ tracks/5/keys = {
 [node name="Shield_Minion" groups=[
 "shield_minion",
 ] instance=ExtResource( 1 )]
+collision_mask = 31
 script = ExtResource( 2 )
 
 [node name="CollisionShape2D" parent="." index="0"]
 position = Vector2( 0.235962, 1.7079 )
 rotation = 1.5708
-shape = SubResource( 4 )
+shape = SubResource( 1 )
 
 [node name="EnemyHurtBox" parent="." index="1"]
 collision_layer = 4
@@ -109,7 +110,7 @@ collision_mask = 15
 [node name="CollisionShape2D" parent="EnemyHurtBox" index="0"]
 position = Vector2( 0.235977, 1.5125 )
 rotation = 1.5708
-shape = SubResource( 5 )
+shape = SubResource( 2 )
 
 [node name="AnimationPlayer" parent="." index="2"]
 autoplay = "start"
