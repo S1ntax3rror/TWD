@@ -15,6 +15,7 @@ onready var interface = $CanvasLayer/Interface
 onready var walk_sound = $Walksound
 onready var dash_sound = $Dashsound
 onready var death_sound = $DeathSound
+onready var cam = $Camera2D
 
 export var speed = 250
 export var dash_range = 2000
@@ -29,18 +30,22 @@ var current_animation = "Run_Right"
 var velocity = Vector2(0,0)
 var direction = Vector2(0,0)
 var size:int  = 64
-var hp_max: int = 100 setget set_max_hp
+var hp_max: int = 10000 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
 var dead = false
 var gold = 100
+var main_weapon = "dagger"
+var secondary_weapon = "blaser"
 
 
 func _ready():
 	interface.initialize(hp_max, gold)
+	cam.zoom = Vector2(1.75, 1.75)
+#	cam.zoom = Vector2(10,10)
 
 
-func _physics_process(_delta):
-	pass
+#func _physics_process(_delta):
+#	pass
 
 
 func set_hp(variable):

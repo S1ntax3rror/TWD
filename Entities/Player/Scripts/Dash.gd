@@ -17,7 +17,7 @@ func update(_delta: float) -> void:
 	owner.velocity = owner.move_and_slide(owner.velocity, Vector2(0,0))
 	if transition:
 		state_machine.transition_to("Run")
-		print("TranToRun")
+#		print("TranToRun")
 
 #On timer stop go back to State run
 func _on_Timer_timeout():

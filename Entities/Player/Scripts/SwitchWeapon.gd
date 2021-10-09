@@ -1,9 +1,11 @@
 extends State
 
 func update(_delta: float) -> void:
-	
-	owner.weapon = "blaster"
-	print("triggered")
+	if owner.weapon == owner.main_weapon:
+		owner.weapon = "blaster"
+	else:
+		owner.weapon = "dagger"
+#	print("triggered")
 
 	#Transitions to the correct state
 	if Input.is_action_pressed("move_down") or Input.is_action_pressed("move_up") or Input.is_action_pressed("move_left") or Input.is_action_pressed("move_right"):

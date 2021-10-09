@@ -25,6 +25,10 @@ collision_mask = 2147483651
 
 [node name="KnockbackTween" type="Tween" parent="."]
 
+[node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+
+[node name="KnockbackEnabler" type="RayCast2D" parent="."]
+
 [connection signal="hp_changed" from="." to="." method="_on_EnemyBase_hp_changed"]
 [connection signal="area_entered" from="EnemyHurtBox" to="." method="_on_EnemyHurtBox_area_entered"]
 

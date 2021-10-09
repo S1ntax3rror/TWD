@@ -43,7 +43,6 @@ func _setup_camera() -> void:
 func _generate_level() -> void:
 	_reset()
 	_update_start_position()
-	_place_start_room()
 	while _state.offset.y < grid_size.y:
 		_update_room_type("down")
 		_update_next_position("down")
@@ -56,6 +55,7 @@ func _generate_level() -> void:
 	_update_boss_chamber()
 	_set_boss_chamber()
 	_set_special_chamber()
+	_set_start_room()
 	_place_path_rooms()
 	_place_side_rooms()
 
@@ -230,11 +230,14 @@ func _set_special_chamber() -> void:
 			if room.offset.y < grid_size.y/3 or room.offset.y > grid_size.y/3*2:
 				_state.path[rng_room].type = _rooms.Type.Special
 				chosen = true
+
 #place start room and update state
-func _place_start_room() -> void:
-	_copy_room(_state.offset, _rooms.Type.Start)
-	_state.path.push_back({"offset": _state.offset, "type": _rooms.Type.Start})
-	yield(timer, "timeout")
+func _set_start_room() -> void:
+#	_copy_room(_state.offset, _rooms.Type.Start)
+#	_state.path.push_back({"offset": _state.offset, "type": _rooms.Type.Start})
+#	yield(timer, "timeout")
+	_state.path[0].type = _rooms.Type.Start
+
 
 func _place_path_rooms() -> void:
 	for path in _state.path:

@@ -5,11 +5,13 @@ onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
 onready var attack_cooldown = $AttackCooldown
 
 var player_in_attack_range = false
+var path_outdated = true
 
 func _ready():
 	hp = 40
 	hp_max = 40
 	enemie_type = "archer"
+	set_physics_process(false)
 
 
 func _physics_process(_delta):
@@ -28,7 +30,10 @@ func _physics_process(_delta):
 	elif state == "run":
 		#navigate enemy
 		if player and level_navigaition:
-			generate_path()
+			if path_outdated == true:
+				generate_path()
+				$Pathupdater.start()
+				path_outdated = false
 			navigate()
 		move()
 		
@@ -68,3 +73,15 @@ func fire():
 	bullet.global_position = global_position
 	var dagger_rotation = bullet.global_position.direction_to(player.global_position).angle()
 	bullet.rotation = dagger_rotation
+
+
+func _on_VisibilityNotifier2D_screen_entered():
+	set_physics_process(true)
+
+
+func _on_VisibilityNotifier2D_screen_exited():
+	set_physics_process(false)
+
+
+func _on_Pathupdater_timeout():
+	path_outdated = true

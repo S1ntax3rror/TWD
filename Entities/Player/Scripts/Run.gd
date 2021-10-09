@@ -55,11 +55,11 @@ func update(_delta: float) -> void:
 	#check if Transition is needed
 	if is_equal_approx(owner.velocity.x, 0.0) and is_equal_approx(owner.velocity.y, 0.0):
 		state_machine.transition_to("Idle")
-		print("TranToIdle")
+#		print("TranToIdle")
 
 	if Input.is_action_just_pressed("Dash"):
 		state_machine.transition_to("Dash")
-		print("TranToDash")
+#		print("TranToDash")
 
 	if Input.is_action_just_pressed("Attack") or Input.is_action_just_pressed("attack_down") or Input.is_action_just_pressed("attack_up") or Input.is_action_just_pressed("attack_left") or Input.is_action_just_pressed("attack_right"):
 		state_machine.transition_to("Attack")

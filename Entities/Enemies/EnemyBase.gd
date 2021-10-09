@@ -11,6 +11,7 @@ onready var hurt_box = $EnemyHurtBox
 onready var line_of_sight = $LineOfSight
 onready var health_bar = $HealthBar
 onready var knockback_tween = $KnockbackTween
+onready var knock_enabler = $KnockbackEnabler
 onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
 onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
@@ -54,7 +55,6 @@ func _ready():
 		level_navigaition = tree.get_nodes_in_group("LevelNavigation")[1]
 	if tree.has_group("Player"):
 		player = tree.get_nodes_in_group("Player")[0]
-
 
 func navigate(): #define next position to go to
 	if path.size() > 0:
@@ -109,9 +109,14 @@ func receive_knockback(damage_source_pos: Vector2, received_damage: int):
 		var knockback_direction = damage_source_pos.direction_to(self.global_position)
 		var knockback_strength = received_damage * knockback_modifier
 		var knockback = knockback_direction * knockback_strength
-		
-		knockback_tween.interpolate_property(self, "global_position", global_position, global_position+knockback, 0.05, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
-		knockback_tween.start()
+		knock_enabler.enabled = true
+		knock_enabler.set_cast_to(to_local(global_position+knockback))
+		knock_enabler.add_exception(self)
+		knock_enabler.force_raycast_update()
+		if not knock_enabler.is_colliding():
+			knockback_tween.interpolate_property(self, "global_position", global_position, global_position+knockback, 0.05, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+			knockback_tween.start()
+		knock_enabler.enabled = false
 
 
 #Handles enemie death
@@ -158,4 +163,4 @@ func _on_EnemyBase_hp_changed(new_hp):
 		if not health_bar.is_visible_in_tree():
 			health_bar.show()
 		health_bar.animate_hp_change(new_hp)
-	
+

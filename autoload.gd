@@ -10,6 +10,9 @@ var bossfight = false
 var portal_avaiable = false
 var bossplane = false
 
+#dungeon
+var first_room = true
+
 #Dmg calc
 func calc_dmg(dmg: float, shield: float):
 	dmg = dmg - dmg * shield
