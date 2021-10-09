@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/DynamicPixel.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Screens/fillers/NewGame.gd" type="Script" id=2]
+
+[node name="NewGame" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+margin_left = 300.0
+margin_top = 313.0
+margin_right = 780.0
+margin_bottom = 407.0
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+margin_right = 480.0
+margin_bottom = 42.0
+custom_fonts/font = ExtResource( 1 )
+text = "new game scene"
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer"]
+margin_top = 46.0
+margin_right = 480.0
+margin_bottom = 94.0
+custom_fonts/font = ExtResource( 1 )
+text = "back"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_Button_pressed"]

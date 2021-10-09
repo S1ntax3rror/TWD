@@ -25,7 +25,7 @@ func _ready() -> void:
 	_horizontal_chance = 1.0 - STEP_DOWN.count(Vector2.DOWN) / float(STEP_DOWN.size())
 	
 	_setup_camera()
-	_generate_level()
+#	_generate_level()
 
 # warning-ignore:unused_argument
 func _process(delta):

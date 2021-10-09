@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://resources/Images/titeldraft.png" type="Texture" id=1]
+[ext_resource path="res://Screens/buttons/SettingsButton.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Screens/buttons/Start_Game_Button.tscn" type="PackedScene" id=3]
+[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f0.png" type="Texture" id=4]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=5]
+[ext_resource path="res://Screens/Title_Screen.gd" type="Script" id=6]
+[ext_resource path="res://Screens/fade/FadeIn.tscn" type="PackedScene" id=7]
+
+[sub_resource type="DynamicFont" id=1]
+size = 24
+font_data = ExtResource( 5 )
+
+[node name="Title_Screen" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Menu" type="VBoxContainer" parent="."]
+margin_left = 50.0
+margin_top = 105.0
+margin_right = 1030.0
+margin_bottom = 690.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Logo" type="TextureRect" parent="Menu"]
+margin_right = 980.0
+margin_bottom = 100.0
+rect_min_size = Vector2( 500, 100 )
+texture = ExtResource( 1 )
+expand = true
+
+[node name="CenterRow" type="HBoxContainer" parent="Menu"]
+margin_top = 104.0
+margin_right = 980.0
+margin_bottom = 360.0
+size_flags_vertical = 3
+
+[node name="Buttons" type="VBoxContainer" parent="Menu/CenterRow"]
+margin_right = 488.0
+margin_bottom = 256.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_constants/separation = 10
+alignment = 1
+
+[node name="Start_Game_Button" parent="Menu/CenterRow/Buttons" instance=ExtResource( 3 )]
+margin_top = 63.0
+margin_right = 488.0
+margin_bottom = 123.0
+
+[node name="SettingsButton" parent="Menu/CenterRow/Buttons" instance=ExtResource( 2 )]
+margin_top = 133.0
+margin_right = 488.0
+margin_bottom = 193.0
+rect_min_size = Vector2( 360, 60 )
+
+[node name="CenterContainer" type="CenterContainer" parent="Menu/CenterRow"]
+margin_left = 492.0
+margin_right = 980.0
+margin_bottom = 256.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Character" type="TextureRect" parent="Menu/CenterRow/CenterContainer"]
+margin_left = 116.0
+margin_right = 372.0
+margin_bottom = 256.0
+rect_min_size = Vector2( 256, 256 )
+texture = ExtResource( 4 )
+expand = true
+
+[node name="VersionLabel" type="Label" parent="Menu"]
+margin_top = 452.0
+margin_right = 980.0
+margin_bottom = 497.0
+size_flags_vertical = 6
+custom_fonts/font = SubResource( 1 )
+text = "Version 1.0 Alpha
+JK Production"
+
+[node name="FadeIn" parent="." instance=ExtResource( 7 )]
+visible = false
+
+[connection signal="fade_finished" from="FadeIn" to="." method="_on_FadeIn_fade_finished"]
