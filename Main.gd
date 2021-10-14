@@ -1,7 +1,7 @@
 extends Node2D
 
-onready var player = $player
-onready var level_gen = $Navigation2D/LevelGenerator
+onready var player = $LevelGenerator/player
+onready var level_gen = $LevelGenerator
 var boss_level = preload("res://World/Bossplane.tscn")
 
 func _ready():
@@ -9,6 +9,7 @@ func _ready():
 #	OS.set_window_size(screen)
 #	OS.set_window_position(Vector2(0,0))
 	OS.set_window_fullscreen(true)
+	Engine.set_target_fps(Engine.get_iterations_per_second())
 #	OS.set_borderless_window(true)
 	
 	level_gen._generate_level()

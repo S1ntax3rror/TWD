@@ -17,6 +17,7 @@ var _horizontal_chance := 0.0
 onready var level: TileMap = $Level
 onready var camera: Camera2D = $Camera2D
 onready var timer: Timer = $Timer
+onready var ysort: YSort = $Objectsorter
 
 func _ready() -> void:
 	_rng.randomize()
@@ -264,7 +265,7 @@ func _copy_room(offset: Vector2, type: int) -> void:
 		object = object.duplicate()
 		object.position += world_offset
 		object.add_to_group("remove_on_reset")
-		level.add_child(object)
+		ysort.add_child(object)
 	
 	for d in data.tilemap:
 		level.set_cellv(map_offset + d.offset, d.cell)

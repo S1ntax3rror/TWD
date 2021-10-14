@@ -10,6 +10,7 @@ var path_outdated = true
 func _ready():
 	hp = 40
 	hp_max = 40
+	visibility_range = 1000
 	enemie_type = "archer"
 	set_physics_process(false)
 

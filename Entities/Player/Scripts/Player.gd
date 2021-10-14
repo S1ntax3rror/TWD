@@ -40,8 +40,8 @@ var secondary_weapon = "blaser"
 
 func _ready():
 	interface.initialize(hp_max, gold)
-	cam.zoom = Vector2(1.75, 1.75)
-#	cam.zoom = Vector2(10,10)
+	cam.zoom = Vector2(1.75,1.75)
+#	cam.zoom = Vector2(5,5)
 
 
 #func _physics_process(_delta):

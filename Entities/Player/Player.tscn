@@ -216,6 +216,7 @@ tracks/2/keys = {
 [node name="player" type="KinematicBody2D" groups=[
 "Player",
 ]]
+position = Vector2( -0.595272, 0 )
 collision_layer = 2
 collision_mask = 21
 collision/safe_margin = 0.001
@@ -226,15 +227,30 @@ EFFECT_DIED = ExtResource( 10 )
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Interface" parent="CanvasLayer" instance=ExtResource( 13 )]
+anchor_left = 0.000119037
+anchor_top = -0.0293174
+anchor_right = 1.00012
+anchor_bottom = 0.970683
+margin_left = -2.51978
+margin_top = 1.85452
+margin_right = -2.51978
+margin_bottom = 1.85449
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2( 0.152367, -21.1085 )
 current = true
+drag_margin_h_enabled = true
+drag_margin_v_enabled = true
 smoothing_enabled = true
+smoothing_speed = 7.0
+editor_draw_drag_margin = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="."]
+position = Vector2( 0.152367, -21.1085 )
 shape = SubResource( 1 )
 
 [node name="PlayerHurtBox" parent="." instance=ExtResource( 11 )]
+position = Vector2( 0.152367, -21.1085 )
 collision_layer = 2
 collision_mask = 12
 
@@ -242,6 +258,7 @@ collision_mask = 12
 shape = SubResource( 2 )
 
 [node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 0.152367, -21.1085 )
 scale = Vector2( 4, 4 )
 texture = ExtResource( 2 )
 flip_h = true
@@ -298,7 +315,6 @@ script = ExtResource( 7 )
 
 [node name="SwitchWeapon" type="Node" parent="Statemachine"]
 script = ExtResource( 12 )
-
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
 [connection signal="hp_changed" from="." to="." method="_on_player_hp_changed"]
 [connection signal="hp_max_changed" from="." to="." method="_on_player_hp_max_changed"]

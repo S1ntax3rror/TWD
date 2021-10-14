@@ -1,9 +1,9 @@
 [gd_scene load_steps=3 format=2]
 
 [ext_resource path="res://World/Scripts/LevelGenerator.gd" type="Script" id=1]
-[ext_resource path="res://World/tileset.tres" type="TileSet" id=2]
+[ext_resource path="res://World/final_tileset.tres" type="TileSet" id=2]
 
-[node name="LevelGenerator" type="Node2D" groups=[
+[node name="LevelGenerator" type="YSort" groups=[
 "level",
 ]]
 script = ExtResource( 1 )
@@ -11,10 +11,12 @@ script = ExtResource( 1 )
 [node name="Level" type="TileMap" parent="."]
 tile_set = ExtResource( 2 )
 format = 1
+tile_data = PoolIntArray( 655395, 0, 0 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
-current = true
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.001
 autostart = true
+
+[node name="Objectsorter" type="YSort" parent="."]
