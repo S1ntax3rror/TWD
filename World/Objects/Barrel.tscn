@@ -8,25 +8,22 @@ radius = 14.2345
 height = 18.4895
 
 [sub_resource type="CapsuleShape2D" id=2]
-radius = 27.0509
+radius = 28.8951
 
 [node name="Barrel" instance=ExtResource( 1 )]
 
-[node name="Sprite" parent="." index="0"]
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2( -0.198425, 0 )
+rotation = 1.5708
+shape = SubResource( 1 )
+
+[node name="Sprite" parent="." index="1"]
 position = Vector2( -0.198425, -20.8346 )
 scale = Vector2( 2, 2 )
 texture = ExtResource( 2 )
 region_enabled = true
 region_rect = Rect2( 162, 153, 28, 36 )
 
-[node name="CollisionShape2D" parent="." index="1"]
-position = Vector2( -0.198425, 0 )
-rotation = 1.5708
-shape = SubResource( 1 )
-
-[node name="HurtBox" parent="." index="2"]
-position = Vector2( -0.198425, -20.8346 )
-
-[node name="CollisionShape2D" parent="HurtBox" index="0"]
-position = Vector2( -0.198425, 1.38897 )
+[node name="CollisionShape2D" parent="ObjectHurtBox" index="0"]
+position = Vector2( 1.52588e-05, -20.0573 )
 shape = SubResource( 2 )

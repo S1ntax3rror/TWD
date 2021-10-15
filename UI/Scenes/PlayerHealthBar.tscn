@@ -4,24 +4,23 @@
 [ext_resource path="res://resources/Images/GdQuest/bar/energy_bar/bg.png" type="Texture" id=2]
 [ext_resource path="res://UI/Theme/default_theme.tres" type="Theme" id=3]
 [ext_resource path="res://resources/Images/GdQuest/counter/label_bg.png" type="Texture" id=4]
-[ext_resource path="res://resources/Images/GdQuest/bar/life_bar/label_HP.png" type="Texture" id=5]
+[ext_resource path="res://resources/fonts/alpha/Font.tres" type="DynamicFont" id=5]
 [ext_resource path="res://UI/Scripts/PlayerHealthBar.gd" type="Script" id=6]
 [ext_resource path="res://UI/Scripts/P_HP_Bar.gd" type="Script" id=7]
 [ext_resource path="res://UI/Scripts/P_HP_Counter_label.gd" type="Script" id=8]
 [ext_resource path="res://UI/Scripts/P_HP_Counter_script.gd" type="Script" id=9]
 
-[node name="PlayerHealthBar" type="HBoxContainer"]
-margin_right = 412.0
-margin_bottom = 40.0
+[node name="PlayerHealthBar" type="NinePatchRect"]
+margin_right = 482.0
+margin_bottom = 73.0
 script = ExtResource( 6 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Counter" type="NinePatchRect" parent="."]
-margin_right = 160.0
-margin_bottom = 40.0
-rect_min_size = Vector2( 160, 0 )
+margin_left = 1.0
+margin_top = 1.0
+margin_right = 481.0
+margin_bottom = 74.0
+rect_min_size = Vector2( 480, 0 )
 texture = ExtResource( 4 )
 patch_margin_left = 8
 patch_margin_top = 8
@@ -32,29 +31,17 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="TextureRect" type="TextureRect" parent="Counter"]
-anchor_top = 0.5
-anchor_bottom = 0.5
-margin_top = -12.0
-margin_right = 35.0
-margin_bottom = 12.0
-texture = ExtResource( 5 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
 [node name="Label" type="Label" parent="Counter"]
-anchor_left = 1.0
 anchor_top = 0.5
-anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = -109.776
-margin_top = -15.0
-margin_right = -3.77551
-margin_bottom = 15.0
+margin_left = 15.8493
+margin_top = -34.3787
+margin_right = 222.849
+margin_bottom = 38.6213
 theme = ExtResource( 3 )
-text = "100/100"
-align = 2
+custom_fonts/font = ExtResource( 5 )
+text = "888/888"
+align = 3
 valign = 1
 script = ExtResource( 8 )
 __meta__ = {
@@ -62,12 +49,18 @@ __meta__ = {
 }
 
 [node name="TextureProgress" type="TextureProgress" parent="."]
-margin_left = 164.0
-margin_right = 412.0
-margin_bottom = 40.0
+anchor_left = 0.457604
+anchor_top = 0.195105
+anchor_right = 0.972126
+anchor_bottom = 0.948529
+margin_bottom = -11.0
+rect_scale = Vector2( 1, 1.25 )
 value = 20.0
 texture_under = ExtResource( 2 )
 texture_progress = ExtResource( 1 )
 script = ExtResource( 7 )
+__meta__ = {
+"_edit_use_anchors_": true
+}
 
 [node name="Tween" type="Tween" parent="TextureProgress"]

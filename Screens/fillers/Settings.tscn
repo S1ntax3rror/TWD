@@ -1,5 +1,126 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=7 format=2]
 
-[ext_resource path="res://Screens/fillers/NewGame.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Screens/fillers/NewGame.gd" type="Script" id=1]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/DynamicPixel.tres" type="DynamicFont" id=2]
+[ext_resource path="res://resources/Images/Title/SettingsBG.png" type="Texture" id=3]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=4]
 
-[node name="Settings" instance=ExtResource( 1 )]
+[sub_resource type="DynamicFont" id=1]
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 80
+font_data = ExtResource( 4 )
+
+[node name="Settings" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureRect" type="TextureRect" parent="."]
+margin_right = 1280.0
+margin_bottom = 720.0
+texture = ExtResource( 3 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button" type="Button" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -231.029
+margin_top = -68.3726
+margin_right = 48.9707
+margin_bottom = -20.3726
+hint_tooltip = "Back to Titlescreen"
+custom_fonts/font = ExtResource( 2 )
+action_mode = 0
+text = "back"
+flat = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SoundSettings" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -280.0
+margin_top = -140.0
+margin_right = -141.0
+margin_bottom = -84.0
+rect_scale = Vector2( 2, 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Master" type="HSlider" parent="SoundSettings"]
+margin_right = 139.0
+margin_bottom = 16.0
+value = 100.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="SoundSettings/Master"]
+margin_left = -155.0
+margin_right = -7.0
+margin_bottom = 14.0
+custom_fonts/font = SubResource( 1 )
+text = "Master Volume"
+
+[node name="Music" type="HSlider" parent="SoundSettings"]
+margin_top = 20.0
+margin_right = 139.0
+margin_bottom = 36.0
+value = 100.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="SoundSettings/Music"]
+margin_left = -155.0
+margin_right = -7.0
+margin_bottom = 14.0
+custom_fonts/font = SubResource( 1 )
+text = "Music Volume"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SoundEffect" type="HSlider" parent="SoundSettings"]
+margin_top = 40.0
+margin_right = 139.0
+margin_bottom = 56.0
+value = 100.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="SoundSettings/SoundEffect"]
+margin_left = -155.0
+margin_right = -7.0
+margin_bottom = 14.0
+custom_fonts/font = SubResource( 1 )
+text = "Effect Volume"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="KeyBinds" type="Node" parent="."]
+
+[node name="Label" type="Label" parent="."]
+margin_left = 50.0
+margin_top = 50.0
+margin_right = 530.0
+margin_bottom = 120.0
+custom_fonts/font = SubResource( 2 )
+text = "Settings"
+[connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]

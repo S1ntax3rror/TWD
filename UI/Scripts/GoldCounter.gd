@@ -1,13 +1,14 @@
 extends NinePatchRect
 
-onready var label = $Label
-var gold = 100
+onready var label = $box/Label
+
+var score = 0
 
 func _ready():
 	pass
 
 
-func change_gold(value: int):
-	gold += value
-	label.text = gold as String
+func change_score(value: int):
+	score += value
+	label.text = score as String
 

@@ -1,16 +1,99 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=16 format=2]
 
-[ext_resource path="res://resources/Images/titeldraft.png" type="Texture" id=1]
+[ext_resource path="res://resources/Images/Title/TitleScreenBG.png" type="Texture" id=1]
 [ext_resource path="res://Screens/buttons/SettingsButton.tscn" type="PackedScene" id=2]
 [ext_resource path="res://Screens/buttons/Start_Game_Button.tscn" type="PackedScene" id=3]
 [ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f0.png" type="Texture" id=4]
 [ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=5]
 [ext_resource path="res://Screens/Title_Screen.gd" type="Script" id=6]
 [ext_resource path="res://Screens/fade/FadeIn.tscn" type="PackedScene" id=7]
+[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f1.png" type="Texture" id=8]
+[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f3.png" type="Texture" id=9]
+[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f5.png" type="Texture" id=10]
+[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f2.png" type="Texture" id=11]
+[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f4.png" type="Texture" id=12]
+[ext_resource path="res://Screens/buttons/Quit_Button.tscn" type="PackedScene" id=13]
 
 [sub_resource type="DynamicFont" id=1]
 size = 24
 font_data = ExtResource( 5 )
+
+[sub_resource type="Animation" id=2]
+resource_name = "IdlePlayer"
+length = 0.5
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("CharacterSprites/Character:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("CharacterSprites/Character2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.1, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("CharacterSprites/Character3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.2, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("CharacterSprites/Character4:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0.3, 0.4 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("CharacterSprites/Character5:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0.4, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("CharacterSprites/Character6:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
 
 [node name="Title_Screen" type="Control"]
 anchor_right = 1.0
@@ -20,72 +103,152 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Menu" type="VBoxContainer" parent="."]
-margin_left = 50.0
-margin_top = 105.0
-margin_right = 1030.0
-margin_bottom = 690.0
+[node name="TextureRect" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -1.49829
+margin_right = -1.49829
+margin_bottom = 6.10352e-05
+texture = ExtResource( 1 )
+expand = true
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Logo" type="TextureRect" parent="Menu"]
-margin_right = 980.0
-margin_bottom = 100.0
-rect_min_size = Vector2( 500, 100 )
-texture = ExtResource( 1 )
-expand = true
+[node name="CharacterSprites" type="Container" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
-[node name="CenterRow" type="HBoxContainer" parent="Menu"]
-margin_top = 104.0
-margin_right = 980.0
-margin_bottom = 360.0
-size_flags_vertical = 3
-
-[node name="Buttons" type="VBoxContainer" parent="Menu/CenterRow"]
-margin_right = 488.0
-margin_bottom = 256.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
-custom_constants/separation = 10
-alignment = 1
-
-[node name="Start_Game_Button" parent="Menu/CenterRow/Buttons" instance=ExtResource( 3 )]
-margin_top = 63.0
-margin_right = 488.0
-margin_bottom = 123.0
-scene_to_load = "res://Main.tscn"
-
-[node name="SettingsButton" parent="Menu/CenterRow/Buttons" instance=ExtResource( 2 )]
-margin_top = 133.0
-margin_right = 488.0
-margin_bottom = 193.0
-rect_min_size = Vector2( 360, 60 )
-
-[node name="CenterContainer" type="CenterContainer" parent="Menu/CenterRow"]
-margin_left = 492.0
-margin_right = 980.0
-margin_bottom = 256.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Character" type="TextureRect" parent="Menu/CenterRow/CenterContainer"]
-margin_left = 116.0
-margin_right = 372.0
-margin_bottom = 256.0
-rect_min_size = Vector2( 256, 256 )
+[node name="Character" type="TextureRect" parent="CharacterSprites"]
+margin_left = 896.286
+margin_top = 465.406
+margin_right = 1024.29
+margin_bottom = 593.406
+rect_min_size = Vector2( 128, 128 )
 texture = ExtResource( 4 )
 expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
-[node name="VersionLabel" type="Label" parent="Menu"]
-margin_top = 452.0
-margin_right = 980.0
-margin_bottom = 497.0
+[node name="Character2" type="TextureRect" parent="CharacterSprites"]
+visible = false
+margin_left = 896.286
+margin_top = 465.406
+margin_right = 1024.29
+margin_bottom = 593.406
+rect_min_size = Vector2( 128, 128 )
+texture = ExtResource( 8 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Character3" type="TextureRect" parent="CharacterSprites"]
+visible = false
+margin_left = 896.286
+margin_top = 465.406
+margin_right = 1024.29
+margin_bottom = 593.406
+rect_min_size = Vector2( 128, 128 )
+texture = ExtResource( 11 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Character4" type="TextureRect" parent="CharacterSprites"]
+visible = false
+margin_left = 896.286
+margin_top = 465.406
+margin_right = 1024.29
+margin_bottom = 593.406
+rect_min_size = Vector2( 128, 128 )
+texture = ExtResource( 9 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Character5" type="TextureRect" parent="CharacterSprites"]
+visible = false
+margin_left = 896.286
+margin_top = 465.406
+margin_right = 1024.29
+margin_bottom = 593.406
+rect_min_size = Vector2( 128, 128 )
+texture = ExtResource( 12 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Character6" type="TextureRect" parent="CharacterSprites"]
+visible = false
+margin_left = 896.286
+margin_top = 465.406
+margin_right = 1024.29
+margin_bottom = 593.406
+rect_min_size = Vector2( 128, 128 )
+texture = ExtResource( 10 )
+expand = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="VersionLabel" type="Label" parent="."]
+margin_left = 54.2379
+margin_top = 628.94
+margin_right = 1234.24
+margin_bottom = 673.94
 size_flags_vertical = 6
 custom_fonts/font = SubResource( 1 )
 text = "Version 1.0 Alpha
 JK Production"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+margin_left = 52.5016
+margin_top = 344.969
+margin_right = 601.502
+margin_bottom = 605.969
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_constants/separation = 10
+alignment = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Start_Game_Button" parent="Buttons" instance=ExtResource( 3 )]
+margin_top = 30.0
+margin_right = 549.0
+margin_bottom = 90.0
+rect_min_size = Vector2( 360, 60 )
+scene_to_load = "res://Main.tscn"
+
+[node name="SettingsButton" parent="Buttons" instance=ExtResource( 2 )]
+margin_top = 100.0
+margin_right = 549.0
+margin_bottom = 160.0
+rect_min_size = Vector2( 360, 60 )
+scene_to_load = "res://Screens/fillers/Settings.tscn"
+
+[node name="Quit" parent="Buttons" instance=ExtResource( 13 )]
+margin_top = 170.0
+margin_right = 549.0
+margin_bottom = 230.0
+rect_min_size = Vector2( 360, 60 )
 
 [node name="FadeIn" parent="." instance=ExtResource( 7 )]
 visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "IdlePlayer"
+anims/IdlePlayer = SubResource( 2 )
 [connection signal="fade_finished" from="FadeIn" to="." method="_on_FadeIn_fade_finished"]

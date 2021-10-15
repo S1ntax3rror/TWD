@@ -85,7 +85,7 @@ func _reset() -> void:
 func _transition_up() -> void:
 	_update_boss_chamber()
 	_state.random_index = -1
-	_state.offset = _state.start_offset
+	_state.offset = Vector2(_state.start_offset.x+1, _state.start_offset.y)
 	_state.counter = 0
 
 
@@ -151,7 +151,7 @@ func _update_next_position(dir: String) -> void:
 			else _state.random_index
 		)
 		_state.delta = STEP_DOWN[_state.random_index]
-
+		
 		var horizontal_chance := _rng.randf()
 		if _state.delta.is_equal_approx(Vector2.LEFT):
 			_state.random_index = 0 if _state.offset.x > 1 and horizontal_chance < _horizontal_chance else 4
@@ -189,8 +189,12 @@ func _update_next_position(dir: String) -> void:
 			elif _state.offset.x == grid_size.x - 1:
 				_state.random_index = 0 if horizontal_chance < _horizontal_chance else 4
 
-		_state.delta = STEP_UP[_state.random_index]
+		if _state.offset.x - 1 == _state.start_offset.x and _state.offset.y == _state.start_offset.y:
+			_state.delta = Vector2.UP
+		else:
+			_state.delta = STEP_UP[_state.random_index]
 		_state.offset += _state.delta
+		
 
 
 
@@ -234,9 +238,6 @@ func _set_special_chamber() -> void:
 
 #place start room and update state
 func _set_start_room() -> void:
-#	_copy_room(_state.offset, _rooms.Type.Start)
-#	_state.path.push_back({"offset": _state.offset, "type": _rooms.Type.Start})
-#	yield(timer, "timeout")
 	_state.path[0].type = _rooms.Type.Start
 
 

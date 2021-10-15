@@ -15,6 +15,7 @@ collision_layer = 8
 script = ExtResource( 3 )
 
 [node name="Sprite" type="Sprite" parent="." index="0"]
+position = Vector2( -0.529732, -0.529732 )
 rotation = 0.785232
 texture = ExtResource( 2 )
 
@@ -32,7 +33,7 @@ shape = SubResource( 1 )
 [node name="Daggersound" type="AudioStreamPlayer2D" parent="." index="5"]
 stream = ExtResource( 4 )
 pitch_scale = 1.5
-
+[connection signal="area_entered" from="." to="." method="_on_Dagger_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_PlayerDagger_body_entered"]
 [connection signal="screen_entered" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_entered"]
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]

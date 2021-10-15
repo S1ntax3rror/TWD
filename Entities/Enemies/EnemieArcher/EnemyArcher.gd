@@ -10,7 +10,8 @@ var path_outdated = true
 func _ready():
 	hp = 40
 	hp_max = 40
-	visibility_range = 1000
+	visibility_range = 200
+	attack_range = 500
 	enemie_type = "archer"
 	set_physics_process(false)
 
@@ -68,10 +69,11 @@ func fire():
 	var bullet = dagger.instance()
 	#make bullet know its owner and owner know its bullet
 	bullet.player_or_enemie = self.name
+	bullet.player_or_enemie_hurtbox = "EnemyHurtBox"
 	bullet_name = bullet.player_or_enemie
 	#add bullet to tree
 	get_tree().current_scene.add_child(bullet)
-	bullet.global_position = global_position
+	bullet.global_position = Vector2(global_position.x, global_position.y - 20)
 	var dagger_rotation = bullet.global_position.direction_to(player.global_position).angle()
 	bullet.rotation = dagger_rotation
 

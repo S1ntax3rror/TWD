@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://Entities/Enemies/EnemyBase.gd" type="Script" id=1]
 [ext_resource path="res://resources/HurtBox.tscn" type="PackedScene" id=2]
 [ext_resource path="res://UI/Scenes/HealthBar.tscn" type="PackedScene" id=3]
+[ext_resource path="res://resources/SoundsAndMusic/KleinesMonsterbaellelistirbt.wav" type="AudioStream" id=4]
 
 [node name="EnemyBase" type="KinematicBody2D"]
 collision_layer = 4
@@ -29,6 +30,10 @@ collision_mask = 2147483651
 
 [node name="KnockbackEnabler" type="RayCast2D" parent="."]
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 4 )
+
+[node name="Timer" type="Timer" parent="."]
 [connection signal="hp_changed" from="." to="." method="_on_EnemyBase_hp_changed"]
 [connection signal="area_entered" from="EnemyHurtBox" to="." method="_on_EnemyHurtBox_area_entered"]
 

@@ -12,6 +12,7 @@ onready var line_of_sight = $LineOfSight
 onready var health_bar = $HealthBar
 onready var knockback_tween = $KnockbackTween
 onready var knock_enabler = $KnockbackEnabler
+onready var death_audio = $AudioStreamPlayer2D
 onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
 onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
@@ -121,10 +122,15 @@ func receive_knockback(damage_source_pos: Vector2, received_damage: int):
 
 #Handles enemie death
 func death():
+	set_physics_process(false)
 	spawn_effect(death_effect)
+	death_audio.play()
+	hide()
 	if player:
 		var gold = _rng.randi_range(worth/3*2,worth)
-		player.interface.gold_update(gold)
+		player.interface.score_update(gold)
+	$Timer.start(0.3)
+	yield($Timer, "timeout")
 	queue_free()
 
 

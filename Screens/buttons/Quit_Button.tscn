@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/DynamicPixel.tres" type="DynamicFont" id=1]
+[ext_resource path="res://Screens/buttons/Quit_Button.gd" type="Script" id=2]
+
+[node name="Quit" type="Button"]
+margin_right = 474.0
+margin_bottom = 82.0
+hint_tooltip = "Exit Game"
+flat = true
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="."]
+anchor_top = 0.5
+anchor_bottom = 0.5
+margin_top = -29.5
+margin_right = 360.0
+margin_bottom = 30.5
+rect_min_size = Vector2( 360, 60 )
+custom_fonts/font = ExtResource( 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 5
+custom_constants/shadow_offset_y = 5
+text = "Quit"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+[connection signal="pressed" from="." to="." method="_on_Quit_pressed"]

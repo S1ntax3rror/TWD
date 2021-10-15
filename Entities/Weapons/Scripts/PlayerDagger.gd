@@ -3,9 +3,13 @@ extends "res://resources/Scripts/HitBox.gd"
 onready var delete_timer = $DeleteTimer
 onready var dagger_sound = $Daggersound
 onready var audio_timer = $AudioTimer
+onready var sprite = $Sprite
+
 export var speed = 1000
 
 var playback_time := 0.0
+var size = Vector2(30,15)
+var player_or_enemie_hurtbox = "PlayerHurtBox"
 
 func _ready():
 	damage = 10
@@ -45,3 +49,8 @@ func _on_DeleteTimer_timeout():
 
 func _on_VisibilityNotifier2D_screen_entered():
 	delete_timer.stop()
+
+
+func _on_Dagger_area_entered(area):
+	if area.name != player_or_enemie_hurtbox:
+		destroy()
