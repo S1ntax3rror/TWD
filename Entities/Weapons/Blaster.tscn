@@ -36,6 +36,7 @@ scale = Vector2( 2.12699, 0.978138 )
 [node name="BlaserSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 3 )
 autoplay = true
+bus = "Effect"
 
 [node name="AudioTimer" type="Timer" parent="."]
 [connection signal="area_entered" from="." to="." method="_on_Blaster_area_entered"]

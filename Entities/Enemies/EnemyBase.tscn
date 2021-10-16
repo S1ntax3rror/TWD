@@ -32,6 +32,8 @@ collision_mask = 2147483651
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 4 )
+pitch_scale = 0.87
+bus = "Effect"
 
 [node name="Timer" type="Timer" parent="."]
 [connection signal="hp_changed" from="." to="." method="_on_EnemyBase_hp_changed"]

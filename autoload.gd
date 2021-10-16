@@ -1,5 +1,7 @@
 extends Node
 
+signal volume_changed (type)
+
 #Boss
 var shield_minions_alive = 0
 var shield_used = false
@@ -17,3 +19,23 @@ var first_room = true
 func calc_dmg(dmg: float, shield: float):
 	dmg = dmg - dmg * shield
 	return dmg
+
+#settings
+var master_volume = 100
+var effect_volume = 100
+var music_volume = 100
+
+func change_volume(type, value):
+	if type == "master_volume":
+		master_volume = value
+		emit_signal("volume_changed", type)
+	elif type == "effect_volume":
+		effect_volume = value
+		emit_signal("volume_changed", type)
+	elif type == "music_volume":
+		music_volume = value
+		emit_signal("volume_changed", type)
+
+
+func _on_AudioStreamPlayer_finished():
+	$AudioStreamPlayer.play()

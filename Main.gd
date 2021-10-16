@@ -32,3 +32,7 @@ func _physics_process(_delta):
 		player.global_position = get_tree().get_nodes_in_group("Player_spawn")[0].global_position
 		print(get_tree().get_nodes_in_group("Player_spawn")[0])
 		
+
+
+func _on_DungeonMusic_finished():
+	$DungeonMusic.play()

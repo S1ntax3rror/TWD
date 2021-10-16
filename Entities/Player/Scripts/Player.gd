@@ -40,6 +40,7 @@ var secondary_weapon = "blaser"
 
 func _ready():
 	interface.initialize(hp_max, score)
+#	Autoload.connect("volume_changed", self, "_on_Volume_Changed")
 	cam.zoom = Vector2(1.75,1.75)
 #	cam.zoom = Vector2(5,5)
 
@@ -100,3 +101,5 @@ func _on_player_hp_changed(new_hp):
 # warning-ignore:unused_argument
 func _on_player_hp_max_changed(new_hp_max):
 	pass # Replace with function body.
+
+

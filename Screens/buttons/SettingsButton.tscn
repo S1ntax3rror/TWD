@@ -8,4 +8,4 @@ hint_tooltip = "Open Settings"
 scene_to_load = "res://Screens/fillers/NewGame.tscn"
 
 [node name="Label" parent="." index="0"]
-text = "Settings"
+text = " Settings"

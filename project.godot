@@ -39,12 +39,13 @@ _global_script_class_icons={
 [application]
 
 config/name="RoguelikeMA"
-run/main_scene="res://Main.tscn"
+run/main_scene="res://Screens/Title_Screen.tscn"
 config/icon="res://icon.png"
 
 [autoload]
 
 AL="*res://autoload.gd"
+Autoload="*res://Autoload.tscn"
 
 [display]
 

@@ -63,3 +63,4 @@ environment = SubResource( 2 )
 
 [node name="LaserSound" type="AudioStreamPlayer2D" parent="." index="8"]
 stream = ExtResource( 7 )
+bus = "Effect"
