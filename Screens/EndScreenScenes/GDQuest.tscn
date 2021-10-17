@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://Screens/EndScreenScenes/RessoucesTemplate.tscn" type="PackedScene" id=1]
+
+[node name="GDQuest" instance=ExtResource( 1 )]
+margin_left = 0.629974
+margin_top = -0.687515
+margin_right = 430.63
+margin_bottom = 26.3125
+text = "GDQuest"
+
+[node name="Code" parent="." index="0"]
+margin_right = 508.0
+text = "Code"

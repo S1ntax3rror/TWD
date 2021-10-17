@@ -5,11 +5,12 @@
 [ext_resource path="res://resources/Images/remakes/Swordman/SwordmanIdle.png" type="Texture" id=3]
 [ext_resource path="res://resources/Images/remakes/Swordman/SwordmanRun.png" type="Texture" id=4]
 
-[sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 3.91593, 6.16574 )
+[sub_resource type="CapsuleShape2D" id=1]
+radius = 18.6408
+height = 16.0644
 
 [sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 5.06498, 7.2264 )
+extents = Vector2( 20.26, 28.904 )
 
 [sub_resource type="Animation" id=3]
 length = 0.6
@@ -92,15 +93,17 @@ tracks/2/keys = {
 }
 
 [node name="Swordman" instance=ExtResource( 2 )]
-scale = Vector2( 4, 4 )
 script = ExtResource( 1 )
 
 [node name="CollisionShape2D" parent="." index="0"]
-position = Vector2( 0.618721, 0.353554 )
+position = Vector2( 0.202995, -16.8212 )
 shape = SubResource( 1 )
 
+[node name="EnemyHurtBox" parent="." index="1"]
+position = Vector2( -0.833145, -20.0967 )
+
 [node name="CollisionShape2D" parent="EnemyHurtBox" index="0"]
-position = Vector2( 0.530327, 0.265163 )
+position = Vector2( 1.53146, 3.60227 )
 shape = SubResource( 2 )
 
 [node name="AnimationPlayer" parent="." index="2"]
@@ -109,30 +112,50 @@ anims/Idle = SubResource( 3 )
 anims/Run = SubResource( 4 )
 
 [node name="Sprite" parent="." index="3"]
+position = Vector2( -0.33371, -16.0181 )
+scale = Vector2( 4, 4 )
 texture = ExtResource( 3 )
 hframes = 6
 
 [node name="Sprite2" type="Sprite" parent="." index="4"]
 visible = false
+position = Vector2( -0.704468, -16.3471 )
+scale = Vector2( 4, 4 )
 texture = ExtResource( 4 )
 hframes = 6
 
+[node name="LineOfSight" parent="." index="5"]
+position = Vector2( -0.833145, -20.0967 )
+
 [node name="HealthBar" parent="." index="6"]
 modulate = Color( 1, 1, 1, 0.478431 )
-margin_left = -9.0
-margin_top = -12.0
-margin_right = 9.0
-margin_bottom = -8.0
+margin_left = -34.0
+margin_top = -59.0
+margin_right = 34.0
+margin_bottom = -51.0
 
 [node name="VisibilityNotifier2D" parent="." index="8"]
-position = Vector2( 0.23597, 0 )
+position = Vector2( -0.492062, -20.0967 )
 scale = Vector2( 2.86415, 1 )
+
+[node name="KnockbackEnabler" parent="." index="9"]
+position = Vector2( -0.833145, -20.0967 )
+
+[node name="AudioStreamPlayer2D" parent="." index="10"]
+position = Vector2( -0.833145, -20.0967 )
+volume_db = -6.0
 
 [node name="Pathupdater" type="Timer" parent="." index="12"]
 wait_time = 0.2
+one_shot = true
 
 [node name="AttackCooldown" type="Timer" parent="." index="13"]
 one_shot = true
+
+[node name="ShadowTimer" type="Timer" parent="." index="14"]
+wait_time = 2.0
+one_shot = true
 [connection signal="timeout" from="Pathupdater" to="." method="_on_Pathupdater_timeout"]
+[connection signal="timeout" from="ShadowTimer" to="." method="_on_ShadowTimer_timeout"]
 
 [editable path="EnemyHurtBox"]

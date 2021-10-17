@@ -18,6 +18,7 @@ func _ready():
 
 
 func die():
+	AL.objects_destroied += 1
 	deffect.play()
 	if get_tree().has_group("Player"):
 		player = get_tree().get_nodes_in_group("Player")[0]
@@ -27,6 +28,7 @@ func die():
 	hide()
 	colshape.set_deferred("disabled", true)
 	hurtbox.set_deferred("monitorable", false)
+	hurtbox.set_deferred("monitoring", false)
 	if deffect.playing:
 		yield(deffect, "finished")
 	queue_free()

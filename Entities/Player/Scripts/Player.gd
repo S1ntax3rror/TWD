@@ -16,6 +16,9 @@ onready var walk_sound = $Walksound
 onready var dash_sound = $Dashsound
 onready var death_sound = $DeathSound
 onready var cam = $Camera2D
+onready var continue_to_end = $Continue
+onready var scoresteal = $CanvasLayer/Interface/ScoreCounter
+onready var EnterEndLable = $CanvasLayer/Interface/EnterEnd
 
 export var speed = 250
 export var dash_range = 2000
@@ -33,9 +36,10 @@ var size:int  = 64
 var hp_max: int = 250 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
 var dead = false
-var score = 10
+var score = 0
 var main_weapon = "dagger"
 var secondary_weapon = "blaser"
+var _rng = RandomNumberGenerator.new()
 
 
 func _ready():
@@ -43,6 +47,14 @@ func _ready():
 	interface.initialize(hp, hp_max, score)
 	cam.zoom = Vector2(1.75,1.75)
 #	cam.zoom = Vector2(5,5)
+
+
+# warning-ignore:unused_argument
+func _physics_process(delta):
+	if AL.boss_slain == true:
+		if Input.is_action_pressed("continue"):
+# warning-ignore:return_value_discarded
+			get_tree().change_scene("res://Screens/EndScreen.tscn")
 
 
 func set_hp(variable):
@@ -74,9 +86,19 @@ func spawn_effect(EFFECT: PackedScene, effect_position: Vector2 = global_positio
 
 
 func spawn_dmg_indicator(damage: int):
-	var indicator = spawn_effect(DAMAGE_INDICATOR)
+	var indicator = spawn_effect(DAMAGE_INDICATOR,  global_position+Vector2(_rng.randi_range(-size/1, size/1), _rng.randi_range(-size*0.4-size/2, -size-size/2)))
 	if indicator:
 		indicator.label.text = str(damage)
+
+
+func enter_endscreen():
+	continue_to_end.play("Bounce")
+
+
+func update_end():
+	AL.score = scoresteal.score
+	EnterEndLable.show()
+	continue_to_end.play("Bounce")
 
 
 func _on_PlayerHurtBox_area_entered(area):
@@ -85,7 +107,7 @@ func _on_PlayerHurtBox_area_entered(area):
 			set_hp(hp-area.damage)
 			spawn_effect(hit_effect)
 			spawn_dmg_indicator(area.damage)
-		print("dmg taken", "  ", area.name, self.name)
+#		print("dmg taken", "  ", area.name, self.name)
 
 
 func _on_player_hp_changed(new_hp):
@@ -97,5 +119,3 @@ func _on_player_hp_changed(new_hp):
 # warning-ignore:unused_argument
 func _on_player_hp_max_changed(new_hp_max):
 	pass # Replace with function body.
-
-

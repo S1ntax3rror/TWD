@@ -29,6 +29,7 @@ scale = Vector2( 0.977728, 0.599096 )
 shape = SubResource( 1 )
 
 [node name="AudioTimer" type="Timer" parent="." index="4"]
+autostart = true
 
 [node name="Daggersound" type="AudioStreamPlayer2D" parent="." index="5"]
 stream = ExtResource( 4 )

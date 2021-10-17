@@ -21,10 +21,12 @@ var action_range = 1
 func _ready():
 	animation_player.play("Idle_Left")
 	action()
-	hp = 500
-	hp_max = 500
+	hp = 1500
+	hp_max = 1500
 	enemie_type = "viggi"
 	knockback_modifier = 0
+	worth = 150
+	size = 100
 	
 	t.set_wait_time(0.02)
 	t.set_one_shot(true)
@@ -43,9 +45,7 @@ func action():
 	currently_active = true
 	select_animation()
 	#Give the Player some time
-	print("starting")
 	yield(get_tree().create_timer(2),"timeout")
-	print("stoping")
 	#play action
 	if state != "died":
 		if hp < hp_max*0.3 and AL.shield_used == false:
@@ -71,7 +71,7 @@ func select_animation():
 
 func laser_attack():
 	#Set Laser Variables
-	print("laser")
+#	print("laser")
 	Laser_Weapon.show()
 	Laser_Weapon.set_is_casting(true)
 	var laser_dir = Vector2(1,0)
@@ -115,7 +115,7 @@ func laser_attack():
 
 
 func protect():
-	print("protect")
+#	print("protect")
 	animation_player.play("Protect")
 	#spawn minions on position 2Ds in group viggishield
 	var nodes = get_tree().get_nodes_in_group("Shield_pos")
@@ -142,7 +142,7 @@ func protect():
 
 
 func spawn():
-	print("spawn")
+#	print("spawn")
 	for _x in range(0,3):
 		var minion_missle = Minion.instance()
 		get_tree().current_scene.add_child(minion_missle)
@@ -152,8 +152,11 @@ func spawn():
 
 
 func boss_death():
-	print("death")
+	player.scoresteal.score += worth
+	AL.win = true
 	AL.boss_death = true
+	AL.boss_slain = true
+	player.update_end()
 	death_played = true
 	health_bar.hide()
 	animation_player.play("death")

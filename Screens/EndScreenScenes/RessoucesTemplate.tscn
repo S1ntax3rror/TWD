@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/EndScreenScore.tres" type="DynamicFont" id=1]
+
+[node name="GDQuest" type="Label"]
+margin_right = 296.0
+margin_bottom = 27.0
+custom_fonts/font = ExtResource( 1 )
+text = "GameSupplyGuy"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Code" type="Label" parent="."]
+margin_left = 347.0
+margin_right = 439.0
+margin_bottom = 27.0
+custom_fonts/font = ExtResource( 1 )
+text = "Grafics"
+__meta__ = {
+"_edit_use_anchors_": false
+}

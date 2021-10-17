@@ -9,6 +9,7 @@ func _ready():
 
 
 func change_score(value: int):
-	score += value
-	label.text = score as String
+	if AL.score_active == true:
+		score += value
+		label.text = score as String
 

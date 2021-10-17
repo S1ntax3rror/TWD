@@ -4,19 +4,21 @@ onready var slash = preload("res://Entities/Weapons/SwordmanSlash.tscn")
 onready var attack_cooldown = $AttackCooldown
 onready var idle_sprite = $Sprite
 onready var run_sprite = $Sprite2
+onready var shadow_time = $ShadowTimer
 
 var player_in_attack_range = false
 var path_outdated = true
+var shadow_timer_triggered = false
 
 func _ready():
 	hp = 80
 	hp_max = hp
-	visibility_range = 300
-	attack_range = 100
+	visibility_range = 1000
+	attack_range = 75
 	enemie_type = "swordman"
-	speed = 300
+	speed = 450
 	set_physics_process(false)
-	state = "run"
+	state = "idle"
 
 
 func _physics_process(_delta):
@@ -25,12 +27,11 @@ func _physics_process(_delta):
 		player_spotted = check_player_in_range()
 		player_dead = player.dead
 		if player_spotted:
-			last_seen_pos = player.global_position
 			player_in_attack_range = check_player_in_attack_range()
 			
 	if state == "idle":
-		if player_spotted == true:
-			animation_player.play("Idle")
+		animation_player.play("Idle")
+		if player_spotted == true and player_dead == false:
 			state = "run"
 
 	elif state == "run":
@@ -57,38 +58,57 @@ func move():
 
 
 func sword_run():
+	
+	animation_player.play("Run")
+	
 	if velocity.x < 0:
 		idle_sprite.flip_h = true
 		run_sprite.flip_h = true
-	elif is_equal_approx(velocity.x, 0):
-		pass
-	else:
+	elif velocity.x > 0:
 		idle_sprite.flip_h = false
 		run_sprite.flip_h = false
-	animation_player.play("Run")
 
 	if player and level_navigaition:
 		if path_outdated == true:
-			if player_spotted == true and player_dead == false:
-				generate_path_swordy(true)
-			elif player_dead == false:
-				generate_path_swordy(false)
-				
+			generate_path_swordy(player_spotted)
 			$Pathupdater.start()
 			path_outdated = false
-		navigate()
+			last_seen_pos = player.global_position
+
+	navigate_swordy()
 	move()
 	
 	#check if state transition is needed
 	if player_in_attack_range:
 		state = "attack"
+	elif player_dead == true:
+		state = "idle"
+	elif path.size() < 2:
+		state = "idle"
+
+
+func navigate_swordy(): #define next position to go to
+	if path.size() > 1:
+		velocity = global_position.direction_to(path[1]) * speed
+		
+		if global_position.distance_to(path[0]) < 25:
+			path.pop_front()
 
 
 func generate_path_swordy(vision):
-	if level_navigaition != null and player != null and vision == true:
+	print("generating", global_position)
+	if vision == true:
+		if shadow_timer_triggered == true:
+			shadow_timer_triggered = false
+
 		path = level_navigaition.get_simple_path(global_position, player.global_position, false)
-	elif vision == false and last_seen_pos:
+
+	elif vision == false and last_seen_pos.distance_to(global_position) > 30:
 		path = level_navigaition.get_simple_path(global_position, last_seen_pos, false)
+		if shadow_timer_triggered == false:
+			shadow_time.start()
+			shadow_timer_triggered = true
+
 	else:
 		state = "idle"
 
@@ -96,6 +116,7 @@ func generate_path_swordy(vision):
 func fire():
 	#create bullet
 	var bullet = slash.instance()
+	bullet.start_pos = global_position
 	bullet.destination = player.global_position
 	#make bullet know its owner and owner know its bullet
 	bullet.player_or_enemie = self.name
@@ -109,3 +130,7 @@ func fire():
 
 func _on_Pathupdater_timeout():
 	path_outdated = true
+
+
+func _on_ShadowTimer_timeout():
+	state = "idle"

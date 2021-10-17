@@ -39,3 +39,15 @@ func change_volume(type, value):
 
 func _on_AudioStreamPlayer_finished():
 	$AudioStreamPlayer.play()
+
+
+#EndScreen
+var enemiesslain = 0
+var boss_slain = false
+var win = false
+var objects_destroied = 0
+var score = 0
+var time = 0
+
+#player
+var score_active = false

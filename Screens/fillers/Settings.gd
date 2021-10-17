@@ -93,3 +93,7 @@ func _on_SoundEffect_value_changed(value):
 		print(AudioServer.get_bus_volume_db(1))
 	else:
 		AudioServer.set_bus_mute(1, true)
+
+
+func _on_AudioStreamPlayer_finished():
+	$AudioStreamPlayer.play()

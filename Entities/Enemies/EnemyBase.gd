@@ -62,7 +62,7 @@ func navigate(): #define next position to go to
 	if path.size() > 1:
 		velocity = global_position.direction_to(path[1]) * speed
 		
-		if global_position == path[0]:
+		if is_equal_approx(global_position.x, path[0].x) and is_equal_approx(global_position.y, path[0].y):
 			path.pop_front()
 
 
@@ -123,9 +123,12 @@ func receive_knockback(damage_source_pos: Vector2, received_damage: int):
 
 #Handles enemie death
 func death():
+	AL.enemiesslain += 1
 	set_physics_process(false)
 	spawn_effect(death_effect)
 	death_audio.play()
+	$EnemyHurtBox.monitorable = false
+	$EnemyHurtBox.monitoring = false
 	hide()
 	if player:
 		var gold = _rng.randi_range(worth/3*2,worth)
@@ -147,7 +150,7 @@ func spawn_effect(EFFECT: PackedScene, effect_position: Vector2 = global_positio
 
 #Shows damage taken
 func spawn_dmg_indicator(damage: int):
-	var indicator = spawn_effect(DAMAGE_INDICATOR, global_position+Vector2(_rng.randi_range(-size/2, size/2), _rng.randi_range(-size*0.4, -size*0.6)))
+	var indicator = spawn_effect(DAMAGE_INDICATOR, global_position+Vector2(_rng.randi_range(-size/0.7, size/0.7), _rng.randi_range(-size*0.4-size/2, -size-size/2)))
 	if indicator:
 		indicator.label.text = str(damage)
 

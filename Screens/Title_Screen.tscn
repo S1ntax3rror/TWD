@@ -4,7 +4,7 @@
 [ext_resource path="res://Screens/buttons/SettingsButton.tscn" type="PackedScene" id=2]
 [ext_resource path="res://Screens/buttons/Start_Game_Button.tscn" type="PackedScene" id=3]
 [ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f0.png" type="Texture" id=4]
-[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=5]
+[ext_resource path="res://Screens/VersionLabel.tscn" type="PackedScene" id=5]
 [ext_resource path="res://Screens/Title_Screen.gd" type="Script" id=6]
 [ext_resource path="res://Screens/fade/FadeIn.tscn" type="PackedScene" id=7]
 [ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f1.png" type="Texture" id=8]
@@ -14,12 +14,9 @@
 [ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f4.png" type="Texture" id=12]
 [ext_resource path="res://Screens/buttons/Quit_Button.tscn" type="PackedScene" id=13]
 [ext_resource path="res://resources/SoundsAndMusic/Knopf.wav" type="AudioStream" id=14]
+[ext_resource path="res://resources/SoundsAndMusic/music/TitleMusic.wav" type="AudioStream" id=15]
 
-[sub_resource type="DynamicFont" id=1]
-size = 24
-font_data = ExtResource( 5 )
-
-[sub_resource type="Animation" id=2]
+[sub_resource type="Animation" id=1]
 resource_name = "IdlePlayer"
 length = 0.5
 loop = true
@@ -200,18 +197,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="VersionLabel" type="Label" parent="."]
-margin_left = 54.2379
-margin_top = 628.94
-margin_right = 1234.24
-margin_bottom = 673.94
-size_flags_vertical = 6
-custom_fonts/font = SubResource( 1 )
-text = "Version 1.0 Alpha
-JK Production"
-__meta__ = {
-"_edit_use_anchors_": false
-}
+[node name="VersionLabel" parent="." instance=ExtResource( 5 )]
 
 [node name="Buttons" type="VBoxContainer" parent="."]
 margin_left = 52.5016
@@ -253,9 +239,16 @@ visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "IdlePlayer"
-anims/IdlePlayer = SubResource( 2 )
+anims/IdlePlayer = SubResource( 1 )
 
 [node name="Master" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 14 )
 pitch_scale = 2.0
+
+[node name="TitleMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 15 )
+volume_db = -10.0
+autoplay = true
+bus = "Music"
 [connection signal="fade_finished" from="FadeIn" to="." method="_on_FadeIn_fade_finished"]
+[connection signal="finished" from="TitleMusic" to="." method="_on_TitleMusic_finished"]
