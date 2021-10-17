@@ -35,10 +35,8 @@ __meta__ = {
 script = ExtResource( 8 )
 
 [node name="TextureRect" type="TextureRect" parent="."]
-margin_left = -4.48987
-margin_top = 2.24487
-margin_right = 1275.51
-margin_bottom = 722.245
+margin_right = 1280.0
+margin_bottom = 720.0
 texture = ExtResource( 3 )
 expand = true
 __meta__ = {

@@ -30,3 +30,7 @@ func _ready():
 func _on_Continue_pressed():
 # warning-ignore:return_value_discarded
 	get_tree().change_scene("res://Screens/Title_Screen.tscn")
+
+
+func _on_AudioStreamPlayer_finished():
+	$AudioStreamPlayer.play()

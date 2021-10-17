@@ -104,8 +104,6 @@ __meta__ = {
 [node name="TextureRect" type="TextureRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -1.49829
-margin_right = -1.49829
 margin_bottom = 6.10352e-05
 texture = ExtResource( 1 )
 expand = true
