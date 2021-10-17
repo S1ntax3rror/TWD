@@ -44,6 +44,7 @@ var worth = 10
 var named = "unnamed"
 var knockback_modifier = 5
 var enemie_type : String
+var last_seen_pos: Vector2
 
 
 func _ready():
@@ -58,7 +59,7 @@ func _ready():
 		player = tree.get_nodes_in_group("Player")[0]
 
 func navigate(): #define next position to go to
-	if path.size() > 0:
+	if path.size() > 1:
 		velocity = global_position.direction_to(path[1]) * speed
 		
 		if global_position == path[0]:
@@ -170,3 +171,10 @@ func _on_EnemyBase_hp_changed(new_hp):
 			health_bar.show()
 		health_bar.animate_hp_change(new_hp)
 
+
+func _on_VisibilityNotifier2D_screen_entered():
+	set_physics_process(true)
+
+
+func _on_VisibilityNotifier2D_screen_exited():
+	set_physics_process(false)

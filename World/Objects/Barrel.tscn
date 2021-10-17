@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://World/Objects/StaticObjectBase.tscn" type="PackedScene" id=1]
 [ext_resource path="res://resources/Images/remakes/Objects/Pixel Art Top Down - Basic/Texture/TX Props.png" type="Texture" id=2]
+[ext_resource path="res://resources/SoundsAndMusic/wood_destroied.wav" type="AudioStream" id=3]
 
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 14.2345
@@ -27,3 +28,8 @@ region_rect = Rect2( 162, 153, 28, 36 )
 [node name="CollisionShape2D" parent="ObjectHurtBox" index="0"]
 position = Vector2( 1.52588e-05, -20.0573 )
 shape = SubResource( 2 )
+
+[node name="DeathEffect" parent="." index="4"]
+stream = ExtResource( 3 )
+volume_db = -10.0
+pitch_scale = 0.7

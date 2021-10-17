@@ -16,6 +16,9 @@ scale = Vector2( 19.0407, 7.36993 )
 [node name="ObjectHurtBox" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ObjectHurtBox"]
+
+[node name="DeathEffect" type="AudioStreamPlayer2D" parent="."]
+bus = "Effect"
 [connection signal="screen_entered" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_entered"]
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]
 [connection signal="area_entered" from="ObjectHurtBox" to="." method="_on_ObjectHurtBox_area_entered"]

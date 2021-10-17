@@ -3,7 +3,7 @@ extends Control
 var scene_path_to_load
 
 func _ready():
-	OS.window_fullscreen = true
+#	OS.window_fullscreen = true
 	$Buttons/Start_Game_Button.grab_focus()
 	for button in $Buttons.get_children():
 		if button.name != "Quit":
@@ -18,4 +18,5 @@ func _on_Button_pressed(scene_to_load):
 		yield($Master, "finished")
 
 func _on_FadeIn_fade_finished():
+# warning-ignore:return_value_discarded
 	get_tree().change_scene(scene_path_to_load)

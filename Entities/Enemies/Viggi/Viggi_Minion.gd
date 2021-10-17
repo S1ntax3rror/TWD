@@ -8,7 +8,7 @@ onready var hitbox = $HitBox
 func _ready():
 	hp = 10
 	hp_max = 10
-	speed = _rng.randi_range(500, 700)
+	speed = _rng.randi_range(250, 400)
 	enemie_type = "minion"
 	hitbox.player_or_enemie = self.name
 

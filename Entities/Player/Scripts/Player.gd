@@ -30,7 +30,7 @@ var current_animation = "Run_Right"
 var velocity = Vector2(0,0)
 var direction = Vector2(0,0)
 var size:int  = 64
-var hp_max: int = 100 setget set_max_hp
+var hp_max: int = 250 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
 var dead = false
 var score = 10
@@ -39,14 +39,10 @@ var secondary_weapon = "blaser"
 
 
 func _ready():
-	interface.initialize(hp_max, score)
-#	Autoload.connect("volume_changed", self, "_on_Volume_Changed")
+	yield(get_tree(), "idle_frame")
+	interface.initialize(hp, hp_max, score)
 	cam.zoom = Vector2(1.75,1.75)
 #	cam.zoom = Vector2(5,5)
-
-
-#func _physics_process(_delta):
-#	pass
 
 
 func set_hp(variable):
@@ -89,7 +85,7 @@ func _on_PlayerHurtBox_area_entered(area):
 			set_hp(hp-area.damage)
 			spawn_effect(hit_effect)
 			spawn_dmg_indicator(area.damage)
-			print("dmg taken", "  ", area.name, self.name)
+		print("dmg taken", "  ", area.name, self.name)
 
 
 func _on_player_hp_changed(new_hp):

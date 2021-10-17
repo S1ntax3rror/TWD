@@ -66,8 +66,6 @@ margin_top = -10.0555
 margin_right = 8.0
 margin_bottom = -7.05546
 
-[node name="Timer" type="Timer" parent="." index="6"]
-
 [node name="Tween" type="Tween" parent="." index="7"]
 
 [node name="HitBox" type="Area2D" parent="." index="8"]

@@ -45,6 +45,5 @@ func _on_DeleteTimer_timeout():
 
 
 func _on_Blaster_area_entered(area):
-	print(area.name)
 	if area.name != "PlayerHurtBox":
 		destroy()

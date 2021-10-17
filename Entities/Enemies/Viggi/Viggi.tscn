@@ -696,8 +696,8 @@ anims/death = SubResource( 10 )
 [node name="Sprite" parent="." index="6"]
 texture = ExtResource( 3 )
 flip_h = true
-hframes = 10
 vframes = 10
+hframes = 10
 frame = 1
 
 [node name="StunDelay" type="Timer" parent="." index="8"]

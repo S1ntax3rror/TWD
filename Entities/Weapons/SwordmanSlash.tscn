@@ -1,0 +1,126 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://resources/Images/Bullets/sheet1.png" type="Texture" id=1]
+[ext_resource path="res://Entities/Weapons/SwordmanSlash.gd" type="Script" id=2]
+[ext_resource path="res://resources/SoundsAndMusic/slashing.wav" type="AudioStream" id=3]
+
+[sub_resource type="Animation" id=1]
+resource_name = "attack"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Rect2( 280, 260, 40, 44 ), Rect2( 420, 210, 50, 44 ), Rect2( 420, 160, 60, 45 ), Rect2( 420, 110, 80, 45 ), Rect2( 430, 60, 120, 45 ), Rect2( 430, 0, 120, 50 ) ]
+}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"values": [ {
+"args": [  ],
+"method": "move"
+}, {
+"args": [  ],
+"method": "move"
+}, {
+"args": [  ],
+"method": "move"
+}, {
+"args": [  ],
+"method": "move"
+}, {
+"args": [  ],
+"method": "move"
+}, {
+"args": [  ],
+"method": "movelast"
+} ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("CollisionPolygon2D:polygon")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ PoolVector2Array( -22.4663, -19.7975, 5.49349, -17.0646, 21.4705, -7.39425, 21.6807, 6.0601, 5.28327, 18.4633, -21.6254, 19.3042, -4.59727, 16.1509, 8.01618, 8.37256, 8.64686, -8.44537, -9.22219, -17.0646 ), PoolVector2Array( -21.6254, -25.0531, -5.8586, -25.0531, 9.9082, -18.9566, 21.4705, -7.39425, 21.6807, 6.0601, 9.9082, 19.9349, -3.75637, 24.5598, -21.8356, 25.1905, 0.65834, 17.8326, 12.0104, 5.00897, 11.3798, -5.92268, -0.392784, -18.7463 ), PoolVector2Array( -21.8356, -30.0984, -2.07458, -28.8371, 14.3229, -20.0077, 23.1523, -6.1329, 22.9421, 6.0601, 16.0047, 18.4633, -3.75637, 28.9745, -20.5743, 29.6052, 1.28901, 20.5656, 12.6411, 6.90099, 12.4309, -7.81469, -1.02345, -23.3713 ), PoolVector2Array( -21.8356, -39.979, -4.80749, -38.9279, 15.1638, -25.2633, 23.1523, -6.1329, 22.9421, 6.0601, 16.4251, 23.7189, -1.65413, 38.0142, -21.6254, 40.1164, -5.22794, 33.3892, 6.75484, 22.0371, 12.6411, 6.90099, 12.6411, -8.86581, 6.12417, -21.4793, -3.75637, -32.8314 ), PoolVector2Array( -21.25, -59.75, -8.75, -59.75, 8.25, -48, 18.25, -29.5, 23.1523, -6.1329, 22.9421, 6.0601, 20.25, 24.75, 13, 42.5, -6.25, 59, -21.5, 60.25, -9.25, 54, 0.25, 44.5, 9.5, 25, 12.6411, 6.90099, 12.6411, -8.86581, 9.75, -24.5, 4, -38.25, -7.75, -53 ), PoolVector2Array( -25.5, -59.5, -8.75, -60, 9.25, -48.25, 20.75, -26.75, 25.25, -11.5, 25.25, 11.5, 18.75, 34.5, 9, 49.25, -6.5, 60.75, -24.5, 59.25, -14, 51.75, -1.5, 32, 4.75, 10, 4.25, -12.75, -2.5, -36, -15, -52.75 ) ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 1 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "queue_free"
+} ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:monitorable")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("Sprite:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+
+[node name="SwordmanSlash" type="Area2D"]
+collision_layer = 8
+collision_mask = 23
+script = ExtResource( 2 )
+
+[node name="Sprite" type="Sprite" parent="."]
+modulate = Color( 5, 3, 2, 1 )
+rotation = 1.5708
+texture = ExtResource( 1 )
+region_enabled = true
+region_rect = Rect2( 280, 260, 40, 44 )
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 3 )
+bus = "Effect"
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "attack"
+playback_speed = 3.0
+anims/attack = SubResource( 1 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PoolVector2Array( -22.4663, -19.7975, 5.49349, -17.0646, 21.4705, -7.39425, 21.6807, 6.0601, 5.28327, 18.4633, -21.6254, 19.3042, -4.59727, 16.1509, 8.01618, 8.37256, 8.64686, -8.44537, -9.22219, -17.0646 )
+[connection signal="area_entered" from="." to="." method="_on_SwordmanSlash_area_entered"]

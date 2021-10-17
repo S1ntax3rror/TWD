@@ -4,8 +4,10 @@ extends EnemyBase
 onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
 onready var attack_cooldown = $AttackCooldown
 
+
 var player_in_attack_range = false
 var path_outdated = true
+
 
 func _ready():
 	hp = 40
@@ -76,14 +78,6 @@ func fire():
 	bullet.global_position = Vector2(global_position.x, global_position.y - 20)
 	var dagger_rotation = bullet.global_position.direction_to(player.global_position).angle()
 	bullet.rotation = dagger_rotation
-
-
-func _on_VisibilityNotifier2D_screen_entered():
-	set_physics_process(true)
-
-
-func _on_VisibilityNotifier2D_screen_exited():
-	set_physics_process(false)
 
 
 func _on_Pathupdater_timeout():

@@ -1,7 +1,16 @@
 extends StaticBody2D
 
+
+onready var deffect = $DeathEffect
+onready var colshape = $CollisionShape2D
+onready var hurtbox = $ObjectHurtBox
+onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
+
+
 var worth = 1
-var _rng = RandomNumberGenerator
+var _rng = RandomNumberGenerator.new()
+var player = null
+
 
 func _ready():
 #	add_child()
@@ -9,11 +18,27 @@ func _ready():
 
 
 func die():
-	pass
-##	var player = get_tree().get_nodes_in_group("Player")[0]
-#	if get_tree().get_nodes_in_group("Player"):
-#		var gold = _rng.randi_range(worth/3*2,worth)
-#		player.interface.gold_update(gold)
+	deffect.play()
+	if get_tree().has_group("Player"):
+		player = get_tree().get_nodes_in_group("Player")[0]
+		var score = _rng.randi_range(0, worth)
+		player.interface.score_update(score)
+	spawn_effect(death_effect)
+	hide()
+	colshape.set_deferred("disabled", true)
+	hurtbox.set_deferred("monitorable", false)
+	if deffect.playing:
+		yield(deffect, "finished")
+	queue_free()
+
+
+func spawn_effect(EFFECT: PackedScene, effect_position: Vector2 = global_position):
+	if EFFECT:
+		var effect = EFFECT.instance()
+		get_tree().current_scene.add_child(effect)
+		effect.global_position = effect_position
+		effect.global_position = effect_position
+		return effect
 
 
 func _on_VisibilityNotifier2D_screen_entered():
@@ -24,5 +49,6 @@ func _on_VisibilityNotifier2D_screen_exited():
 	set_physics_process(false)
 
 
+# warning-ignore:unused_argument
 func _on_ObjectHurtBox_area_entered(area):
 	die()
