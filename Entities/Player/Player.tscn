@@ -17,17 +17,17 @@
 [ext_resource path="res://resources/SoundsAndMusic/Death.wav" type="AudioStream" id=15]
 [ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=16]
 
-[sub_resource type="DynamicFont" id=9]
+[sub_resource type="DynamicFont" id=1]
 size = 20
 font_data = ExtResource( 16 )
 
-[sub_resource type="RectangleShape2D" id=10]
+[sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 20.1267, 27.9537 )
 
-[sub_resource type="RectangleShape2D" id=11]
+[sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 21.3884, 29.2152 )
 
-[sub_resource type="Animation" id=12]
+[sub_resource type="Animation" id=4]
 resource_name = "Death"
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:texture")
@@ -54,7 +54,7 @@ tracks/1/keys = {
 "values": [ 0.0, 84.2 ]
 }
 
-[sub_resource type="Animation" id=13]
+[sub_resource type="Animation" id=5]
 length = 0.4
 loop = true
 step = 0.08
@@ -95,7 +95,7 @@ tracks/2/keys = {
 "values": [ 0.0 ]
 }
 
-[sub_resource type="Animation" id=14]
+[sub_resource type="Animation" id=6]
 length = 0.4
 loop = true
 step = 0.08
@@ -136,7 +136,7 @@ tracks/2/keys = {
 "values": [ 0.0 ]
 }
 
-[sub_resource type="Animation" id=15]
+[sub_resource type="Animation" id=7]
 length = 0.4
 loop = true
 step = 0.08
@@ -177,7 +177,7 @@ tracks/2/keys = {
 "values": [ 0.0 ]
 }
 
-[sub_resource type="Animation" id=16]
+[sub_resource type="Animation" id=8]
 length = 0.4
 loop = true
 step = 0.08
@@ -218,8 +218,7 @@ tracks/2/keys = {
 "values": [ 0.0 ]
 }
 
-[sub_resource type="Animation" id=8]
-resource_name = "Bounce"
+[sub_resource type="Animation" id=9]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -280,7 +279,7 @@ margin_left = -351.001
 margin_top = -42.0002
 margin_right = -0.00134277
 margin_bottom = -16.0002
-custom_fonts/font = SubResource( 9 )
+custom_fonts/font = SubResource( 1 )
 custom_colors/font_color = Color( 1, 1, 1, 1 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_constants/shadow_offset_x = 3
@@ -305,7 +304,7 @@ editor_draw_drag_margin = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="."]
 position = Vector2( 0.152367, -21.1085 )
-shape = SubResource( 10 )
+shape = SubResource( 2 )
 
 [node name="PlayerHurtBox" parent="." instance=ExtResource( 11 )]
 position = Vector2( 0.152367, -21.1085 )
@@ -313,7 +312,7 @@ collision_layer = 2
 collision_mask = 12
 
 [node name="CollisionShape2D" parent="PlayerHurtBox" index="0"]
-shape = SubResource( 11 )
+shape = SubResource( 3 )
 
 [node name="Sprite" type="Sprite" parent="."]
 position = Vector2( 0.152367, -21.1085 )
@@ -325,11 +324,11 @@ region_rect = Rect2( 0, 80, 16, 16 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "Idle_Left"
-anims/Death = SubResource( 12 )
-anims/Idle_Left = SubResource( 13 )
-anims/Idle_Right = SubResource( 14 )
-anims/Run_Left = SubResource( 15 )
-anims/Run_Right = SubResource( 16 )
+anims/Death = SubResource( 4 )
+anims/Idle_Left = SubResource( 5 )
+anims/Idle_Right = SubResource( 6 )
+anims/Run_Left = SubResource( 7 )
+anims/Run_Right = SubResource( 8 )
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 15 )
@@ -378,7 +377,7 @@ script = ExtResource( 12 )
 
 [node name="Continue" type="AnimationPlayer" parent="."]
 playback_speed = 0.9
-anims/Bounce = SubResource( 8 )
+anims/Bounce = SubResource( 9 )
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
 [connection signal="hp_changed" from="." to="." method="_on_player_hp_changed"]
 [connection signal="hp_max_changed" from="." to="." method="_on_player_hp_max_changed"]

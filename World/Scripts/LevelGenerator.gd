@@ -37,7 +37,7 @@ func _setup_camera() -> void:
 	var world_size := _grid_to_world(grid_size)
 	camera.position = world_size / 2
 	var ratio := world_size / OS.window_size
-	var zoom_max := max(ratio.x, ratio.y) + 1
+	var zoom_max := max(ratio.x*2, ratio.y*2) + 1
 	camera.zoom = Vector2(zoom_max, zoom_max)
 
 

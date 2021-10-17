@@ -48,35 +48,37 @@ __meta__ = {
 ]]
 position = Vector2( 152, 160 )
 
-[node name="Barrel2" parent="Bossplane" instance=ExtResource( 3 )]
+[node name="Objects" type="Node2D" parent="."]
+
+[node name="Barrel2" parent="Objects" instance=ExtResource( 3 )]
 position = Vector2( 1832, 1392 )
 
-[node name="Stone" parent="Bossplane/Barrel2" instance=ExtResource( 4 )]
-position = Vector2( 184, 248 )
+[node name="Stone" parent="Objects" instance=ExtResource( 4 )]
+position = Vector2( 2016, 1640 )
 
-[node name="Stone2" parent="Bossplane/Barrel2" instance=ExtResource( 4 )]
-position = Vector2( -1032, -1224 )
+[node name="Stone2" parent="Objects" instance=ExtResource( 4 )]
+position = Vector2( 800, 168 )
 
-[node name="Stone3" parent="Bossplane/Barrel2" instance=ExtResource( 4 )]
-position = Vector2( -72, -1104 )
+[node name="Stone3" parent="Objects" instance=ExtResource( 4 )]
+position = Vector2( 1760, 288 )
 
-[node name="Stone4" parent="Bossplane/Barrel2" instance=ExtResource( 4 )]
-position = Vector2( 248, -520 )
+[node name="Stone4" parent="Objects" instance=ExtResource( 4 )]
+position = Vector2( 2080, 872 )
 
-[node name="Barrel" parent="Bossplane/Barrel2" instance=ExtResource( 3 )]
-position = Vector2( -1280, -896 )
+[node name="Barrel" parent="Objects" instance=ExtResource( 3 )]
+position = Vector2( 552, 496 )
 
-[node name="Barrel3" parent="Bossplane/Barrel2" instance=ExtResource( 3 )]
-position = Vector2( -1672, -136 )
+[node name="Barrel3" parent="Objects" instance=ExtResource( 3 )]
+position = Vector2( 160, 1256 )
 
-[node name="Barrel4" parent="Bossplane/Barrel2" instance=ExtResource( 3 )]
-position = Vector2( -1488, -384 )
+[node name="Barrel4" parent="Objects" instance=ExtResource( 3 )]
+position = Vector2( 344, 1008 )
 
-[node name="Oven" parent="Bossplane/Barrel2" instance=ExtResource( 5 )]
-position = Vector2( -1608, 304 )
+[node name="Oven" parent="Objects" instance=ExtResource( 5 )]
+position = Vector2( 224, 1696 )
 
-[node name="Oven2" parent="Bossplane/Barrel2" instance=ExtResource( 5 )]
-position = Vector2( -320, 320 )
+[node name="Oven2" parent="Objects" instance=ExtResource( 5 )]
+position = Vector2( 1512, 1712 )
 
-[node name="Oven3" parent="Bossplane/Barrel2" instance=ExtResource( 5 )]
-position = Vector2( 504, -64 )
+[node name="Oven3" parent="Objects" instance=ExtResource( 5 )]
+position = Vector2( 2336, 1328 )
