@@ -4,9 +4,14 @@ onready var KeySelectMenu = $KeySelectMenu
 onready var KeyBinds = $KeyBinds
 onready var InputMapper = $InputMapper
 onready var audiobus = preload("res://default_bus_layout.tres")
-
+onready var Master = $SoundSettings/Master
+onready var Music = $SoundSettings/Music
+onready var Sound = $SoundSettings/SoundEffect
 
 func _ready():
+	Master.value = AL.master_volume
+	Music.value = AL.music_volume
+	Sound.value = AL.effect_volume
 	for button in KeyBinds.get_children():
 		button.connect("button_down", self, "_on_Menu_Button_pressed", [button.name])
 
