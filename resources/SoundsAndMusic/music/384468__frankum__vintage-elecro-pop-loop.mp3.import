@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/384468__frankum__vintage-elecro-pop-loop.mp3-ccb644d66c00304de3fcd93ad6df690b.mp3str"
+
+[deps]
+
+source_file="res://resources/SoundsAndMusic/music/384468__frankum__vintage-elecro-pop-loop.mp3"
+dest_files=[ "res://.import/384468__frankum__vintage-elecro-pop-loop.mp3-ccb644d66c00304de3fcd93ad6df690b.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

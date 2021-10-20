@@ -9,6 +9,7 @@ func _ready():
 #	OS.set_window_size(screen)
 #	OS.set_window_position(Vector2(0,0))
 #	OS.set_window_fullscreen(true)
+	AL.reload()
 	Engine.set_target_fps(Engine.get_iterations_per_second())
 #	OS.set_borderless_window(true)
 	

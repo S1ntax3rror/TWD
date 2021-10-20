@@ -51,3 +51,28 @@ var time = 0
 
 #player
 var score_active = false
+
+
+func reload():
+	shield_minions_alive = 0
+	shield_used = false
+	boss_death = false
+	bossfight = false
+
+#portal
+	portal_avaiable = false
+	bossplane = false
+
+#dungeon
+	first_room = true
+
+#EndScreen
+	enemiesslain = 0
+	boss_slain = false
+	win = false
+	objects_destroied = 0
+	score = 0
+	time = 0
+
+#player
+	score_active = false

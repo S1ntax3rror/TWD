@@ -40,7 +40,7 @@ _global_script_class_icons={
 
 config/name="RoguelikeMA"
 run/main_scene="res://Screens/Title_Screen.tscn"
-config/icon="res://icon.png"
+config/icon="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f5.png"
 
 [autoload]
 
@@ -146,12 +146,13 @@ common/physics_fps=144
 
 [rendering]
 
-quality/2d/use_pixel_snap=true
-quality/filters/anisotropic_filter_level=2
+2d/snapping/use_gpu_pixel_snap=true
 quality/reflections/high_quality_ggx=false
+quality/filters/anisotropic_filter_level=2
 limits/buffers/canvas_polygon_buffer_size_kb=512
 limits/buffers/canvas_polygon_index_buffer_size_kb=512
 quality/dynamic_fonts/use_oversampling=false
+quality/2d/use_pixel_snap=true
 
 [world]
 
