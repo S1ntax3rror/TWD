@@ -76,3 +76,4 @@ func reload():
 
 #player
 	score_active = false
+

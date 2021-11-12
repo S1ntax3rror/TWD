@@ -1,5 +1,7 @@
 extends Control
 
+const PATH : String = "user://"
+
 onready var KeySelectMenu = $KeySelectMenu
 onready var KeyBinds = $KeyBinds
 onready var InputMapper = $InputMapper
@@ -8,31 +10,32 @@ onready var Master = $SoundSettings/Master
 onready var Music = $SoundSettings/Music
 onready var Sound = $SoundSettings/SoundEffect
 
+var save_var_settings = {
+	"master_volume" : 0,
+	"effect_volume" : 0,
+	"music_volume" : 0,
+	"hotkeys" : {}
+}
+var loaded_sound_settings = {}
+
+
 func _ready():
-	Master.value = AL.master_volume
-	Music.value = AL.music_volume
-	Sound.value = AL.effect_volume
+	load_from_file()
 	for button in KeyBinds.get_children():
 		button.connect("button_down", self, "_on_Menu_Button_pressed", [button.name])
 
-func _on_Menu_Button_pressed(action_name):
-	$Master.play()
-	set_process_input(false)
-	
-	KeySelectMenu.open()
-	var key_scancode = yield(KeySelectMenu, "key_selected")
-	InputMapper.change_action_key(action_name, key_scancode)
-	
-	change_lable(action_name, key_scancode)
-	
-	set_process_input(true)
+
+func update_sound_settings():
+	AL.master_volume = loaded_sound_settings["master_volume"]
+	AL.music_volume = loaded_sound_settings["music_volume"]
+	AL.effect_volume = loaded_sound_settings["effect_volume"]
+	$SoundSettings/Master.value = AL.master_volume
+	$SoundSettings/Music.value = AL.music_volume
+	$SoundSettings/SoundEffect.value = AL.effect_volume
 
 
-func _on_Button_pressed():
-# warning-ignore:return_value_discarded
-	$Master.play()
-	yield($Master, "finished")
-	get_tree().change_scene("res://Screens/Title_Screen.tscn")
+func update_hotkey_settings():
+	pass
 
 
 func change_lable(action_name, key_scancode):
@@ -60,16 +63,51 @@ func change_lable(action_name, key_scancode):
 		$KeyBinds/switch_weapon/Key.text = OS.get_scancode_string(key_scancode)
 
 
+func save_to_file():
+	var save_file = File.new()
+	save_file.open("user://settings.txt", File.WRITE_READ)
+	save_var_settings["master_volume"] = AL.master_volume
+	save_var_settings["effect_volume"] = AL.effect_volume
+	save_var_settings["music_volume"] = AL.music_volume
+	save_file.store_var(save_var_settings)
+	save_file.close()
+
+
+func load_from_file():
+	var load_file = File.new()
+	if load_file.file_exists("user://settings.txt"):
+		load_file.open("user://settings.txt", File.READ)
+		loaded_sound_settings = load_file.get_var()
+		load_file.close()
+		update_sound_settings()
+		print(loaded_sound_settings)
+
+
+func _on_Menu_Button_pressed(action_name):
+	$Master.play()
+	set_process_input(false)
+	KeySelectMenu.open()
+	var key_scancode = yield(KeySelectMenu, "key_selected")
+	InputMapper.change_action_key(action_name, key_scancode)
+	change_lable(action_name, key_scancode)
+	set_process_input(true)
+
+
+func _on_Button_pressed():
+# warning-ignore:return_value_discarded
+	save_to_file()
+	$Master.play()
+	yield($Master, "finished")
+	get_tree().change_scene("res://Screens/Title_Screen.tscn")
+
 
 func _on_Master_value_changed(value):
 	AL.change_volume("master_volume", value)
 	$Master.play()
 	if value > 0:
-		value = 100-value
-		value /= -5
+		value = calc_amplitude(value)
 		AudioServer.set_bus_mute(0, false)
 		AudioServer.set_bus_volume_db(0, value)
-		print(AudioServer.get_bus_volume_db(0))
 	else:
 		AudioServer.set_bus_mute(0, true)
 
@@ -78,11 +116,9 @@ func _on_Music_value_changed(value):
 	AL.change_volume("music_volume", value)
 	$Music.play()
 	if value > 0:
-		value = 100-value
-		value /= -2
+		value = calc_amplitude(value)
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), false)
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), value)
-		print(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")))
 	else:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("Music"), true)
 
@@ -91,14 +127,27 @@ func _on_SoundEffect_value_changed(value):
 	AL.change_volume("effect_volume", value)
 	$Effect.play()
 	if value > 0:
-		value = 100-value
-		value /= -2
+		value = calc_amplitude(value)
 		AudioServer.set_bus_mute(1, false)
 		AudioServer.set_bus_volume_db(1, value)
-		print(AudioServer.get_bus_volume_db(1))
 	else:
 		AudioServer.set_bus_mute(1, true)
 
 
+func calc_amplitude(value):
+	value = 100-value
+	value /= -2
+	return value
+	
+
+
 func _on_AudioStreamPlayer_finished():
 	$AudioStreamPlayer.play()
+
+
+func _on_Back2_pressed():
+	save_to_file()
+
+
+func _on_Back3_pressed():
+	load_from_file()

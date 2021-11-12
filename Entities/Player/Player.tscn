@@ -378,6 +378,7 @@ script = ExtResource( 12 )
 [node name="Continue" type="AnimationPlayer" parent="."]
 playback_speed = 0.9
 anims/Bounce = SubResource( 9 )
+
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]
 [connection signal="hp_changed" from="." to="." method="_on_player_hp_changed"]
 [connection signal="hp_max_changed" from="." to="." method="_on_player_hp_max_changed"]

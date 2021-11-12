@@ -72,6 +72,42 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="Back2" type="Button" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -231.029
+margin_top = -121.373
+margin_right = 48.9707
+margin_bottom = -73.3726
+hint_tooltip = "Back to Titlescreen"
+custom_fonts/font = ExtResource( 2 )
+action_mode = 0
+text = "SAVE"
+flat = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Back3" type="Button" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -231.029
+margin_top = -163.373
+margin_right = 48.9707
+margin_bottom = -115.373
+hint_tooltip = "Back to Titlescreen"
+custom_fonts/font = ExtResource( 2 )
+action_mode = 0
+text = "LOAD"
+flat = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
 [node name="SoundSettings" type="VBoxContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
@@ -504,7 +540,10 @@ stream = ExtResource( 9 )
 volume_db = -10.0
 autoplay = true
 bus = "Music"
+
 [connection signal="pressed" from="Back" to="." method="_on_Button_pressed"]
+[connection signal="pressed" from="Back2" to="." method="_on_Back2_pressed"]
+[connection signal="pressed" from="Back3" to="." method="_on_Back3_pressed"]
 [connection signal="value_changed" from="SoundSettings/Master" to="." method="_on_Master_value_changed"]
 [connection signal="value_changed" from="SoundSettings/Music" to="." method="_on_Music_value_changed"]
 [connection signal="value_changed" from="SoundSettings/SoundEffect" to="." method="_on_SoundEffect_value_changed"]

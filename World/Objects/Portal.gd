@@ -31,6 +31,7 @@ func _process(_delta):
 func portal_used():
 	animator.play("close")
 	yield(animator, "animation_finished")
+	AL.emit_signal("bossfight")
 	AL.bossplane = true
 	queue_free()
 

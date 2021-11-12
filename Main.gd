@@ -29,14 +29,7 @@ func _process(delta):
 
 func _physics_process(_delta):
 	if AL.bossplane == true:
-		AL.bossplane = false
-		AL.bossfight = true
-		level_gen._reset()
-		var new_plane = boss_level.instance()
-		get_tree().current_scene.add_child(new_plane)
-		player.global_position = get_tree().get_nodes_in_group("Player_spawn")[0].global_position
-		print(get_tree().get_nodes_in_group("Player_spawn")[0])
-		
+		get_tree().change_scene("res://World/Bossplane.tscn")
 
 
 func _on_DungeonMusic_finished():
