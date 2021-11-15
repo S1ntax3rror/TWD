@@ -16,8 +16,24 @@ var save_var_settings = {
 	"music_volume" : 0,
 	"hotkeys" : {}
 }
-var loaded_sound_settings = {}
 
+var save_key_settings = {
+	"move_left" : OS.find_scancode_from_string("a"),
+	"move_right" : OS.find_scancode_from_string("d"),
+	"move_up" : OS.find_scancode_from_string("w"),
+	"move_down" : OS.find_scancode_from_string("s"),
+	
+	"attack_left" : OS.find_scancode_from_string("left"),
+	"attack_right" : OS.find_scancode_from_string("right"),
+	"attack_up" : OS.find_scancode_from_string("up"),
+	"attack_down" : OS.find_scancode_from_string("down"),
+	
+	"Dash" : OS.find_scancode_from_string("space"),
+	"switch_weapon" : OS.find_scancode_from_string("q")
+}
+
+var loaded_sound_settings = {}
+var loaded_key_settings = {}
 
 func _ready():
 	load_from_file()
@@ -35,7 +51,11 @@ func update_sound_settings():
 
 
 func update_hotkey_settings():
-	pass
+	for action_name in loaded_key_settings:
+		var key_scancode = loaded_key_settings[action_name]
+		change_lable(action_name, loaded_key_settings[action_name])
+		InputMapper.change_action_key(action_name, key_scancode)
+	save_key_settings = loaded_key_settings
 
 
 func change_lable(action_name, key_scancode):
@@ -57,8 +77,6 @@ func change_lable(action_name, key_scancode):
 		$KeyBinds/attack_down/Key.text = OS.get_scancode_string(key_scancode)
 	elif action_name == "Dash":
 		$KeyBinds/Dash/Key.text = OS.get_scancode_string(key_scancode)
-	elif action_name == "Attack":
-		$KeyBinds/Attack/Key.text = OS.get_scancode_string(key_scancode)
 	elif action_name == "switch_weapon":
 		$KeyBinds/switch_weapon/Key.text = OS.get_scancode_string(key_scancode)
 
@@ -70,6 +88,29 @@ func save_to_file():
 	save_var_settings["effect_volume"] = AL.effect_volume
 	save_var_settings["music_volume"] = AL.music_volume
 	save_file.store_var(save_var_settings)
+	for action_name in save_key_settings:
+		if action_name == "move_left":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/move_left/Key.text)
+		elif action_name == "move_right":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/move_right/Key.text)
+		elif action_name == "move_up":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/move_up/Key.text)
+		elif action_name == "move_down":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/move_down/Key.text)
+		elif action_name == "attack_left":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/attack_left/Key.text)
+		elif action_name == "attack_right":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/attack_right/Key.text)
+		elif action_name == "attack_up":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/attack_up/Key.text)
+		elif action_name == "attack_down":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/attack_down/Key.text)
+		elif action_name == "Dash":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/Dash/Key.text)
+		elif action_name == "switch_weapon":
+			save_key_settings[action_name] = OS.find_scancode_from_string($KeyBinds/switch_weapon/Key.text)
+	
+	save_file.store_var(save_key_settings)
 	save_file.close()
 
 
@@ -78,9 +119,15 @@ func load_from_file():
 	if load_file.file_exists("user://settings.txt"):
 		load_file.open("user://settings.txt", File.READ)
 		loaded_sound_settings = load_file.get_var()
-		load_file.close()
 		update_sound_settings()
-		print(loaded_sound_settings)
+		
+		loaded_key_settings = load_file.get_var()
+		
+		update_hotkey_settings()
+		
+		print(loaded_key_settings)
+		
+		load_file.close()
 
 
 func _on_Menu_Button_pressed(action_name):
