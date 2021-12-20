@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://UI/Scenes/PlayerHealthBar.tscn" type="PackedScene" id=1]
 [ext_resource path="res://UI/Scenes/ScoreCounter.tscn" type="PackedScene" id=2]
@@ -6,6 +6,7 @@
 [ext_resource path="res://resources/Images/Bullets/sheet3.png" type="Texture" id=4]
 [ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/weapon_sword_1.png" type="Texture" id=5]
 [ext_resource path="res://resources/Images/remakes/UI/Rahmen.png" type="Texture" id=6]
+[ext_resource path="res://UI/Scenes/Minimap02.tscn" type="PackedScene" id=7]
 
 [sub_resource type="Animation" id=1]
 resource_name = "Blaster"
@@ -43,14 +44,17 @@ tracks/0/keys = {
 anchor_left = -0.000695992
 anchor_right = 0.999304
 anchor_bottom = 1.0
-margin_left = -0.793701
+margin_left = 0.888062
 margin_top = 1.68457
-margin_right = -0.793701
+margin_right = 0.888062
 margin_bottom = 1.68457
 script = ExtResource( 3 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
+[node name="Minimap02" parent="." instance=ExtResource( 7 )]
+position = Vector2( 1113.1, 335.356 )
 
 [node name="PlayerHealthBar" parent="." instance=ExtResource( 1 )]
 modulate = Color( 1, 1, 1, 0.686275 )

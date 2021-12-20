@@ -96,7 +96,6 @@ func navigate_swordy(): #define next position to go to
 
 
 func generate_path_swordy(vision):
-	print("generating", global_position)
 	if vision == true:
 		if shadow_timer_triggered == true:
 			shadow_timer_triggered = false

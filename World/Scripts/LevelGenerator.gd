@@ -13,6 +13,8 @@ var _rooms: Node2D = null
 var _rng := RandomNumberGenerator.new()
 var _state := {}
 var _horizontal_chance := 0.0
+var exportable_worldsize = [0,0] setget, worldsize_get
+var side_path = {}
 
 onready var level: TileMap = $Level
 onready var camera: Camera2D = $Camera2D
@@ -20,6 +22,8 @@ onready var timer: Timer = $Timer
 onready var ysort: YSort = $Objectsorter
 
 func _ready() -> void:
+	AL.world_scale.x = grid_size.x
+	AL.world_scale.y = grid_size.y
 	_rng.randomize()
 	
 	_rooms = Rooms.instance()
@@ -245,6 +249,8 @@ func _place_path_rooms() -> void:
 	for path in _state.path:
 		yield(timer, "timeout")
 		_copy_room(path.offset, path.type)
+	print(_state.path)
+	AL.path = _state.path
 	emit_signal("path_completed")
 
 
@@ -254,6 +260,9 @@ func _place_side_rooms() -> void:
 	for key in _state.empty_cells:
 		var type := _rng.randi_range(0, rooms_max_index)
 		_copy_room(key, type)
+		side_path[key] = type
+	print(side_path)
+	AL.side_path = side_path
 	level.update_bitmask_region()
 
 
@@ -277,3 +286,7 @@ func _grid_to_map(vector: Vector2) -> Vector2:
 
 func _grid_to_world(vector: Vector2) -> Vector2:
 	return _rooms.cell_size * _rooms.room_size * vector
+
+
+func worldsize_get():
+	return _grid_to_world(grid_size)

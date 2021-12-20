@@ -77,3 +77,8 @@ func reload():
 #player
 	score_active = false
 
+#minimap
+var world_size = Vector2.ZERO
+var path = {}
+var side_path = {}
+var world_scale = Vector2.ZERO

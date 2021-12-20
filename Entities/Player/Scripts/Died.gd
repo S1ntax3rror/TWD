@@ -33,4 +33,3 @@ func _on_player_died():
 
 func _on_DeathAnimationTimer_timeout():
 	owner.animator.stop()
-	print("stopped")
