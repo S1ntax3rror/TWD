@@ -30,7 +30,6 @@ func _ready() -> void:
 	_horizontal_chance = 1.0 - STEP_DOWN.count(Vector2.DOWN) / float(STEP_DOWN.size())
 	
 	_setup_camera()
-#	_generate_level()
 
 # warning-ignore:unused_argument
 func _process(delta):
@@ -38,11 +37,12 @@ func _process(delta):
 		_generate_level()
 
 func _setup_camera() -> void:
+	var ziu = 2
 	var world_size := _grid_to_world(grid_size)
 	camera.position = world_size / 2
 	var ratio := world_size / OS.window_size
 	var zoom_max := max(ratio.x*2, ratio.y*2) + 1
-	camera.zoom = Vector2(zoom_max, zoom_max)
+	camera.zoom = Vector2(zoom_max - ziu, zoom_max - ziu)
 
 
 func _generate_level() -> void:
