@@ -7,7 +7,7 @@ const STEP_DOWN := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Ve
 const STEP_UP := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Vector2.UP]
 
 export (PackedScene) var Rooms := preload("res://World/Rooms.tscn")
-export var grid_size := Vector2(10, 10)
+export var grid_size := Vector2(10,10)
 
 var _rooms: Node2D = null
 var _rng := RandomNumberGenerator.new()
@@ -24,6 +24,7 @@ onready var ysort: YSort = $Objectsorter
 func _ready() -> void:
 	AL.world_scale.x = grid_size.x
 	AL.world_scale.y = grid_size.y
+	AL.dungeon_size = grid_size
 	_rng.randomize()
 	
 	_rooms = Rooms.instance()
@@ -249,7 +250,6 @@ func _place_path_rooms() -> void:
 	for path in _state.path:
 		yield(timer, "timeout")
 		_copy_room(path.offset, path.type)
-	print(_state.path)
 	AL.path = _state.path
 	emit_signal("path_completed")
 
@@ -261,7 +261,6 @@ func _place_side_rooms() -> void:
 		var type := _rng.randi_range(0, rooms_max_index)
 		_copy_room(key, type)
 		side_path[key] = type
-	print(side_path)
 	AL.side_path = side_path
 	level.update_bitmask_region()
 

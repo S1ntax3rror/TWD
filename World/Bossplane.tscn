@@ -96,4 +96,7 @@ position = Vector2( 2336, 1328 )
 stream = ExtResource( 7 )
 autoplay = true
 
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+
 [connection signal="finished" from="Navigation2D/AudioStreamPlayer" to="." method="_on_AudioStreamPlayer_finished"]

@@ -56,7 +56,6 @@ hframes = 4
 [node name="LineOfSight" parent="." index="4"]
 visible = false
 position = Vector2( 0, -6.00677 )
-enabled = true
 
 [node name="HealthBar" parent="." index="5"]
 visible = false
@@ -81,6 +80,7 @@ wait_time = 0.2
 [node name="AttackCooldown" type="Timer" parent="." index="12"]
 wait_time = 0.3
 one_shot = true
+
 [connection signal="timeout" from="Pathupdater" to="." method="_on_Pathupdater_timeout"]
 
 [editable path="EnemyHurtBox"]

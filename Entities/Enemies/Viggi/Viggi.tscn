@@ -384,6 +384,7 @@ tracks/5/keys = {
 ] instance=ExtResource( 1 )]
 scale = Vector2( 4, 4 )
 collision_layer = 16
+collision_mask = 11
 script = ExtResource( 2 )
 hp = 100.0
 
@@ -420,8 +421,8 @@ anims/death = SubResource( 4 )
 
 [node name="Sprite" parent="." index="5"]
 texture = ExtResource( 3 )
-vframes = 10
 hframes = 10
+vframes = 10
 frame = 31
 
 [node name="LineOfSight" parent="." index="6"]
@@ -439,12 +440,10 @@ margin_right = 48.9324
 margin_bottom = -31.0561
 
 [node name="MinionSpawnPoint2" type="Position2D" parent="." index="10"]
-visible = false
-position = Vector2( -18.9137, 21.6912 )
+position = Vector2( -3.32217, -1.30237 )
 
 [node name="MinionSpawnPoint" type="Position2D" parent="." index="11"]
-visible = false
-position = Vector2( 17.4068, 18.8546 )
+position = Vector2( 3.23267, -1.46164 )
 
 [node name="Boss_Stun_Timer" type="Timer" parent="." index="12"]
 
@@ -453,5 +452,8 @@ visible = false
 
 [node name="KnockbackEnabler" parent="." index="14"]
 visible = false
+
+[node name="SpawnDelay" type="Timer" parent="." index="16"]
+wait_time = 0.2
 
 [editable path="EnemyHurtBox"]

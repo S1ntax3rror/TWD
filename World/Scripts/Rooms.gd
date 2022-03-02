@@ -24,6 +24,8 @@ func _notification(what: int) -> void:
 		var room: TileMap = $Side.get_child(0)
 		room_size = room.get_used_rect().size
 		cell_size = room.cell_size
+		AL.dungeon_room_size = room_size
+		AL.dungeon_tile_size = cell_size
 
 #Get Childs of Type, Choose a random Child(=room)
 func get_room_data(type: int) -> Dictionary:

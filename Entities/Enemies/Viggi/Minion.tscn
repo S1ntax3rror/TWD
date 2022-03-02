@@ -35,7 +35,6 @@ radius = 6.11663
 height = 4.68275
 
 [node name="Minion" instance=ExtResource( 1 )]
-collision_mask = 31
 script = ExtResource( 2 )
 
 [node name="CollisionShape2D" parent="." index="0"]
@@ -78,5 +77,8 @@ script = ExtResource( 4 )
 position = Vector2( 0, 1.11488 )
 rotation = 1.5708
 shape = SubResource( 4 )
+
+[node name="Timer" parent="." index="12"]
+wait_time = 0.012
 
 [editable path="EnemyHurtBox"]

@@ -33,7 +33,7 @@ var current_animation = "Run_Right"
 var velocity = Vector2(0,0)
 var direction = Vector2(0,0)
 var size:int  = 64
-var hp_max: int = 500 setget set_max_hp
+var hp_max: int = 250 setget set_max_hp
 var hp: int = hp_max setget set_hp, get_hp
 var dead = false
 var score = 0
@@ -55,6 +55,7 @@ func _physics_process(delta):
 		if Input.is_action_pressed("continue"):
 # warning-ignore:return_value_discarded
 			get_tree().change_scene("res://Screens/EndScreen.tscn")
+	AL.player_pos = global_position
 
 
 func set_hp(variable):

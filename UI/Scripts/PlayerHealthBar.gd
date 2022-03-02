@@ -16,4 +16,4 @@ func change_hp(value):
 	var hp_as_string = value as String
 	var hp_max_as_string = bar.max_value as String
 	text.text = hp_as_string + "/" + hp_max_as_string
-	print("something")
+

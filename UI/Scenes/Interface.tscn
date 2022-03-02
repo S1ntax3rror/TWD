@@ -54,7 +54,7 @@ __meta__ = {
 }
 
 [node name="Minimap02" parent="." instance=ExtResource( 7 )]
-position = Vector2( 1113.1, 335.356 )
+position = Vector2( 380.859, 193.406 )
 
 [node name="PlayerHealthBar" parent="." instance=ExtResource( 1 )]
 modulate = Color( 1, 1, 1, 0.686275 )

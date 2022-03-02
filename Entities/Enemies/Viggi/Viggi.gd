@@ -19,6 +19,7 @@ var t = Timer.new()
 var action_range = 1
 
 func _ready():
+	AL.bossfight_for_minimap = true
 	animation_player.play("Idle_Left")
 	action()
 	hp = 1500
@@ -143,11 +144,13 @@ func protect():
 
 func spawn():
 #	print("spawn")
-	for _x in range(0,3):
+	for x in range(0,3):
 		var minion_missle = Minion.instance()
 		get_tree().current_scene.add_child(minion_missle)
-		minion_missle.global_position = Vector2(Minion_Spawn.global_position.x+_rng.randi_range(0,100), Minion_Spawn.global_position.y+_rng.randi_range(0,100))
+		minion_missle.global_position = Vector2(global_position.x+15*x, global_position.y)
 		minion_missle.scale = Vector2(2,2)
+		$SpawnDelay.start()
+		yield($SpawnDelay, "timeout")
 	currently_active = false
 
 

@@ -29,6 +29,7 @@ func _process(_delta):
 
 
 func portal_used():
+	AL.temp_player_health = player.hp
 	animator.play("close")
 	yield(animator, "animation_finished")
 	AL.emit_signal("bossfight")
@@ -53,4 +54,4 @@ func _on_VisibilityNotifier2D_screen_exited():
 
 func _on_AudioStreamPlayer2D_finished():
 	sound.play()
-	print("needed")
+

@@ -3,10 +3,12 @@ extends Node
 signal volume_changed (type)
 
 #Boss
+var bossfight_for_minimap = false
 var shield_minions_alive = 0
 var shield_used = false
 var boss_death = false
 var bossfight = false
+var temp_player_health = 250
 
 #portal
 var portal_avaiable = false
@@ -82,3 +84,7 @@ var world_size = Vector2.ZERO
 var path = {}
 var side_path = {}
 var world_scale = Vector2.ZERO
+var dungeon_tile_size = Vector2.ZERO
+var dungeon_room_size = Vector2.ZERO
+var dungeon_size = Vector2.ZERO
+var player_pos = Vector2.ZERO
