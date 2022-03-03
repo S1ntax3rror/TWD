@@ -248,6 +248,5 @@ stream = ExtResource( 15 )
 volume_db = -10.0
 autoplay = true
 bus = "Music"
-
 [connection signal="fade_finished" from="FadeIn" to="." method="_on_FadeIn_fade_finished"]
 [connection signal="finished" from="TitleMusic" to="." method="_on_TitleMusic_finished"]
