@@ -128,8 +128,8 @@ scale = Vector2( 2.4038, 4.07244 )
 [node name="Sprite" type="Sprite" parent="."]
 position = Vector2( 0.28001, -14.7423 )
 texture = ExtResource( 1 )
-hframes = 8
 vframes = 3
+hframes = 8
 frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -160,7 +160,6 @@ position = Vector2( 7.62939e-06, -12.7423 )
 scale = Vector2( 0.25, 0.25 )
 stream = ExtResource( 4 )
 autoplay = true
-
 [connection signal="screen_entered" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_entered"]
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]
 [connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_AudioStreamPlayer2D_finished"]

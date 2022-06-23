@@ -40,6 +40,9 @@ func _ready():
 	for button in KeyBinds.get_children():
 		button.connect("button_down", self, "_on_Menu_Button_pressed", [button.name])
 
+func _process(delta):
+	if Input.is_action_pressed("exit"):
+		_on_Button_pressed()
 
 func update_sound_settings():
 	AL.master_volume = loaded_sound_settings["master_volume"]
@@ -109,6 +112,7 @@ func _on_Menu_Button_pressed(action_name):
 func _on_Button_pressed():
 # warning-ignore:return_value_discarded
 	save_to_file()
+	set_process(false)
 	$Master.play()
 	yield($Master, "finished")
 	get_tree().change_scene("res://Screens/Title_Screen.tscn")
@@ -157,10 +161,3 @@ func calc_amplitude(value):
 func _on_AudioStreamPlayer_finished():
 	$AudioStreamPlayer.play()
 
-
-func _on_Back2_pressed():
-	save_to_file()
-
-
-func _on_Back3_pressed():
-	load_from_file()

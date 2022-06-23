@@ -221,7 +221,7 @@ margin_top = 100.0
 margin_right = 549.0
 margin_bottom = 160.0
 rect_min_size = Vector2( 360, 60 )
-scene_to_load = "res://Screens/fillers/Settings.tscn"
+scene_to_load = "res://Screens/Settings.tscn"
 
 [node name="Quit" parent="Buttons" instance=ExtResource( 13 )]
 margin_top = 170.0

@@ -95,8 +95,11 @@ position = Vector2( 2336, 1328 )
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Navigation2D"]
 stream = ExtResource( 7 )
 autoplay = true
+bus = "Music"
+__meta__ = {
+"_editor_description_": ""
+}
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.3
-
 [connection signal="finished" from="Navigation2D/AudioStreamPlayer" to="." method="_on_AudioStreamPlayer_finished"]

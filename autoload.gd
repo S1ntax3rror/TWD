@@ -88,3 +88,4 @@ var dungeon_tile_size = Vector2.ZERO
 var dungeon_room_size = Vector2.ZERO
 var dungeon_size = Vector2.ZERO
 var player_pos = Vector2.ZERO
+var test_active = false

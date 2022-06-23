@@ -32,7 +32,6 @@ func portal_used():
 	AL.temp_player_health = player.hp
 	animator.play("close")
 	yield(animator, "animation_finished")
-	AL.emit_signal("bossfight")
 	AL.bossplane = true
 	queue_free()
 

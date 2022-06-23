@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=2]
 
-[ext_resource path="res://Entities/Enemies/Swordman/Swordman.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Entities/Enemies/EnemieArcher/EnemyArcher.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Entities/Player/Scripts/TestEnvironment.gd" type="Script" id=2]
 [ext_resource path="res://World/final_tileset.tres" type="TileSet" id=5]
 [ext_resource path="res://Entities/Player/Player.tscn" type="PackedScene" id=15]
@@ -21,5 +21,5 @@ tile_data = PoolIntArray( 65518, 0, 0, 65519, 0, 1, 65520, 0, 1, 65521, 0, 1, 65
 [node name="player" parent="." instance=ExtResource( 15 )]
 position = Vector2( -323.658, 417.861 )
 
-[node name="Swordman" parent="." instance=ExtResource( 1 )]
-position = Vector2( -792.587, 284.022 )
+[node name="EnemyArcher2" parent="." instance=ExtResource( 1 )]
+position = Vector2( -903.867, 1005.91 )

@@ -68,16 +68,18 @@ func move():
 
 func fire():
 	#create bullet
-	var bullet = dagger.instance()
-	#make bullet know its owner and owner know its bullet
-	bullet.player_or_enemie = self.name
-	bullet.player_or_enemie_hurtbox = "EnemyHurtBox"
-	bullet_name = bullet.player_or_enemie
-	#add bullet to tree
-	get_tree().current_scene.add_child(bullet)
-	bullet.global_position = Vector2(global_position.x, global_position.y - 20)
-	var dagger_rotation = bullet.global_position.direction_to(player.global_position).angle()
-	bullet.rotation = dagger_rotation
+	var bullets = []
+	for x in range(0,3):
+		bullets.append(dagger.instance())
+		#make bullet know its owner and owner know its bullet
+		bullets[x].player_or_enemie = self.name
+		bullets[x].player_or_enemie_hurtbox = "EnemyHurtBox"
+		bullet_name = bullets[x].player_or_enemie
+		#add bullet to tree
+		get_tree().current_scene.add_child(bullets[x])
+		bullets[x].global_position = Vector2(global_position.x + x*100, global_position.y - 20)
+		var dagger_rotation = bullets[x].global_position.direction_to(player.global_position).angle()
+		bullets[x].rotation = dagger_rotation
 
 
 func _on_Pathupdater_timeout():

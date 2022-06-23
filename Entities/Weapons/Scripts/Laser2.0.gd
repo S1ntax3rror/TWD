@@ -50,7 +50,7 @@ func set_is_casting(cast: bool) -> void:
 
 func cast_beam(dir: Vector2) -> void:
 	beam_dir = dir
-	raycast.cast_to = Vector2(1,1) * dir * max_length
+	raycast.cast_to = dir * max_length
 	var cast_point = raycast.cast_to
 	# Required, the raycast's collisions update one frame after moving otherwise, making the laser
 	# overshoot the collision point.

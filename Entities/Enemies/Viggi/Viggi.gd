@@ -1,3 +1,4 @@
+
 extends EnemyBase
 
 onready var StunTimer = $StunDelay
@@ -58,7 +59,7 @@ func action():
 		
 		else:
 			var current_action = actions[_rng.randi_range(0,action_range)]
-#			var current_action = actions[_rng.randi_range(1,1)]
+#			var current_action = actions[_rng.randi_range(0,0)]
 			call(current_action)
 
 func select_animation():
@@ -72,30 +73,37 @@ func select_animation():
 
 func laser_attack():
 	#Set Laser Variables
-#	print("laser")
 	Laser_Weapon.show()
 	Laser_Weapon.set_is_casting(true)
 	var laser_dir = Vector2(1,0)
+	#choose up or down
 	var up_down = _rng.randi_range(0,1)
 	var angle = 0
-
+	var standart_dir = Vector2(500, 0)
 	if player:
-		laser_dir = global_position.direction_to(player.global_position)
-		angle = acos(laser_dir.x)
+		laser_dir = global_position.direction_to(player.global_position) 
+
+
+		angle = standart_dir.angle_to(laser_dir)
+		print(angle)
 		if up_down == 0:
 			angle += deg2rad(20)
 		else:
 			angle -= deg2rad(20)
 
+	laser_dir.x = cos(angle)
+	laser_dir.y = sin(angle)
+	print(angle)
+	print(laser_dir)
 	Laser_Weapon.cast_beam(laser_dir)
 	Laser_Weapon.laser_sound.play()
 
 
 	for _x in range(0,90):
 		if up_down == 0:
-			angle -= deg2rad(1)
+			angle -= deg2rad(.33)
 		else:
-			angle += deg2rad(1) 
+			angle += deg2rad(.33) 
 
 		laser_dir.x = cos(angle)
 		laser_dir.y = sin(angle)
@@ -104,7 +112,7 @@ func laser_attack():
 
 		t.start()
 		yield(t, "timeout")
-		
+
 		if state == "died":
 			break
 
