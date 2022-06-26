@@ -1,12 +1,13 @@
 extends EnemyBase
 
 
-onready var dagger = preload("res://Entities/Weapons/PlayerDagger.tscn")
+onready var dagger = preload("res://Entities/Weapons/featherdagger.tscn")
 onready var attack_cooldown = $AttackCooldown
 
 
 var player_in_attack_range = false
 var path_outdated = true
+var offset_angle = 20
 
 
 func _ready():
@@ -69,7 +70,7 @@ func move():
 func fire():
 	#create bullet
 	var bullets = []
-	for x in range(0,3):
+	for x in range(0,7):
 		bullets.append(dagger.instance())
 		#make bullet know its owner and owner know its bullet
 		bullets[x].player_or_enemie = self.name
@@ -77,10 +78,27 @@ func fire():
 		bullet_name = bullets[x].player_or_enemie
 		#add bullet to tree
 		get_tree().current_scene.add_child(bullets[x])
-		bullets[x].global_position = Vector2(global_position.x + x*100, global_position.y - 20)
-		var dagger_rotation = bullets[x].global_position.direction_to(player.global_position).angle()
-		bullets[x].rotation = dagger_rotation
-
+	
+	var length_of_bullet_array = len(bullets)/2
+	
+	for x in range(0, length_of_bullet_array):
+		var angle_to_player = global_position.direction_to(player.global_position).angle()
+		angle_to_player += deg2rad(offset_angle*(x+1))
+		var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
+		bullets[x].global_position = global_position + 50 * direction_to_player
+		bullets[x].rotation = global_position.direction_to(bullets[x].global_position).angle()
+	
+	for x in range(0, length_of_bullet_array):
+		var angle_to_player = global_position.direction_to(player.global_position).angle()
+		angle_to_player -= deg2rad(offset_angle*(x+1))
+		var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
+		bullets[x+length_of_bullet_array+1].global_position = global_position + 50 * direction_to_player
+		bullets[x+length_of_bullet_array+1].rotation = global_position.direction_to(bullets[x+length_of_bullet_array+1].global_position).angle()
+	
+	var angle_to_player = global_position.direction_to(player.global_position).angle()
+	var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
+	bullets[length_of_bullet_array].global_position = global_position + 50 * direction_to_player
+	bullets[length_of_bullet_array].rotation = global_position.direction_to(bullets[length_of_bullet_array].global_position).angle()
 
 func _on_Pathupdater_timeout():
 	path_outdated = true

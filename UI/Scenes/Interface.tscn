@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://UI/Scenes/PlayerHealthBar.tscn" type="PackedScene" id=1]
 [ext_resource path="res://UI/Scenes/ScoreCounter.tscn" type="PackedScene" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/weapon_sword_1.png" type="Texture" id=5]
 [ext_resource path="res://resources/Images/remakes/UI/Rahmen.png" type="Texture" id=6]
 [ext_resource path="res://UI/Scenes/Minimap02.tscn" type="PackedScene" id=7]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=8]
 
 [sub_resource type="Animation" id=1]
 resource_name = "Blaster"
@@ -40,7 +41,12 @@ tracks/0/keys = {
 "values": [ Vector2( 7.76768, 7.82664 ) ]
 }
 
+[sub_resource type="DynamicFont" id=3]
+size = 100
+font_data = ExtResource( 8 )
+
 [node name="Interface" type="Control"]
+pause_mode = 2
 anchor_left = -0.000695992
 anchor_right = 0.999304
 anchor_bottom = 1.0
@@ -107,3 +113,17 @@ texture = ExtResource( 5 )
 [node name="ChangWeapon" type="AnimationPlayer" parent="."]
 anims/Blaster = SubResource( 1 )
 anims/Dagger = SubResource( 2 )
+
+[node name="Popup" type="Popup" parent="."]
+visible = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Button" type="Button" parent="Popup"]
+margin_left = 463.929
+margin_top = 265.498
+margin_right = 896.929
+margin_bottom = 432.498
+custom_fonts/font = SubResource( 3 )
+text = "Quit"
+[connection signal="pressed" from="Popup/Button" to="." method="_on_Button_pressed"]

@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/feathersound.ogg-a0ffb4711ac3f70c27b7696412485c8e.oggstr"
+
+[deps]
+
+source_file="res://resources/SoundsAndMusic/feathersound.ogg"
+dest_files=[ "res://.import/feathersound.ogg-a0ffb4711ac3f70c27b7696412485c8e.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -34,6 +34,7 @@ autostart = true
 [node name="Daggersound" type="AudioStreamPlayer2D" parent="." index="5"]
 stream = ExtResource( 4 )
 pitch_scale = 0.7
+attenuation = 0.34151
 bus = "Effect"
 [connection signal="area_entered" from="." to="." method="_on_Dagger_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_PlayerDagger_body_entered"]

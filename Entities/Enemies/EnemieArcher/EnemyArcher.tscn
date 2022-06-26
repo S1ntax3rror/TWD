@@ -78,7 +78,7 @@ position = Vector2( 0, -6.00677 )
 wait_time = 0.2
 
 [node name="AttackCooldown" type="Timer" parent="." index="12"]
-wait_time = 0.75
+wait_time = 1.25
 one_shot = true
 [connection signal="timeout" from="Pathupdater" to="." method="_on_Pathupdater_timeout"]
 
