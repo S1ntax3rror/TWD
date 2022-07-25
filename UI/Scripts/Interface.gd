@@ -4,7 +4,7 @@ onready var hp_bar = $PlayerHealthBar
 onready var score_cnt = $ScoreCounter
 onready var anim = $ChangWeapon
 
-func _process(delta):
+func _process(_delta):
 	if Input.is_action_just_pressed("exit"):
 		if get_tree().paused == true:
 			get_tree().paused = false

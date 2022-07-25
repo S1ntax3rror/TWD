@@ -97,9 +97,6 @@ tracks/5/keys = {
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 6 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="TextureRect" type="TextureRect" parent="."]
 anchor_right = 1.0
@@ -248,5 +245,6 @@ stream = ExtResource( 15 )
 volume_db = -10.0
 autoplay = true
 bus = "Music"
+
 [connection signal="fade_finished" from="FadeIn" to="." method="_on_FadeIn_fade_finished"]
 [connection signal="finished" from="TitleMusic" to="." method="_on_TitleMusic_finished"]

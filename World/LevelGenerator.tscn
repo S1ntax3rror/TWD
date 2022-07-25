@@ -3,9 +3,7 @@
 [ext_resource path="res://World/Scripts/LevelGenerator.gd" type="Script" id=1]
 [ext_resource path="res://World/final_tileset.tres" type="TileSet" id=2]
 
-[node name="LevelGenerator" type="YSort" groups=[
-"level",
-]]
+[node name="LevelGenerator" type="YSort" groups=["level"]]
 script = ExtResource( 1 )
 
 [node name="Level" type="TileMap" parent="."]

@@ -11,7 +11,7 @@ height = 18.4895
 [sub_resource type="CapsuleShape2D" id=2]
 radius = 28.8951
 
-[node name="Barrel" instance=ExtResource( 1 )]
+[node name="Barrel" groups=["probability=.75"] instance=ExtResource( 1 )]
 
 [node name="CollisionShape2D" parent="." index="0"]
 position = Vector2( -0.198425, 0 )

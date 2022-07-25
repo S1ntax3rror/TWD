@@ -70,7 +70,7 @@ func move():
 func fire():
 	#create bullet
 	var bullets = []
-	for x in range(0,7):
+	for x in range(0,3):
 		bullets.append(dagger.instance())
 		#make bullet know its owner and owner know its bullet
 		bullets[x].player_or_enemie = self.name

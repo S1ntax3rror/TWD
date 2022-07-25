@@ -271,10 +271,35 @@ func _copy_room(offset: Vector2, type: int) -> void:
 	var data: Dictionary = _rooms.get_room_data(type)
 	
 	for object in data.objects:
-		object = object.duplicate()
-		object.position += world_offset
-		object.add_to_group("remove_on_reset")
-		ysort.add_child(object)
+		if object.is_in_group("probability=.25"):
+			var randval = randf()
+			if randval > 0.25:
+				object = object.duplicate()
+				object.position += world_offset
+				object.add_to_group("remove_on_reset")
+				ysort.add_child(object)
+
+		elif object.is_in_group("probability=.5"):
+			var randval = randf()
+			if randval > 0.5:
+				object = object.duplicate()
+				object.position += world_offset
+				object.add_to_group("remove_on_reset")
+				ysort.add_child(object)
+
+		elif object.is_in_group("probability=.75"):
+			var randval = randf()
+			if randval > 0.75:
+				object = object.duplicate()
+				object.position += world_offset
+				object.add_to_group("remove_on_reset")
+				ysort.add_child(object)
+
+		else:
+			object = object.duplicate()
+			object.position += world_offset
+			object.add_to_group("remove_on_reset")
+			ysort.add_child(object)
 	
 	for d in data.tilemap:
 		level.set_cellv(map_offset + d.offset, d.cell)

@@ -52,7 +52,7 @@ func _ready():
 		
 		set_process(true)
 
-func _process(delta):
+func _process(_delta):
 	if Input.is_action_just_pressed("minimap"):
 		if popup_visible:
 			popup.hide()
