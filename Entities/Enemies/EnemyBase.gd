@@ -73,6 +73,7 @@ func generate_path():
 
 func check_player_in_range() -> bool:
 	var collider = line_of_sight.get_collider()
+	print(collider)
 	if collider and collider.is_in_group("Player"):
 		player_spotted = true
 		return true

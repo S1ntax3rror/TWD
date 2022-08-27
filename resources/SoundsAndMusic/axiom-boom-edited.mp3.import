@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/axiom-boom-edited.mp3-a208ecdea2ff92237844f7b54437696e.mp3str"
+
+[deps]
+
+source_file="res://resources/SoundsAndMusic/axiom-boom-edited.mp3"
+dest_files=[ "res://.import/axiom-boom-edited.mp3-a208ecdea2ff92237844f7b54437696e.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/fire-burning-loop-6135.mp3-c20003dac87af877fbeccd1b502c2a54.mp3str"
+
+[deps]
+
+source_file="res://resources/SoundsAndMusic/fire-burning-loop-6135.mp3"
+dest_files=[ "res://.import/fire-burning-loop-6135.mp3-c20003dac87af877fbeccd1b502c2a54.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

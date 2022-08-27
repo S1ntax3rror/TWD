@@ -37,6 +37,7 @@ pitch_scale = 0.87
 bus = "Effect"
 
 [node name="Timer" type="Timer" parent="."]
+
 [connection signal="hp_changed" from="." to="." method="_on_EnemyBase_hp_changed"]
 [connection signal="area_entered" from="EnemyHurtBox" to="." method="_on_EnemyHurtBox_area_entered"]
 [connection signal="screen_entered" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_entered"]
