@@ -2,6 +2,8 @@ extends Node
 onready var healing = preload("res://Entities/Items/HealOrb.tscn")
 signal volume_changed (type)
 
+func _ready():
+	randomize()
 #Boss
 var bossfight_for_minimap = false
 var shield_minions_alive = 0
@@ -91,7 +93,6 @@ var player_pos = Vector2.ZERO
 var test_active = false
 
 func spawn_item(pos):
-	randomize()
 	var spawn_prob = 0.1
 	var gen_prob = randf()
 	if gen_prob < spawn_prob:
