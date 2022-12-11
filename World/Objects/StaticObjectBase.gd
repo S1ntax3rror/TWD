@@ -26,6 +26,7 @@ func die():
 		player.interface.score_update(score)
 	spawn_effect(death_effect)
 	hide()
+	AL.spawn_item(self.global_position)
 	colshape.set_deferred("disabled", true)
 	hurtbox.set_deferred("monitorable", false)
 	hurtbox.set_deferred("monitoring", false)

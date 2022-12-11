@@ -1,5 +1,5 @@
 extends Node
-
+onready var healing = preload("res://Entities/Items/HealOrb.tscn")
 signal volume_changed (type)
 
 #Boss
@@ -89,3 +89,17 @@ var dungeon_room_size = Vector2.ZERO
 var dungeon_size = Vector2.ZERO
 var player_pos = Vector2.ZERO
 var test_active = false
+
+func spawn_item(pos):
+	randomize()
+	var spawn_prob = 0.1
+	var gen_prob = randf()
+	if gen_prob < spawn_prob:
+		spawn_healing_orb(pos)
+
+func spawn_healing_orb(pos):
+	var heal_amount = 5+25*randf()
+	var orb = healing.instance()
+	orb.healingvalue = heal_amount
+	orb.global_position = pos
+	get_tree().get_root().add_child(orb)

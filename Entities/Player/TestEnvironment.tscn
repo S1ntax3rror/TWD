@@ -21,7 +21,7 @@ tile_data = PoolIntArray( 65518, 0, 0, 65519, 0, 1, 65520, 0, 1, 65521, 0, 1, 65
 position = Vector2( -768.473, 449.947 )
 
 [node name="Spellunky" parent="." instance=ExtResource( 1 )]
-position = Vector2( -888.473, 932.946 )
+position = Vector2( -161.568, 1006.48 )
 
 [node name="player" parent="." instance=ExtResource( 15 )]
 position = Vector2( -530.658, 545.861 )

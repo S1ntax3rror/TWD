@@ -10,6 +10,7 @@ func _ready():
 	randomize()
 	attack_range = 200
 	visibility_range = 500
+	knockback_modifier = 0
 	yield(get_tree(), "idle_frame")
 	if get_tree().has_group("Player"):
 		player = get_tree().get_nodes_in_group("Player")[0]
@@ -77,9 +78,7 @@ func _on_VisibilityNotifier2D2_screen_entered():
 	$SummonBreakTImer.start()
 	yield($SummonBreakTImer, "timeout")
 	choose_summon_place()
-	print(true)
 
 
 func _on_VisibilityNotifier2D2_screen_exited():
 	state = "idle"
-	print(false)

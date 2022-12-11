@@ -85,7 +85,6 @@ func laser_attack():
 
 
 		angle = standart_dir.angle_to(laser_dir)
-		print(angle)
 		if up_down == 0:
 			angle += deg2rad(20)
 		else:
@@ -93,8 +92,6 @@ func laser_attack():
 
 	laser_dir.x = cos(angle)
 	laser_dir.y = sin(angle)
-	print(angle)
-	print(laser_dir)
 	Laser_Weapon.cast_beam(laser_dir)
 	Laser_Weapon.laser_sound.play()
 
