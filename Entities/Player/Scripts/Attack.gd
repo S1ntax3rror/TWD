@@ -1,7 +1,7 @@
 #attack.gd
 extends State
 
-onready var timer = $AttackCooldown
+@onready var timer = $AttackCooldown
 var weapon_cooldown: float = 0.2
 
 
@@ -23,9 +23,9 @@ func fire(weapon_name: String):
 	#spawn bullet
 	var weapon = null
 	if weapon_name == "blaster":
-		weapon = owner.blaster.instance()
+		weapon = owner.blaster.instantiate()
 	else:
-		 weapon = owner.dagger.instance()
+		 weapon = owner.dagger.instantiate()
 	weapon.add_to_group("HurtsEnemie")
 	var weapon_rotation = 0
 	weapon.player_or_enemie = owner.name

@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/LaserBoss.wav-df013058675323b730b6ecd5a20f46c0.sample"
+type="AudioStreamWAV"
+uid="uid://d117a1h3r4m3i"
+path="res://.godot/imported/LaserBoss.wav-df013058675323b730b6ecd5a20f46c0.sample"
 
 [deps]
 
 source_file="res://resources/SoundsAndMusic/LaserBoss.wav"
-dest_files=[ "res://.import/LaserBoss.wav-df013058675323b730b6ecd5a20f46c0.sample" ]
+dest_files=["res://.godot/imported/LaserBoss.wav-df013058675323b730b6ecd5a20f46c0.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

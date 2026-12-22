@@ -1,6 +1,6 @@
 extends NinePatchRect
 
-onready var label = $box/Label
+@onready var label = $box/Label
 
 var score = 0
 

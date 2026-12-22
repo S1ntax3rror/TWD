@@ -1,10 +1,10 @@
 extends EnemyBase
 
-onready var slash = preload("res://Entities/Weapons/SwordmanSlash.tscn")
-onready var attack_cooldown = $AttackCooldown
-onready var idle_sprite = $Sprite
-onready var run_sprite = $Sprite2
-onready var shadow_time = $ShadowTimer
+@onready var slash = preload("res://Entities/Weapons/SwordmanSlash.tscn")
+@onready var attack_cooldown = $AttackCooldown
+@onready var idle_sprite = $Sprite2D
+@onready var run_sprite = $Sprite2
+@onready var shadow_time = $ShadowTimer
 
 var player_in_attack_range = false
 var path_outdated = true
@@ -54,7 +54,9 @@ func _physics_process(_delta):
 
 
 func move():
-	velocity = move_and_slide(velocity)
+	set_velocity(velocity)
+	move_and_slide()
+	velocity = velocity
 
 
 func sword_run():
@@ -114,7 +116,7 @@ func generate_path_swordy(vision):
 
 func fire():
 	#create bullet
-	var bullet = slash.instance()
+	var bullet = slash.instantiate()
 	bullet.start_pos = global_position
 	bullet.destination = player.global_position
 	#make bullet know its owner and owner know its bullet

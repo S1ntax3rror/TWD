@@ -1,11 +1,11 @@
 extends "res://resources/Scripts/HitBox.gd"
 
-onready var delete_timer = $Deathtimer
-onready var feathersound = $feathersound
-onready var audio_timer = $Audiotimer
-onready var sprite = $Sprite
+@onready var delete_timer = $Deathtimer
+@onready var feathersound = $feathersound
+@onready var audio_timer = $Audiotimer
+@onready var sprite = $Sprite2D
 
-export var speed = 450
+@export var speed = 450
 
 var playback_time := 0.0
 var size = Vector2(30,15)
@@ -29,7 +29,7 @@ func destroy():
 		self.set_deferred("monitoring", false)
 		self.visible = false
 		set_physics_process(false)
-		yield(audio_timer, "timeout")
+		await audio_timer.timeout
 	feathersound.stop()
 	queue_free()
 

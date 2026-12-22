@@ -2,13 +2,13 @@ extends Control
 
 const PATH : String = "user://"
 
-onready var KeySelectMenu = $KeySelectMenu
-onready var KeyBinds = $KeyBinds
-onready var InputMapper = $InputMapper
-onready var audiobus = preload("res://default_bus_layout.tres")
-onready var Master = $SoundSettings/Master
-onready var Music = $SoundSettings/Music
-onready var Sound = $SoundSettings/SoundEffect
+@onready var KeySelectMenu = $KeySelectMenu
+@onready var KeyBinds = $KeyBinds
+@onready var InputMapper = $InputMapper
+@onready var audiobus = preload("res://default_bus_layout.tres")
+@onready var Master = $SoundSettings/Master
+@onready var Music = $SoundSettings/Music
+@onready var Sound = $SoundSettings/SoundEffect
 
 var save_var_settings = {
 	"master_volume" : 0,
@@ -18,18 +18,18 @@ var save_var_settings = {
 }
 
 var save_key_settings = {
-	"move_left" : OS.find_scancode_from_string("a"),
-	"move_right" : OS.find_scancode_from_string("d"),
-	"move_up" : OS.find_scancode_from_string("w"),
-	"move_down" : OS.find_scancode_from_string("s"),
+	"move_left" : OS.find_keycode_from_string("a"),
+	"move_right" : OS.find_keycode_from_string("d"),
+	"move_up" : OS.find_keycode_from_string("w"),
+	"move_down" : OS.find_keycode_from_string("s"),
 	
-	"attack_left" : OS.find_scancode_from_string("left"),
-	"attack_right" : OS.find_scancode_from_string("right"),
-	"attack_up" : OS.find_scancode_from_string("up"),
-	"attack_down" : OS.find_scancode_from_string("down"),
+	"attack_left" : OS.find_keycode_from_string("left"),
+	"attack_right" : OS.find_keycode_from_string("right"),
+	"attack_up" : OS.find_keycode_from_string("up"),
+	"attack_down" : OS.find_keycode_from_string("down"),
 	
-	"Dash" : OS.find_scancode_from_string("space"),
-	"switch_weapon" : OS.find_scancode_from_string("q")
+	"Dash" : OS.find_keycode_from_string("space"),
+	"switch_weapon" : OS.find_keycode_from_string("q")
 }
 
 var loaded_sound_settings = {}
@@ -38,7 +38,7 @@ var loaded_key_settings = {}
 func _ready():
 	load_from_file()
 	for button in KeyBinds.get_children():
-		button.connect("button_down", self, "_on_Menu_Button_pressed", [button.name])
+		button.connect("button_down", Callable(self, "_on_Menu_Button_pressed").bind(button.name))
 
 func _process(delta):
 	if Input.is_action_pressed("exit"):
@@ -65,7 +65,7 @@ func change_lable(action_name, key_scancode):
 	var prefix = "KeyBinds/"
 	var sufix = "/Key"
 	var action_path = prefix + action_name + sufix
-	get_node(action_path).text = OS.get_scancode_string(key_scancode)
+	get_node(action_path).text = OS.get_keycode_string(key_scancode)
 
 
 func save_to_file():
@@ -79,7 +79,7 @@ func save_to_file():
 		var prefix = "KeyBinds/"
 		var sufix = "/Key"
 		var action_path = prefix + action_name + sufix
-		save_key_settings[action_name] = OS.find_scancode_from_string(get_node(action_path).text)
+		save_key_settings[action_name] = OS.find_keycode_from_string(get_node(action_path).text)
 
 	save_file.store_var(save_key_settings)
 	save_file.close()
@@ -103,7 +103,7 @@ func _on_Menu_Button_pressed(action_name):
 	$Master.play()
 	set_process_input(false)
 	KeySelectMenu.open()
-	var key_scancode = yield(KeySelectMenu, "key_selected")
+	var key_scancode = await KeySelectMenu.key_selected
 	InputMapper.change_action_key(action_name, key_scancode)
 	change_lable(action_name, key_scancode)
 	set_process_input(true)
@@ -114,8 +114,8 @@ func _on_Button_pressed():
 	save_to_file()
 	set_process(false)
 	$Master.play()
-	yield($Master, "finished")
-	get_tree().change_scene("res://Screens/Title_Screen.tscn")
+	await $Master.finished
+	get_tree().change_scene_to_file("res://Screens/Title_Screen.tscn")
 
 
 func _on_Master_value_changed(value):

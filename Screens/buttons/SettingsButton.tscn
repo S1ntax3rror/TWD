@@ -3,8 +3,8 @@
 [ext_resource path="res://Screens/buttons/Menu_Button.tscn" type="PackedScene" id=1]
 
 [node name="SettingsButton" instance=ExtResource( 1 )]
-margin_bottom = 57.0
-hint_tooltip = "Open Settings"
+offset_bottom = 57.0
+tooltip_text = "Open Settings"
 scene_to_load = "res://Screens/fillers/NewGame.tscn"
 
 [node name="Label" parent="." index="0"]

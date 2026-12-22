@@ -4,13 +4,13 @@
 [ext_resource path="res://World/final_tileset.tres" type="TileSet" id=2]
 [ext_resource path="res://World/Level.gd" type="Script" id=3]
 
-[node name="LevelGenerator" type="YSort" groups=["level"]]
+[node name="LevelGenerator" type="Node2D" groups=["level"]]
 script = ExtResource( 1 )
 
 [node name="Level" type="TileMap" parent="." groups=["level"]]
 tile_set = ExtResource( 2 )
 format = 1
-tile_data = PoolIntArray( 655395, 0, 0 )
+tile_data = PackedInt32Array( 655395, 0, 0 )
 script = ExtResource( 3 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -19,4 +19,4 @@ script = ExtResource( 3 )
 wait_time = 0.001
 autostart = true
 
-[node name="Objectsorter" type="YSort" parent="."]
+[node name="Objectsorter" type="Node2D" parent="."]

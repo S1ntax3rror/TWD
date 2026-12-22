@@ -1,6 +1,6 @@
 extends EnemyBase
 
-onready var animator = $AnimationPlayer
+@onready var animator = $AnimationPlayer
 
 func _ready():
 	AL.shield_minions_alive += 1

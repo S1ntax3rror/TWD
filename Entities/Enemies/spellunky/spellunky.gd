@@ -1,7 +1,7 @@
 extends EnemyBase
 
-onready var fireball = preload("res://Entities/Weapons/Fireball.tscn")
-onready var Summon_Breaker = $SummonBreakTImer
+@onready var fireball = preload("res://Entities/Weapons/Fireball.tscn")
+@onready var Summon_Breaker = $SummonBreakTImer
 var level = "None"
 var summoning = true
 
@@ -11,7 +11,7 @@ func _ready():
 	attack_range = 200
 	visibility_range = 500
 	knockback_modifier = 0
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
 	if get_tree().has_group("Player"):
 		player = get_tree().get_nodes_in_group("Player")[0]
 
@@ -22,23 +22,23 @@ func _physics_process(delta):
 func choose_summon_place():
 	while summoning:
 		Summon_Breaker.start()
-		yield(Summon_Breaker, "timeout")
+		await Summon_Breaker.timeout
 		var provisional_coords = player.global_position
-		provisional_coords += Vector2(rand_range(-300, 300),rand_range(-300, 300))
+		provisional_coords += Vector2(randf_range(-300, 300),randf_range(-300, 300))
 		global_position = provisional_coords
 		var direction_to_player = global_position.direction_to(player.global_position)
-		line_of_sight.cast_to = direction_to_player * 3000
+		line_of_sight.target_position = direction_to_player * 3000
 		line_of_sight.force_raycast_update()
 		if check_player_in_range() and global_position.distance_to(player.global_position) > 50:
 			visible = true
 			summoning = false
 			$AnimationPlayer.play("Summon")
 			Summon_Breaker.start()
-			yield(Summon_Breaker, "timeout")
+			await Summon_Breaker.timeout
 			Summon_Breaker.start()
-			yield(Summon_Breaker, "timeout")
+			await Summon_Breaker.timeout
 			Summon_Breaker.start()
-			yield(Summon_Breaker, "timeout")
+			await Summon_Breaker.timeout
 			attack()
 		
 		
@@ -46,7 +46,7 @@ func attack():
 	animation_player.play("Attack")
 
 func fire():
-	var bullet = fireball.instance()
+	var bullet = fireball.instantiate()
 	bullet.player_or_enemie = self.name
 	bullet.player_or_enemie_hurtbox = "EnemyHurtBox"
 	bullet_name = bullet.player_or_enemie
@@ -54,7 +54,7 @@ func fire():
 	bullet.global_position = global_position
 	bullet.rotation = global_position.direction_to(player.global_position).angle()
 	$Timer.start()
-	yield($Timer, "timeout")
+	await $Timer.timeout
 
 
 
@@ -63,11 +63,11 @@ func disappear():
 	
 	#wait .6 sec
 	Summon_Breaker.start()
-	yield(Summon_Breaker, "timeout")
+	await Summon_Breaker.timeout
 	Summon_Breaker.start()
-	yield(Summon_Breaker, "timeout")
+	await Summon_Breaker.timeout
 	Summon_Breaker.start()
-	yield(Summon_Breaker, "timeout")
+	await Summon_Breaker.timeout
 	
 	visible = false
 	summoning = true
@@ -76,7 +76,7 @@ func disappear():
 
 func _on_VisibilityNotifier2D2_screen_entered():
 	$SummonBreakTImer.start()
-	yield($SummonBreakTImer, "timeout")
+	await $SummonBreakTImer.timeout
 	choose_summon_place()
 
 

@@ -1,4 +1,4 @@
-extends TextureProgress
+extends TextureProgressBar
 
 
 func animate_hp_change(new_hp: int, old_hp: int = value):

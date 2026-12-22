@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/Laufe.wav-34f9950612337ebbf9b62957b0c09e99.sample"
+type="AudioStreamWAV"
+uid="uid://cnj47t7jw5krv"
+path="res://.godot/imported/Laufe.wav-34f9950612337ebbf9b62957b0c09e99.sample"
 
 [deps]
 
 source_file="res://resources/SoundsAndMusic/Laufe.wav"
-dest_files=[ "res://.import/Laufe.wav-34f9950612337ebbf9b62957b0c09e99.sample" ]
+dest_files=["res://.godot/imported/Laufe.wav-34f9950612337ebbf9b62957b0c09e99.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

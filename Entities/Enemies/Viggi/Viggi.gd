@@ -1,12 +1,12 @@
 
 extends EnemyBase
 
-onready var StunTimer = $StunDelay
-onready var BossStunTimer = $Boss_Stun_Timer
-onready var Laser_Weapon = $Laser
-onready var Minion_Spawn = $MinionSpawnPoint
-onready var Minion = preload("res://Entities/Enemies/Viggi/Minion.tscn")
-onready var Shield_minion = preload("res://Entities/Enemies/Viggi/Shield_Minion.tscn")
+@onready var StunTimer = $StunDelay
+@onready var BossStunTimer = $Boss_Stun_Timer
+@onready var Laser_Weapon = $Laser
+@onready var Minion_Spawn = $MinionSpawnPoint
+@onready var Minion = preload("res://Entities/Enemies/Viggi/Minion.tscn")
+@onready var Shield_minion = preload("res://Entities/Enemies/Viggi/Shield_Minion.tscn")
 
 var actions = ["laser_attack", "spawn", "protect"]
 var death_played = false
@@ -47,7 +47,7 @@ func action():
 	currently_active = true
 	select_animation()
 	#Give the Player some time
-	yield(get_tree().create_timer(2),"timeout")
+	await get_tree().create_timer(2).timeout
 	#play action
 	if state != "died":
 		if hp < hp_max*0.3 and AL.shield_used == false:
@@ -86,9 +86,9 @@ func laser_attack():
 
 		angle = standart_dir.angle_to(laser_dir)
 		if up_down == 0:
-			angle += deg2rad(20)
+			angle += deg_to_rad(20)
 		else:
-			angle -= deg2rad(20)
+			angle -= deg_to_rad(20)
 
 	laser_dir.x = cos(angle)
 	laser_dir.y = sin(angle)
@@ -98,9 +98,9 @@ func laser_attack():
 
 	for _x in range(0,90):
 		if up_down == 0:
-			angle -= deg2rad(.33)
+			angle -= deg_to_rad(.33)
 		else:
-			angle += deg2rad(.33) 
+			angle += deg_to_rad(.33) 
 
 		laser_dir.x = cos(angle)
 		laser_dir.y = sin(angle)
@@ -108,7 +108,7 @@ func laser_attack():
 		Laser_Weapon.cast_beam(laser_dir)
 
 		t.start()
-		yield(t, "timeout")
+		await t.timeout
 
 		if state == "died":
 			break
@@ -126,14 +126,14 @@ func protect():
 	#spawn minions on position 2Ds in group viggishield
 	var nodes = get_tree().get_nodes_in_group("Shield_pos")
 	for x in nodes:
-		var shield_minion = Shield_minion.instance()
+		var shield_minion = Shield_minion.instantiate()
 		get_tree().current_scene.add_child(shield_minion)
 		shield_minion.global_position = x.global_position
-	yield(animation_player, "animation_finished")
+	await animation_player.animation_finished
 	shield = Protect_shield
 	while AL.shield_minions_alive > 0 and state != "died":
 		set_hp(hp + regen_rate * AL.shield_minions_alive)
-		yield(get_tree().create_timer(0.25),"timeout")
+		await get_tree().create_timer(0.25).timeout
 		
 		if state == "died":
 			var minis = get_tree().get_nodes_in_group("shield_minion")
@@ -143,19 +143,19 @@ func protect():
 	shield = Normal_shield
 	if state != "died":
 		animation_player.play_backwards("Protect")
-		yield(animation_player, "animation_finished")
+		await animation_player.animation_finished
 		currently_active = false
 
 
 func spawn():
 #	print("spawn")
 	for x in range(0,3):
-		var minion_missle = Minion.instance()
+		var minion_missle = Minion.instantiate()
 		get_tree().current_scene.add_child(minion_missle)
 		minion_missle.global_position = Vector2(global_position.x+15*x, global_position.y)
 		minion_missle.scale = Vector2(2,2)
 		$SpawnDelay.start()
-		yield($SpawnDelay, "timeout")
+		await $SpawnDelay.timeout
 	currently_active = false
 
 
@@ -168,6 +168,6 @@ func boss_death():
 	death_played = true
 	health_bar.hide()
 	animation_player.play("death")
-	yield(animation_player, "animation_finished")
+	await animation_player.animation_finished
 	animation_player.stop()
 	AL.boss_death = true

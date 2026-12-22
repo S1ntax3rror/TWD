@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/Dash_2.0.wav-8182f53e71aa1ad53c7c5f1a902a13a9.sample"
+type="AudioStreamWAV"
+uid="uid://bhdagn2du18cn"
+path="res://.godot/imported/Dash_2.0.wav-8182f53e71aa1ad53c7c5f1a902a13a9.sample"
 
 [deps]
 
 source_file="res://resources/SoundsAndMusic/Dash_2.0.wav"
-dest_files=[ "res://.import/Dash_2.0.wav-8182f53e71aa1ad53c7c5f1a902a13a9.sample" ]
+dest_files=["res://.godot/imported/Dash_2.0.wav-8182f53e71aa1ad53c7c5f1a902a13a9.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

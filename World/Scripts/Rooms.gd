@@ -19,7 +19,7 @@ var _rng := RandomNumberGenerator.new()
 
 #Initialize Variables
 func _notification(what: int) -> void:
-	if what == Node.NOTIFICATION_INSTANCED:
+	if what == Node.NOTIFICATION_SCENE_INSTANTIATED:
 		_rng.randomize()
 		var room: TileMap = $Side.get_child(0)
 		room_size = room.get_used_rect().size

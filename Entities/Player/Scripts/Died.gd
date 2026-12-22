@@ -1,6 +1,6 @@
 # Died.gd
 extends State
-onready var timer = $DeathAnimationTimer
+@onready var timer = $DeathAnimationTimer
 
 var finished = false
 
@@ -24,7 +24,7 @@ func update(_delta: float) -> void:
 
 	if Input.is_action_pressed("continue"):
 # warning-ignore:return_value_discarded
-		get_tree().change_scene("res://Screens/EndScreen.tscn")
+		get_tree().change_scene_to_file("res://Screens/EndScreen.tscn")
 
 func _on_player_died():
 	owner.dead = true

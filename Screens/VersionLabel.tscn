@@ -1,18 +1,18 @@
 [gd_scene load_steps=3 format=2]
 
-[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="FontFile" id=1]
 
-[sub_resource type="DynamicFont" id=1]
+[sub_resource type="FontFile" id=1]
 size = 24
 font_data = ExtResource( 1 )
 
 [node name="VersionLabel" type="Label"]
-margin_left = 54.2379
-margin_top = 628.94
-margin_right = 1234.24
-margin_bottom = 673.94
+offset_left = 54.2379
+offset_top = 628.94
+offset_right = 1234.24
+offset_bottom = 673.94
 size_flags_vertical = 6
-custom_fonts/font = SubResource( 1 )
+theme_override_fonts/font = SubResource( 1 )
 text = "Version 1.0 Alpha
 JK Production"
 __meta__ = {

@@ -2,9 +2,9 @@ extends Node2D
 
 
 #RoomTypes { Side, LR, LRB, LRT, LRTB, Start, End, Special }
-onready var map = $Popup/DrawMinimap
-onready var player_maincon = $Popup/Player_Manicon
-onready var popup = $Popup
+@onready var map = $Popup/DrawMinimap
+@onready var player_maincon = $Popup/Player_Manicon
+@onready var popup = $Popup
 var dungeon_size = Vector2.ZERO
 var minimap_size = Vector2.ZERO
 var ratio = Vector2.ZERO
@@ -16,7 +16,7 @@ var tile_storage = []
 func _ready():
 	set_process(false)
 	$Timer.start()
-	yield($Timer, "timeout")
+	await $Timer.timeout
 	
 	if AL.test_active:
 		set_process(false)
@@ -65,6 +65,6 @@ func _process(_delta):
 		visible = false
 		set_process(false)
 	player_maincon.position = AL.player_pos*ratio
-	if map.get_cellv(map.world_to_map(player_maincon.position)) == 8:
-		var cell_coords = map.world_to_map(player_maincon.position)
+	if map.get_cellv(map.local_to_map(player_maincon.position)) == 8:
+		var cell_coords = map.local_to_map(player_maincon.position)
 		map.set_cellv(cell_coords, tile_storage[cell_coords.y][cell_coords.x])

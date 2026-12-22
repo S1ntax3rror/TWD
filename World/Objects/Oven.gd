@@ -1,8 +1,8 @@
 extends "res://World/Objects/StaticObjectBase.gd"
 
-onready var ani = $Anim
+@onready var ani = $Anim
 
-export var burning : bool = true
+@export var burning : bool = true
 
 func _ready():
 	if burning:

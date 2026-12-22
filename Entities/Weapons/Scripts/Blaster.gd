@@ -1,9 +1,9 @@
 extends "res://resources/Scripts/HitBox.gd"
 
-onready var delete_timer = $DeleteTimer
-onready var blaster_sound = $BlaserSound
-onready var audio_timer = $AudioTimer
-export var speed = 4000
+@onready var delete_timer = $DeleteTimer
+@onready var blaster_sound = $BlaserSound
+@onready var audio_timer = $AudioTimer
+@export var speed = 4000
 
 var playback_time := 0.0
 var size = Vector2(50,10)
@@ -26,7 +26,7 @@ func destroy():
 		self.set_deferred("monitoring", false)
 		self.visible = false
 		set_physics_process(false)
-		yield(audio_timer, "timeout")
+		await audio_timer.timeout
 	blaster_sound.stop()
 	queue_free()
 

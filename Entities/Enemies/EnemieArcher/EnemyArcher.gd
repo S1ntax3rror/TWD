@@ -1,8 +1,8 @@
 extends EnemyBase
 
 
-onready var dagger = preload("res://Entities/Weapons/featherdagger.tscn")
-onready var attack_cooldown = $AttackCooldown
+@onready var dagger = preload("res://Entities/Weapons/featherdagger.tscn")
+@onready var attack_cooldown = $AttackCooldown
 
 
 var player_in_attack_range = false
@@ -64,14 +64,16 @@ func _physics_process(_delta):
 		death()
 
 func move():
-	velocity = move_and_slide(velocity)
+	set_velocity(velocity)
+	move_and_slide()
+	velocity = velocity
 
 
 func fire():
 	#create bullet
 	var bullets = []
 	for x in range(0,3):
-		bullets.append(dagger.instance())
+		bullets.append(dagger.instantiate())
 		#make bullet know its owner and owner know its bullet
 		bullets[x].player_or_enemie = self.name
 		bullets[x].player_or_enemie_hurtbox = "EnemyHurtBox"
@@ -83,14 +85,14 @@ func fire():
 	
 	for x in range(0, length_of_bullet_array):
 		var angle_to_player = global_position.direction_to(player.global_position).angle()
-		angle_to_player += deg2rad(offset_angle*(x+1))
+		angle_to_player += deg_to_rad(offset_angle*(x+1))
 		var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
 		bullets[x].global_position = global_position + 50 * direction_to_player
 		bullets[x].rotation = global_position.direction_to(bullets[x].global_position).angle()
 	
 	for x in range(0, length_of_bullet_array):
 		var angle_to_player = global_position.direction_to(player.global_position).angle()
-		angle_to_player -= deg2rad(offset_angle*(x+1))
+		angle_to_player -= deg_to_rad(offset_angle*(x+1))
 		var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
 		bullets[x+length_of_bullet_array+1].global_position = global_position + 50 * direction_to_player
 		bullets[x+length_of_bullet_array+1].rotation = global_position.direction_to(bullets[x+length_of_bullet_array+1].global_position).angle()

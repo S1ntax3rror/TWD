@@ -7,11 +7,11 @@ var boss_slain = AL.boss_slain
 var time_take = AL.time
 var enemies_slain = AL.enemiesslain
 
-onready var Score = $ScoreBoard/Score
-onready var Obj_destr = $ScoreBoard/Objects_Destroied
-onready var Boss_slain = $"ScoreBoard/Boss Slain"
-onready var Time_take = $"ScoreBoard/Time Taken"
-onready var Enemies_slain = $"ScoreBoard/Enemies Slain"
+@onready var Score = $ScoreBoard/Score
+@onready var Obj_destr = $ScoreBoard/Objects_Destroied
+@onready var Boss_slain = $"ScoreBoard/Boss Slain"
+@onready var Time_take = $"ScoreBoard/Time Taken"
+@onready var Enemies_slain = $"ScoreBoard/Enemies Slain"
 
 func _ready():
 	Score.change_value(score)
@@ -29,7 +29,7 @@ func _ready():
 
 func _on_Continue_pressed():
 # warning-ignore:return_value_discarded
-	get_tree().change_scene("res://Screens/Title_Screen.tscn")
+	get_tree().change_scene_to_file("res://Screens/Title_Screen.tscn")
 
 
 func _on_AudioStreamPlayer_finished():

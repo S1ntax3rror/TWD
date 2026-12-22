@@ -1,10 +1,10 @@
 extends Control
 
-onready var bar = $TextureProgress
-onready var text = $Counter/Label
+@onready var bar = $TextureProgressBar
+@onready var text = $Counter/Label
 
 func initialize(val, max_val):
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
 	bar.value = val
 	bar.max_value = max_val
 	var hp_as_string = bar.value as String

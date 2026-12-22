@@ -1,17 +1,17 @@
 extends "res://resources/Scripts/HitBox.gd"
 
-export var max_length := 7000
-export var growth_time := 0.1
+@export var max_length := 7000
+@export var growth_time := 0.1
 
-onready var casting_particles := $CastingParticles
-onready var collision_particles := $CollisionParticles2D
-onready var beam_particles := $BeamParticles2D
-onready var fill := $Line2D
-onready var tween := $Tween
-onready var raycast = $RayCast2D
-onready var col_shape = $CollisionShape2D
-onready var line_width: float
-onready var laser_sound = $LaserSound
+@onready var casting_particles := $CastingParticles
+@onready var collision_particles := $CollisionParticles2D
+@onready var beam_particles := $BeamParticles2D
+@onready var fill := $Line2D
+@onready var tween := $Tween
+@onready var raycast = $RayCast2D
+@onready var col_shape = $CollisionShape2D
+@onready var line_width: float
+@onready var laser_sound = $LaserSound
 
 var is_casting := false
 var beam_dir: Vector2
@@ -50,8 +50,8 @@ func set_is_casting(cast: bool) -> void:
 
 func cast_beam(dir: Vector2) -> void:
 	beam_dir = dir
-	raycast.cast_to = dir * max_length
-	var cast_point = raycast.cast_to
+	raycast.target_position = dir * max_length
+	var cast_point = raycast.target_position
 	# Required, the raycast's collisions update one frame after moving otherwise, making the laser
 	# overshoot the collision point.
 	raycast.force_raycast_update()

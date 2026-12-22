@@ -9,11 +9,11 @@ func _ready():
 	AudioServer.set_bus_mute(1, true)
 	AudioServer.set_bus_mute(2, true)
 	load_from_file()
-	OS.window_fullscreen = true
+	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (true) else Window.MODE_WINDOWED
 	$Buttons/Start_Game_Button.grab_focus()
 	for button in $Buttons.get_children():
 		if button.name != "Quit":
-			button.connect("pressed", self, "_on_Button_pressed", [button.scene_to_load])
+			button.connect("pressed", Callable(self, "_on_Button_pressed").bind(button.scene_to_load))
 
 func _on_Button_pressed(scene_to_load):
 	$Master.play()
@@ -21,11 +21,11 @@ func _on_Button_pressed(scene_to_load):
 	$FadeIn.show()
 	$FadeIn.fade_in()
 	if $Master.playing:
-		yield($Master, "finished")
+		await $Master.finished
 
 func _on_FadeIn_fade_finished():
 # warning-ignore:return_value_discarded
-	get_tree().change_scene(scene_path_to_load)
+	get_tree().change_scene_to_file(scene_path_to_load)
 
 
 func _on_TitleMusic_finished():

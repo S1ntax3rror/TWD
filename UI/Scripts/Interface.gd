@@ -1,8 +1,8 @@
 extends Control
 
-onready var hp_bar = $PlayerHealthBar
-onready var score_cnt = $ScoreCounter
-onready var anim = $ChangWeapon
+@onready var hp_bar = $PlayerHealthBar
+@onready var score_cnt = $ScoreCounter
+@onready var anim = $ChangWeapon
 
 func _process(_delta):
 	if Input.is_action_just_pressed("exit"):

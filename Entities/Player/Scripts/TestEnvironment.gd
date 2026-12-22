@@ -1,6 +1,6 @@
 extends Node2D
 #onready var orb = preload("res://Entities/Enemies/spellunky/spellunky.tscn")
-onready var player = $player
+@onready var player = $player
 
 func _ready():
 #	OS.set_window_fullscreen(true)

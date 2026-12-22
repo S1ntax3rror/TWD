@@ -1,7 +1,7 @@
 [gd_scene load_steps=26 format=2]
 
 [ext_resource path="res://Entities/Player/Scripts/Statemachine.gd" type="Script" id=1]
-[ext_resource path="res://resources/Images/full spritesheet.png" type="Texture" id=2]
+[ext_resource path="res://resources/Images/full spritesheet.png" type="Texture2D" id=2]
 [ext_resource path="res://Entities/Player/Scripts/Player.gd" type="Script" id=3]
 [ext_resource path="res://Entities/Player/Scripts/Idle.gd" type="Script" id=4]
 [ext_resource path="res://Entities/Player/Scripts/Run.gd" type="Script" id=5]
@@ -15,9 +15,9 @@
 [ext_resource path="res://UI/Scenes/Interface.tscn" type="PackedScene" id=13]
 [ext_resource path="res://resources/SoundsAndMusic/Dash_2.0.wav" type="AudioStream" id=14]
 [ext_resource path="res://resources/SoundsAndMusic/Death.wav" type="AudioStream" id=15]
-[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="DynamicFontData" id=16]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="FontFile" id=16]
 
-[sub_resource type="DynamicFont" id=1]
+[sub_resource type="FontFile" id=1]
 size = 20
 font_data = ExtResource( 16 )
 
@@ -30,14 +30,14 @@ extents = Vector2( 21.3884, 29.2152 )
 [sub_resource type="Animation" id=4]
 resource_name = "Death"
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:texture")
+tracks/0/path = NodePath("Sprite2D:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray(  ),
-"transitions": PoolRealArray(  ),
+"times": PackedFloat32Array(  ),
+"transitions": PackedFloat32Array(  ),
 "update": 1,
 "values": [  ]
 }
@@ -48,8 +48,8 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 1 ),
-"transitions": PoolRealArray( 1, 1 ),
+"times": PackedFloat32Array( 0, 1 ),
+"transitions": PackedFloat32Array( 1, 1 ),
 "update": 0,
 "values": [ 0.0, 84.2 ]
 }
@@ -59,26 +59,26 @@ length = 0.4
 loop = true
 step = 0.08
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/path = NodePath("Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
 "update": 1,
 "values": [ Rect2( 0, 80, 16, 16 ), Rect2( 16, 80, 16, 16 ), Rect2( 32, 80, 16, 16 ), Rect2( 48, 80, 16, 16 ), Rect2( 64, 80, 16, 16 ), Rect2( 80, 80, 16, 16 ) ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/path = NodePath("Sprite2D:flip_h")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ true ]
 }
@@ -89,8 +89,8 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 0,
 "values": [ 0.0 ]
 }
@@ -100,26 +100,26 @@ length = 0.4
 loop = true
 step = 0.08
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/path = NodePath("Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
 "update": 1,
 "values": [ Rect2( 0, 80, 16, 16 ), Rect2( 16, 80, 16, 16 ), Rect2( 32, 80, 16, 16 ), Rect2( 48, 80, 16, 16 ), Rect2( 64, 80, 16, 16 ), Rect2( 80, 80, 16, 16 ) ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/path = NodePath("Sprite2D:flip_h")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ false ]
 }
@@ -130,8 +130,8 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 0,
 "values": [ 0.0 ]
 }
@@ -141,26 +141,26 @@ length = 0.4
 loop = true
 step = 0.08
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/path = NodePath("Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
 "update": 1,
 "values": [ Rect2( 0, 96, 16, 16 ), Rect2( 16, 96, 16, 16 ), Rect2( 32, 96, 16, 16 ), Rect2( 48, 96, 16, 16 ), Rect2( 64, 96, 16, 16 ), Rect2( 80, 96, 16, 16 ) ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/path = NodePath("Sprite2D:flip_h")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ true ]
 }
@@ -171,8 +171,8 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 0,
 "values": [ 0.0 ]
 }
@@ -182,26 +182,26 @@ length = 0.4
 loop = true
 step = 0.08
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/path = NodePath("Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.08, 0.16, 0.24, 0.32, 0.4 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
 "update": 1,
 "values": [ Rect2( 0, 80, 16, 16 ), Rect2( 0, 96, 16, 16 ), Rect2( 16, 96, 16, 16 ), Rect2( 32, 96, 16, 16 ), Rect2( 48, 96, 16, 16 ), Rect2( 64, 96, 16, 16 ) ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite:flip_h")
+tracks/1/path = NodePath("Sprite2D:flip_h")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0.021 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0.021 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ false ]
 }
@@ -212,8 +212,8 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 0,
 "values": [ 0.0 ]
 }
@@ -222,31 +222,31 @@ tracks/2/keys = {
 length = 0.8
 loop = true
 tracks/0/type = "value"
-tracks/0/path = NodePath("CanvasLayer/Interface/EnterEnd:rect_scale")
+tracks/0/path = NodePath("CanvasLayer/Interface/EnterEnd:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.1, 0.3, 0.4, 0.5, 0.7, 0.8 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.1, 0.3, 0.4, 0.5, 0.7, 0.8 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1, 1 ),
 "update": 0,
 "values": [ Vector2( 1, 1 ), Vector2( 1, 2 ), Vector2( 1, 1.5 ), Vector2( 1, 2 ), Vector2( 1, 1.5 ), Vector2( 1, 2 ), Vector2( 1, 1 ) ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("CanvasLayer/Interface/EnterEnd:rect_position")
+tracks/1/path = NodePath("CanvasLayer/Interface/EnterEnd:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 0.4, 0.8 ),
-"transitions": PoolRealArray( 0.5, 2, 1 ),
+"times": PackedFloat32Array( 0, 0.4, 0.8 ),
+"transitions": PackedFloat32Array( 0.5, 2, 1 ),
 "update": 0,
 "values": [ Vector2( 929, 678 ), Vector2( 929, 608 ), Vector2( 929, 678 ) ]
 }
 
-[node name="player" type="KinematicBody2D" groups=["Player"]]
+[node name="player" type="CharacterBody2D" groups=["Player"]]
 position = Vector2( -0.595272, 0 )
 collision_layer = 2
 collision_mask = 21
@@ -262,10 +262,10 @@ anchor_left = 0.000119037
 anchor_top = -0.0293174
 anchor_right = 1.00012
 anchor_bottom = 0.970683
-margin_left = -3.8545
-margin_top = 1.85452
-margin_right = -3.85449
-margin_bottom = 1.85449
+offset_left = -3.8545
+offset_top = 1.85452
+offset_right = -3.85449
+offset_bottom = 1.85449
 
 [node name="EnterEnd" type="Label" parent="CanvasLayer/Interface"]
 visible = false
@@ -273,15 +273,15 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -351.001
-margin_top = -42.0002
-margin_right = -0.00134277
-margin_bottom = -16.0002
-custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
-custom_constants/shadow_offset_x = 3
-custom_constants/shadow_offset_y = 3
-custom_fonts/font = SubResource( 1 )
+offset_left = -351.001
+offset_top = -42.0002
+offset_right = -0.00134277
+offset_bottom = -16.0002
+theme_override_colors/font_color = Color( 1, 1, 1, 1 )
+theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = SubResource( 1 )
 text = "Press Enter to Continue"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -290,17 +290,17 @@ __meta__ = {
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2( 0.152367, -21.1085 )
 current = true
-drag_margin_h_enabled = true
-drag_margin_v_enabled = true
-smoothing_enabled = true
-smoothing_speed = 7.0
-drag_margin_left = 0.1
-drag_margin_top = 0.1
-drag_margin_right = 0.1
-drag_margin_bottom = 0.1
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1
 editor_draw_drag_margin = true
 
-[node name="CollisionShape" type="CollisionShape2D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape2D" parent="."]
 position = Vector2( 0.152367, -21.1085 )
 shape = SubResource( 2 )
 
@@ -312,7 +312,7 @@ collision_mask = 12
 [node name="CollisionShape2D" parent="PlayerHurtBox" index="0"]
 shape = SubResource( 3 )
 
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2( 0.152367, -21.1085 )
 scale = Vector2( 4, 4 )
 texture = ExtResource( 2 )

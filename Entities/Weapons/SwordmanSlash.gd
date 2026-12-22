@@ -1,6 +1,6 @@
 extends "res://resources/Scripts/HitBox.gd"
 
-onready var slashing_sound = $AudioStreamPlayer2D
+@onready var slashing_sound = $AudioStreamPlayer2D
 
 var destination : Vector2
 var speed = Vector2(15, 15)

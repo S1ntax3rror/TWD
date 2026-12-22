@@ -1,10 +1,10 @@
 extends StaticBody2D
 
 
-onready var deffect = $DeathEffect
-onready var colshape = $CollisionShape2D
-onready var hurtbox = $ObjectHurtBox
-onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
+@onready var deffect = $DeathEffect
+@onready var colshape = $CollisionShape2D
+@onready var hurtbox = $ObjectHurtBox
+@onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 
 
 var worth = 1
@@ -31,13 +31,13 @@ func die():
 	hurtbox.set_deferred("monitorable", false)
 	hurtbox.set_deferred("monitoring", false)
 	if deffect.playing:
-		yield(deffect, "finished")
+		await deffect.finished
 	queue_free()
 
 
 func spawn_effect(EFFECT: PackedScene, effect_position: Vector2 = global_position):
 	if EFFECT:
-		var effect = EFFECT.instance()
+		var effect = EFFECT.instantiate()
 		get_tree().current_scene.add_child(effect)
 		effect.global_position = effect_position
 		effect.global_position = effect_position

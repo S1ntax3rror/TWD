@@ -9,12 +9,12 @@ func _ready():
 
 func _input(event):
 	if event is InputEventKey:
-		emit_signal("key_pressed", event.scancode)
+		emit_signal("key_pressed", event.keycode)
 	if event is InputEventMouseButton:
 		pass
 
 func open():
 	show()
-	var key = yield(self, "key_pressed")
+	var key = await self.key_pressed
 	emit_signal("key_selected", key)
 	hide()

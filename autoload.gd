@@ -1,5 +1,5 @@
 extends Node
-onready var healing = preload("res://Entities/Items/HealOrb.tscn")
+@onready var healing = preload("res://Entities/Items/HealOrb.tscn")
 signal volume_changed (type)
 
 func _ready():
@@ -100,7 +100,7 @@ func spawn_item(pos):
 
 func spawn_healing_orb(pos):
 	var heal_amount = 5+25*randf()
-	var orb = healing.instance()
+	var orb = healing.instantiate()
 	orb.healingvalue = heal_amount
 	orb.global_position = pos
 	get_tree().get_root().add_child(orb)

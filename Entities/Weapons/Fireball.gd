@@ -1,13 +1,13 @@
 extends "res://resources/Scripts/HitBox.gd"
 
-onready var delete_timer = $DeleteTimer
-onready var death_timer = $Deathtimer
-onready var firesound = $Firesound
-onready var audio_timer = $Audiotimer
-onready var sprite = $Sprite
-onready var animation_timer = $AnimationTimer
-onready var explosion = $explosion
-export var speed = 450
+@onready var delete_timer = $DeleteTimer
+@onready var death_timer = $Deathtimer
+@onready var firesound = $Firesound
+@onready var audio_timer = $Audiotimer
+@onready var sprite = $Sprite2D
+@onready var animation_timer = $AnimationTimer
+@onready var explosion = $explosion
+@export var speed = 450
 
 var playback_time := 0.0
 var size = Vector2(30,15)
@@ -37,7 +37,7 @@ func destroy():
 	for x in range(0, 30):
 		explosion.frame = 30 - x
 		delete_timer.start()
-		yield(delete_timer, "timeout")
+		await delete_timer.timeout
 
 
 

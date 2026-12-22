@@ -33,7 +33,10 @@ func update(_delta: float) -> void:
 	#calc true speed and move player
 	owner.velocity.x = owner.speed * input_direction_x
 	owner.velocity.y = owner.speed * input_direction_y
-	owner.velocity = owner.move_and_slide(owner.velocity, Vector2(0,0))
+	owner.set_velocity(owner.velocity)
+	owner.set_up_direction(Vector2(0,0))
+	owner.move_and_slide()
+	owner.velocity = owner.velocity
 
 	#Play correct animation
 	if owner.direction.x > 0:

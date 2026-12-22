@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://World/Objects/StaticObjectBase.tscn" type="PackedScene" id=1]
-[ext_resource path="res://resources/Images/remakes/MAP/dungeonBigger.png" type="Texture" id=2]
+[ext_resource path="res://resources/Images/remakes/MAP/dungeonBigger.png" type="Texture2D" id=2]
 [ext_resource path="res://World/Objects/Oven.gd" type="Script" id=3]
 [ext_resource path="res://resources/SoundsAndMusic/metal_destroied.wav" type="AudioStream" id=4]
 
@@ -12,14 +12,14 @@ extents = Vector2( 22.1978, 14.854 )
 length = 0.3
 loop = true
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/path = NodePath("Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.1, 0.2, 0.3 ),
-"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.1, 0.2, 0.3 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1 ),
 "update": 1,
 "values": [ Rect2( 320, 640, 64, 64 ), Rect2( 320, 704, 64, 64 ), Rect2( 320, 768, 64, 64 ), Rect2( 320, 832, 64, 64 ) ]
 }
@@ -27,14 +27,14 @@ tracks/0/keys = {
 [sub_resource type="Animation" id=3]
 length = 0.001
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/path = NodePath("Sprite2D:region_rect")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 0,
 "values": [ Rect2( 192, 704, 64, 64 ) ]
 }
@@ -54,12 +54,12 @@ playback_speed = -0.25
 anims/Burning = SubResource( 2 )
 anims/Off = SubResource( 3 )
 
-[node name="Sprite" parent="." index="2"]
+[node name="Sprite2D" parent="." index="2"]
 position = Vector2( -0.297302, -12.784 )
 texture = ExtResource( 2 )
 region_enabled = true
 region_rect = Rect2( 320, 640, 64, 64 )
-region_filter_clip = true
+region_filter_clip_enabled = true
 
 [node name="CollisionShape2D" parent="ObjectHurtBox" index="0"]
 position = Vector2( -0.891907, -12.4867 )

@@ -1,20 +1,20 @@
 class_name EnemyBase
-extends KinematicBody2D
+extends CharacterBody2D
 
 signal hp_changed(new_hp)
 #signal hp_max_changed(new_hp_max)
 
-onready var sprite = $Sprite
-onready var coll_shape = $CollisionShape2D
-onready var animation_player = $AnimationPlayer
-onready var hurt_box = $EnemyHurtBox
-onready var line_of_sight = $LineOfSight
-onready var health_bar = $HealthBar
-onready var knockback_tween = $KnockbackTween
-onready var knock_enabler = $KnockbackEnabler
-onready var death_audio = $AudioStreamPlayer2D
-onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
-onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
+@onready var sprite = $Sprite2D
+@onready var coll_shape = $CollisionShape2D
+@onready var animation_player = $AnimationPlayer
+@onready var hurt_box = $EnemyHurtBox
+@onready var line_of_sight = $LineOfSight
+@onready var health_bar = $HealthBar
+@onready var knockback_tween = $KnockbackTween
+@onready var knock_enabler = $KnockbackEnabler
+@onready var death_audio = $AudioStreamPlayer2D
+@onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
+@onready var death_effect = preload("res://Entities/Effects/Deatheffect.tscn")
 const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
 
 var _rng := RandomNumberGenerator.new()
@@ -22,13 +22,13 @@ var path: Array = []
 var level_navigaition: Navigation2D = null
 var player = null
 var player_dead = false
-var hp_max: float = 100 setget set_max_hp, get_hp_max
+var hp_max: float = 100: get = get_hp_max, set = set_max_hp
 
-export var speed = 200
-export var bullet_speed = 2000
-export var melee_attack_cooldown = 0.05
-export var shield = 0.1
-export var hp: float = hp_max setget set_hp, get_hp
+@export var speed = 200
+@export var bullet_speed = 2000
+@export var melee_attack_cooldown = 0.05
+@export var shield = 0.1
+@export var hp: float = hp_max: get = get_hp, set = set_hp
 
 var visibility_range = 150
 var attack_range = 300
@@ -48,8 +48,8 @@ var last_seen_pos: Vector2
 
 
 func _ready():
-	yield(get_tree(), "idle_frame")
-	line_of_sight.set_cast_to(Vector2(visibility_range, 0))
+	await get_tree().idle_frame
+	line_of_sight.set_target_position(Vector2(visibility_range, 0))
 	var tree = get_tree()
 	if tree.has_group("LevelNavigation") and AL.bossfight == false:
 		level_navigaition = tree.get_nodes_in_group("LevelNavigation")[0]
@@ -112,7 +112,7 @@ func receive_knockback(damage_source_pos: Vector2, received_damage: int):
 		var knockback_strength = received_damage * knockback_modifier
 		var knockback = knockback_direction * knockback_strength
 		knock_enabler.enabled = true
-		knock_enabler.set_cast_to(to_local(global_position+knockback))
+		knock_enabler.set_target_position(to_local(global_position+knockback))
 		knock_enabler.add_exception(self)
 		knock_enabler.force_raycast_update()
 		if not knock_enabler.is_colliding():
@@ -134,14 +134,14 @@ func death():
 		var gold = _rng.randi_range(worth/3*2,worth)
 		player.interface.score_update(gold)
 	$Timer.start(0.3)
-	yield($Timer, "timeout")
+	await $Timer.timeout
 	queue_free()
 
 
 #spawns effects
 func spawn_effect(EFFECT: PackedScene, effect_position: Vector2 = global_position):
 	if EFFECT:
-		var effect = EFFECT.instance()
+		var effect = EFFECT.instantiate()
 		get_tree().current_scene.add_child(effect)
 		effect.global_position = effect_position
 		effect.global_position = effect_position

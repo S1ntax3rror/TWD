@@ -6,8 +6,8 @@ signal path_completed
 const STEP_DOWN := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Vector2.DOWN]
 const STEP_UP := [Vector2.LEFT, Vector2.LEFT, Vector2.RIGHT, Vector2.RIGHT, Vector2.UP]
 
-export (PackedScene) var Rooms := preload("res://World/Rooms.tscn")
-export var grid_size := Vector2(10,10)
+@export var Rooms := preload("res://World/Rooms.tscn")
+@export var grid_size := Vector2(10,10)
 
 var _rooms: Node2D = null
 var _rng := RandomNumberGenerator.new()
@@ -16,10 +16,10 @@ var _horizontal_chance := 0.0
 var exportable_worldsize = [0,0] setget, worldsize_get
 var side_path = {}
 
-onready var level: TileMap = $Level
-onready var camera: Camera2D = $Camera2D
-onready var timer: Timer = $Timer
-onready var ysort: YSort = $Objectsorter
+@onready var level: TileMap = $Level
+@onready var camera: Camera2D = $Camera2D
+@onready var timer: Timer = $Timer
+@onready var ysort: Node2D = $Objectsorter
 
 func _ready() -> void:
 	AL.world_scale.x = grid_size.x
@@ -27,7 +27,7 @@ func _ready() -> void:
 	AL.dungeon_size = grid_size
 	_rng.randomize()
 	
-	_rooms = Rooms.instance()
+	_rooms = Rooms.instantiate()
 	_horizontal_chance = 1.0 - STEP_DOWN.count(Vector2.DOWN) / float(STEP_DOWN.size())
 	
 	_setup_camera()
@@ -41,7 +41,7 @@ func _setup_camera() -> void:
 	var ziu = 2
 	var world_size := _grid_to_world(grid_size)
 	camera.position = world_size / 2
-	var ratio := world_size / OS.window_size
+	var ratio := world_size / get_window().size
 	var zoom_max := max(ratio.x*2, ratio.y*2) + 1
 	camera.zoom = Vector2(zoom_max - ziu, zoom_max - ziu)
 
@@ -113,7 +113,7 @@ func _update_start_position() -> void:
 func _update_room_type(dir: String) -> void:
 	#Update prev room if needed
 	var type: int = 0
-	if not _state.path.empty() and dir == "down":
+	if not _state.path.is_empty() and dir == "down":
 		var last: Dictionary = _state.path.back()
 
 		if last.type in _rooms.BOTTOM_CLOSED and _state.delta.is_equal_approx(Vector2.DOWN):
@@ -123,7 +123,7 @@ func _update_room_type(dir: String) -> void:
 				type = _rooms.Type.LRTB
 			_state.path[-1].type = type
 	
-	elif not _state.path.empty() and dir == "up":
+	elif not _state.path.is_empty() and dir == "up":
 		var last: Dictionary = _state.path.back()
 		
 		if last.type in _rooms.TOP_CLOSED and _state.delta.is_equal_approx(Vector2.UP):
@@ -248,14 +248,14 @@ func _set_start_room() -> void:
 
 func _place_path_rooms() -> void:
 	for path in _state.path:
-		yield(timer, "timeout")
+		await timer.timeout
 		_copy_room(path.offset, path.type)
 	AL.path = _state.path
 	emit_signal("path_completed")
 
 
 func _place_side_rooms() -> void:
-	yield(self, "path_completed")
+	await self.path_completed
 	var rooms_max_index: int = _rooms.Type.size() - 4
 	for key in _state.empty_cells:
 		var type := _rng.randi_range(0, rooms_max_index)

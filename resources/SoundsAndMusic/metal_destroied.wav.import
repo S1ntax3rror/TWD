@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/metal_destroied.wav-f35925b8b7d349aa264734c1842d5a92.sample"
+type="AudioStreamWAV"
+uid="uid://c8wimnf3qgbg4"
+path="res://.godot/imported/metal_destroied.wav-f35925b8b7d349aa264734c1842d5a92.sample"
 
 [deps]
 
 source_file="res://resources/SoundsAndMusic/metal_destroied.wav"
-dest_files=[ "res://.import/metal_destroied.wav-f35925b8b7d349aa264734c1842d5a92.sample" ]
+dest_files=["res://.godot/imported/metal_destroied.wav-f35925b8b7d349aa264734c1842d5a92.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

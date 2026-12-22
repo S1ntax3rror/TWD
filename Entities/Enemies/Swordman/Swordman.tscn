@@ -2,8 +2,8 @@
 
 [ext_resource path="res://Entities/Enemies/Swordman/Swordman.gd" type="Script" id=1]
 [ext_resource path="res://Entities/Enemies/EnemyBase.tscn" type="PackedScene" id=2]
-[ext_resource path="res://resources/Images/remakes/Swordman/SwordmanIdle.png" type="Texture" id=3]
-[ext_resource path="res://resources/Images/remakes/Swordman/SwordmanRun.png" type="Texture" id=4]
+[ext_resource path="res://resources/Images/remakes/Swordman/SwordmanIdle.png" type="Texture2D" id=3]
+[ext_resource path="res://resources/Images/remakes/Swordman/SwordmanRun.png" type="Texture2D" id=4]
 
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 18.6408
@@ -16,14 +16,14 @@ extents = Vector2( 20.26, 28.904 )
 length = 0.6
 loop = true
 tracks/0/type = "value"
-tracks/0/path = NodePath("Sprite:frame")
+tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.1, 0.2, 0.3, 0.4, 0.5 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1, 1, 1 ),
 "update": 1,
 "values": [ 0, 1, 2, 3, 4, 5 ]
 }
@@ -34,20 +34,20 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ false ]
 }
 tracks/2/type = "value"
-tracks/2/path = NodePath("Sprite:visible")
+tracks/2/path = NodePath("Sprite2D:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ true ]
 }
@@ -62,20 +62,20 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"times": PackedFloat32Array( 0, 0.1, 0.2, 0.3, 0.4 ),
+"transitions": PackedFloat32Array( 1, 1, 1, 1, 1 ),
 "update": 1,
 "values": [ 0, 1, 2, 3, 4 ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("Sprite:visible")
+tracks/1/path = NodePath("Sprite2D:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ false ]
 }
@@ -86,8 +86,8 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 1,
 "values": [ true ]
 }
@@ -111,13 +111,13 @@ autoplay = "Idle"
 anims/Idle = SubResource( 3 )
 anims/Run = SubResource( 4 )
 
-[node name="Sprite" parent="." index="3"]
+[node name="Sprite2D" parent="." index="3"]
 position = Vector2( -0.33371, -16.0181 )
 scale = Vector2( 4, 4 )
 texture = ExtResource( 3 )
 hframes = 6
 
-[node name="Sprite2" type="Sprite" parent="." index="4"]
+[node name="Sprite2" type="Sprite2D" parent="." index="4"]
 visible = false
 position = Vector2( -0.704468, -16.3471 )
 scale = Vector2( 4, 4 )
@@ -129,12 +129,12 @@ position = Vector2( -0.833145, -20.0967 )
 
 [node name="HealthBar" parent="." index="6"]
 modulate = Color( 1, 1, 1, 0.478431 )
-margin_left = -34.0
-margin_top = -59.0
-margin_right = 34.0
-margin_bottom = -51.0
+offset_left = -34.0
+offset_top = -59.0
+offset_right = 34.0
+offset_bottom = -51.0
 
-[node name="VisibilityNotifier2D" parent="." index="8"]
+[node name="VisibleOnScreenNotifier2D" parent="." index="8"]
 position = Vector2( -0.492062, -20.0967 )
 scale = Vector2( 2.86415, 1 )
 

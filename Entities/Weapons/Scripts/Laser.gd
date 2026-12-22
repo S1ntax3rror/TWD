@@ -1,17 +1,17 @@
 extends RayCast2D
 
-export var max_length := 7000
-export var growth_time := 0.1
+@export var max_length := 7000
+@export var growth_time := 0.1
 
-onready var casting_particles := $CastingParticles2D
-onready var collision_particles := $CollisionParticles2D
-onready var beam_particles := $BeamParticles2D
-onready var fill := $FillLine2D
-onready var tween := $Tween
-onready var line_width: float = fill.width
-onready var hit_box = $HitBox
+@onready var casting_particles := $CastingParticles2D
+@onready var collision_particles := $CollisionParticles2D
+@onready var beam_particles := $BeamParticles2D
+@onready var fill := $FillLine2D
+@onready var tween := $Tween
+@onready var line_width: float = fill.width
+@onready var hit_box = $HitBox
 
-var is_casting := false setget set_is_casting
+var is_casting := false: set = set_is_casting
 var beam_dir: Vector2
 
 func _ready() -> void:
@@ -31,8 +31,8 @@ func _physics_process(delta: float) -> void:
 func set_is_casting(cast: bool) -> void:
 	is_casting = cast
 	if is_casting:
-		cast_to = Vector2.ZERO
-		fill.points[1] = cast_to
+		target_position = Vector2.ZERO
+		fill.points[1] = target_position
 		appear()
 	else:
 		
@@ -46,8 +46,8 @@ func set_is_casting(cast: bool) -> void:
 
 func cast_beam(dir: Vector2) -> void:
 	beam_dir = dir
-	cast_to = Vector2(1,1) * dir * max_length
-	var cast_point := cast_to
+	target_position = Vector2(1,1) * dir * max_length
+	var cast_point := target_position
 	# Required, the raycast's collisions update one frame after moving otherwise, making the laser
 	# overshoot the collision point.
 	force_raycast_update()

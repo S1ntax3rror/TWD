@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/Blaster.wav-2fd2959f84fa2ce68757e538d6303615.sample"
+type="AudioStreamWAV"
+uid="uid://crfdro1qquw10"
+path="res://.godot/imported/Blaster.wav-2fd2959f84fa2ce68757e538d6303615.sample"
 
 [deps]
 
 source_file="res://resources/SoundsAndMusic/Blaster.wav"
-dest_files=[ "res://.import/Blaster.wav-2fd2959f84fa2ce68757e538d6303615.sample" ]
+dest_files=["res://.godot/imported/Blaster.wav-2fd2959f84fa2ce68757e538d6303615.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0
