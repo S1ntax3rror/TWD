@@ -3,7 +3,7 @@
 [ext_resource path="res://UI/Theme/default_theme.tres" type="Theme" id=1]
 [ext_resource path="res://resources/Images/GdQuest/counter/label_bg.png" type="Texture2D" id=2]
 [ext_resource path="res://UI/Scripts/GoldCounter.gd" type="Script" id=3]
-[ext_resource path="res://resources/fonts/alpha/Font.tres" type="FontFile" id=4]
+[ext_resource path="res://resources/fonts/alpha/Font.tres" type="FontVariation" id=4]
 
 [node name="ScoreCounter" type="NinePatchRect"]
 offset_right = 436.0
@@ -27,9 +27,10 @@ offset_right = 178.0
 offset_bottom = 37.0
 theme = ExtResource( 1 )
 theme_override_fonts/font = ExtResource( 4 )
+theme_override_font_sizes/font_size = 54
 text = "Score"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -55,9 +56,10 @@ offset_right = 192.0
 offset_bottom = 59.0
 theme = ExtResource( 1 )
 theme_override_fonts/font = ExtResource( 4 )
+theme_override_font_sizes/font_size = 54
 text = "0"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }

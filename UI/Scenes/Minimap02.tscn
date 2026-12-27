@@ -148,15 +148,16 @@ script = ExtResource( 9 )
 [node name="Timer" type="Timer" parent="."]
 wait_time = 2.0
 
-[node name="Popup" type="Popup" parent="."]
+[node name="Popup" type="Control" parent="."]
+visible = false
+top_level = true
+mouse_filter = 2
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="DrawMinimap" type="TileMap" parent="Popup"]
+[node name="DrawMinimap" type="TileMapLayer" parent="Popup"]
 modulate = Color( 1, 1, 1, 0.388235 )
 tile_set = SubResource( 1 )
-cell_size = Vector2( 32, 32 )
-format = 1
 
 [node name="Player_Manicon" type="Sprite2D" parent="Popup"]
 modulate = Color( 27.75, 27.91, 0, 1 )

@@ -6,7 +6,7 @@
 
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 7.84251
-height = 3.81498
+height = 19.5
 
 [sub_resource type="Animation" id=2]
 length = 0.7
@@ -66,7 +66,6 @@ offset_bottom = -2.75677
 scale = Vector2( 0.5, 0.25 )
 
 [node name="VisibleOnScreenNotifier2D" parent="." index="7"]
-visible = false
 position = Vector2( 9.53674e-07, -4.07431 )
 scale = Vector2( 1.31217, 1.41622 )
 

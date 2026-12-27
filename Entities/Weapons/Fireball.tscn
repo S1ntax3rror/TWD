@@ -24,7 +24,6 @@ autoplay = true
 attenuation = 5.09824
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-visible = false
 position = Vector2( 2.63635, -1.54292 )
 scale = Vector2( 4.92305, 0.91648 )
 

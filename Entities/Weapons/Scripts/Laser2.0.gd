@@ -7,7 +7,6 @@ extends "res://resources/Scripts/HitBox.gd"
 @onready var collision_particles := $CollisionParticles2D
 @onready var beam_particles := $BeamParticles2D
 @onready var fill := $Line2D
-@onready var tween := $Tween
 @onready var raycast = $RayCast2D
 @onready var col_shape = $CollisionShape2D
 @onready var line_width: float
@@ -15,6 +14,7 @@ extends "res://resources/Scripts/HitBox.gd"
 
 var is_casting := false
 var beam_dir: Vector2
+var tween: Tween = null
 
 func _ready() -> void:
 	set_physics_process(false)
@@ -60,8 +60,8 @@ func cast_beam(dir: Vector2) -> void:
 		collision_particles.process_material.direction = Vector3(dir.x*-1, dir.y*-1, 0)
 	
 	col_shape.position = cast_point
-	fill.points[0] = Vector2.ZERO
-	fill.points[1] = cast_point
+	fill.set_point_position(0, Vector2.ZERO)
+	fill.set_point_position(1, cast_point)
 	
 	collision_particles.emitting = raycast.is_colliding()
 	collision_particles.position = cast_point
@@ -69,15 +69,15 @@ func cast_beam(dir: Vector2) -> void:
 
 func appear() -> void:
 	fill.visible = true
-	if tween.is_active():
-		tween.stop_all()
-	fill.width = 10
-	tween.interpolate_property(fill, "width", 0, fill.width, growth_time * 5)
-	tween.start()
+	tween_width(0, 10, growth_time * 5)
 
 
 func disappear() -> void:
-	if tween.is_active():
-		tween.stop_all()
-	tween.interpolate_property(fill, "width", fill.width, 0, growth_time)
-	tween.start()
+	tween_width(fill.width, 0, growth_time)
+
+
+func tween_width(from: float, to: float, duration: float) -> void:
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	tween.tween_property(fill, "width", to, duration).from(from)

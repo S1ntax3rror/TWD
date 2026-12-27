@@ -25,7 +25,7 @@ func fire(weapon_name: String):
 	if weapon_name == "blaster":
 		weapon = owner.blaster.instantiate()
 	else:
-		 weapon = owner.dagger.instantiate()
+		weapon = owner.dagger.instantiate()
 	weapon.add_to_group("HurtsEnemie")
 	var weapon_rotation = 0
 	weapon.player_or_enemie = owner.name

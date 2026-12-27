@@ -4,16 +4,16 @@ extends Control
 @onready var text = $Counter/Label
 
 func initialize(val, max_val):
-	await get_tree().idle_frame
-	bar.value = val
+	await get_tree().process_frame
 	bar.max_value = max_val
-	var hp_as_string = bar.value as String
-	var hp_max_as_string = bar.max_value as String
+	bar.value = val
+	var hp_as_string = str(int(bar.value))
+	var hp_max_as_string = str(int(bar.max_value))
 	text.text = hp_as_string + "/" + hp_max_as_string
 
 func change_hp(value):
 	bar.animate_hp_change(value)
-	var hp_as_string = value as String
-	var hp_max_as_string = bar.max_value as String
+	var hp_as_string = str(int(value))
+	var hp_max_as_string = str(int(bar.max_value))
 	text.text = hp_as_string + "/" + hp_max_as_string
 

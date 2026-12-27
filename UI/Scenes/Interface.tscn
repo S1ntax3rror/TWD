@@ -41,10 +41,6 @@ tracks/0/keys = {
 "values": [ Vector2( 7.76768, 7.82664 ) ]
 }
 
-[sub_resource type="FontFile" id=3]
-size = 100
-font_data = ExtResource( 8 )
-
 [node name="Interface" type="Control"]
 process_mode = 3
 anchor_left = -0.000695992
@@ -114,8 +110,8 @@ texture = ExtResource( 5 )
 anims/Blaster = SubResource( 1 )
 anims/Dagger = SubResource( 2 )
 
-[node name="Popup" type="Popup" parent="."]
-visible = true
+[node name="Popup" type="Control" parent="."]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 
@@ -124,6 +120,7 @@ offset_left = 463.929
 offset_top = 265.498
 offset_right = 896.929
 offset_bottom = 432.498
-theme_override_fonts/font = SubResource( 3 )
+theme_override_fonts/font = ExtResource( 8 )
+theme_override_font_sizes/font_size = 100
 text = "Quit"
 [connection signal="pressed" from="Popup/Button" to="." method="_on_Button_pressed"]

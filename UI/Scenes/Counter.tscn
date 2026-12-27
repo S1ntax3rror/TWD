@@ -38,8 +38,8 @@ offset_right = 93.0
 offset_bottom = 31.0
 theme = ExtResource( 1 )
 text = "10"
-align = 1
-valign = 1
+horizontal_alignment = 1
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }

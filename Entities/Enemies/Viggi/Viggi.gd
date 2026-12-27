@@ -20,11 +20,12 @@ var t = Timer.new()
 var action_range = 1
 
 func _ready():
+	super()
 	AL.bossfight_for_minimap = true
 	animation_player.play("Idle_Left")
 	action()
-	hp = 1500
 	hp_max = 1500
+	hp = hp_max
 	enemie_type = "viggi"
 	knockback_modifier = 0
 	worth = 150

@@ -9,6 +9,7 @@
 extents = Vector2( 7.66677, 3.59921 )
 
 [node name="Dagger" instance=ExtResource( 1 )]
+collision_mask = 23
 scale = Vector2( 2, 2 )
 monitoring = true
 collision_layer = 8

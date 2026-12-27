@@ -21,9 +21,9 @@ var _rng := RandomNumberGenerator.new()
 func _notification(what: int) -> void:
 	if what == Node.NOTIFICATION_SCENE_INSTANTIATED:
 		_rng.randomize()
-		var room: TileMap = $Side.get_child(0)
+		var room: TileMapLayer = $Side.get_child(0)
 		room_size = room.get_used_rect().size
-		cell_size = room.cell_size
+		cell_size = room.tile_set.tile_size
 		AL.dungeon_room_size = room_size
 		AL.dungeon_tile_size = cell_size
 
@@ -31,17 +31,17 @@ func _notification(what: int) -> void:
 func get_room_data(type: int) -> Dictionary:
 	var group: Node2D = get_child(type)
 	var index := _rng.randi_range(0, group.get_child_count() - 1)
-	var room: TileMap = group.get_child(index)
+	var room: TileMapLayer = group.get_child(index)
 	var data := {"objects": [], "tilemap": []}
 	#get all objects inside room
 	for object in room.get_children():
 		data.objects.push_back(object)
 	#get all cells of the Tilemap
 	for v in room.get_used_cells():
-		var mapping: Dictionary = CELL_MAP[room.get_cellv(v)]
+		var mapping: Dictionary = CELL_MAP[room.get_cell_source_id(v)]
 		if _rng.randf() > mapping.chance:
 			continue
 		for x in range(mapping.size.x):
 				for y in range(mapping.size.y):
-					data.tilemap.push_back({"offset": v + Vector2(x, y), "cell": mapping.cell[x][y]})
+					data.tilemap.push_back({"offset": v + Vector2i(x, y), "cell": mapping.cell[x][y], "atlas": room.get_cell_atlas_coords(v)})
 	return data

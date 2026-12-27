@@ -3,12 +3,6 @@
 [ext_resource path="res://UI/Scripts/DamageIndicator.gd" type="Script" id=1]
 [ext_resource path="res://resources/fonts/alpha/alphbeta.ttf" type="FontFile" id=2]
 
-[sub_resource type="FontFile" id=1]
-size = 50
-outline_size = 5
-outline_color = Color( 0.486275, 0, 0, 1 )
-font_data = ExtResource( 2 )
-
 [sub_resource type="Animation" id=2]
 tracks/0/type = "method"
 tracks/0/path = NodePath(".")
@@ -58,7 +52,10 @@ offset_left = 4.0
 offset_right = 34.0
 offset_bottom = 46.0
 grow_horizontal = 2
-theme_override_fonts/font = SubResource( 1 )
+theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 50
+theme_override_constants/outline_size = 5
+theme_override_colors/font_outline_color = Color( 0.486275, 0, 0, 1 )
 theme_override_colors/font_color = Color( 1, 0, 0, 1 )
 text = "0"
 __meta__ = {

@@ -7,11 +7,11 @@
 
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 5.8
-height = 4.8
+height = 16.4
 
 [sub_resource type="CapsuleShape2D" id=2]
 radius = 5.96798
-height = 4.85926
+height = 16.7952
 
 [sub_resource type="Animation" id=3]
 length = 2.2
@@ -32,7 +32,7 @@ tracks/0/keys = {
 
 [sub_resource type="CapsuleShape2D" id=4]
 radius = 6.11663
-height = 4.68275
+height = 16.916
 
 [node name="Minion" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
@@ -64,8 +64,6 @@ offset_left = -8.0
 offset_top = -10.0555
 offset_right = 8.0
 offset_bottom = -7.05546
-
-[node name="Tween" type="Tween" parent="." index="7"]
 
 [node name="HitBox" type="Area2D" parent="." index="8"]
 monitoring = false

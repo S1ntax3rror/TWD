@@ -13,10 +13,11 @@ var _rooms: Node2D = null
 var _rng := RandomNumberGenerator.new()
 var _state := {}
 var _horizontal_chance := 0.0
-var exportable_worldsize = [0,0] setget, worldsize_get
+var exportable_worldsize = [0,0]:
+	get = worldsize_get
 var side_path = {}
 
-@onready var level: TileMap = $Level
+@onready var level: TileMapLayer = $Level
 @onready var camera: Camera2D = $Camera2D
 @onready var timer: Timer = $Timer
 @onready var ysort: Node2D = $Objectsorter
@@ -41,9 +42,9 @@ func _setup_camera() -> void:
 	var ziu = 2
 	var world_size := _grid_to_world(grid_size)
 	camera.position = world_size / 2
-	var ratio := world_size / get_window().size
-	var zoom_max := max(ratio.x*2, ratio.y*2) + 1
-	camera.zoom = Vector2(zoom_max - ziu, zoom_max - ziu)
+	var ratio := world_size / Vector2(get_window().size)
+	var zoom_max := maxf(ratio.x*2, ratio.y*2) + 1
+	camera.zoom = Vector2.ONE / (zoom_max - ziu)
 
 
 func _generate_level() -> void:
@@ -302,7 +303,7 @@ func _copy_room(offset: Vector2, type: int) -> void:
 			ysort.add_child(object)
 	
 	for d in data.tilemap:
-		level.set_cellv(map_offset + d.offset, d.cell)
+		level.set_cell(Vector2i(map_offset) + d.offset, d.cell, d.atlas)
 
 
 func _grid_to_map(vector: Vector2) -> Vector2:

@@ -11,7 +11,7 @@ func _process(_delta):
 			$Popup.hide()
 		else:
 			get_tree().paused = true
-			$Popup.popup()
+			$Popup.show()
 
 
 func initialize(hp, hp_max, start_score):

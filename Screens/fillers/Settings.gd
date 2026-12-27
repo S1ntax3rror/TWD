@@ -69,8 +69,7 @@ func change_lable(action_name, key_scancode):
 
 
 func save_to_file():
-	var save_file = File.new()
-	save_file.open("user://settings.txt", File.WRITE_READ)
+	var save_file = FileAccess.open("user://settings.txt", FileAccess.WRITE_READ)
 	save_var_settings["master_volume"] = AL.master_volume
 	save_var_settings["effect_volume"] = AL.effect_volume
 	save_var_settings["music_volume"] = AL.music_volume
@@ -86,9 +85,8 @@ func save_to_file():
 
 
 func load_from_file():
-	var load_file = File.new()
-	if load_file.file_exists("user://settings.txt"):
-		load_file.open("user://settings.txt", File.READ)
+	if FileAccess.file_exists("user://settings.txt"):
+		var load_file = FileAccess.open("user://settings.txt", FileAccess.READ)
 		loaded_sound_settings = load_file.get_var()
 		update_sound_settings()
 		

@@ -103,7 +103,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_bottom = 6.10352e-05
 texture = ExtResource( 1 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -122,7 +122,7 @@ offset_right = 1024.29
 offset_bottom = 593.406
 custom_minimum_size = Vector2( 128, 128 )
 texture = ExtResource( 4 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -135,7 +135,7 @@ offset_right = 1024.29
 offset_bottom = 593.406
 custom_minimum_size = Vector2( 128, 128 )
 texture = ExtResource( 8 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -148,7 +148,7 @@ offset_right = 1024.29
 offset_bottom = 593.406
 custom_minimum_size = Vector2( 128, 128 )
 texture = ExtResource( 11 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -161,7 +161,7 @@ offset_right = 1024.29
 offset_bottom = 593.406
 custom_minimum_size = Vector2( 128, 128 )
 texture = ExtResource( 9 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -174,7 +174,7 @@ offset_right = 1024.29
 offset_bottom = 593.406
 custom_minimum_size = Vector2( 128, 128 )
 texture = ExtResource( 12 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -187,7 +187,7 @@ offset_right = 1024.29
 offset_bottom = 593.406
 custom_minimum_size = Vector2( 128, 128 )
 texture = ExtResource( 10 )
-expand = true
+expand_mode = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }

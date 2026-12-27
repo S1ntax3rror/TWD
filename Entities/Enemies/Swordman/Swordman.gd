@@ -11,8 +11,9 @@ var path_outdated = true
 var shadow_timer_triggered = false
 
 func _ready():
-	hp = 80
-	hp_max = hp
+	super()
+	hp_max = 80
+	hp = hp_max
 	visibility_range = 1000
 	attack_range = 75
 	enemie_type = "swordman"
@@ -54,9 +55,7 @@ func _physics_process(_delta):
 
 
 func move():
-	set_velocity(velocity)
 	move_and_slide()
-	velocity = velocity
 
 
 func sword_run():
@@ -102,10 +101,10 @@ func generate_path_swordy(vision):
 		if shadow_timer_triggered == true:
 			shadow_timer_triggered = false
 
-		path = level_navigaition.get_simple_path(global_position, player.global_position, false)
+		path = find_path_to(player.global_position)
 
 	elif vision == false and last_seen_pos.distance_to(global_position) > 30:
-		path = level_navigaition.get_simple_path(global_position, last_seen_pos, false)
+		path = find_path_to(last_seen_pos)
 		if shadow_timer_triggered == false:
 			shadow_time.start()
 			shadow_timer_triggered = true

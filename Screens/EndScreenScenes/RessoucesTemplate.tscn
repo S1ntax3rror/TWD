@@ -1,11 +1,12 @@
 [gd_scene load_steps=2 format=2]
 
-[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/EndScreenScore.tres" type="FontFile" id=1]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/EndScreenScore.tres" type="FontVariation" id=1]
 
 [node name="GDQuest" type="Label"]
 offset_right = 296.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 30
 text = "GameSupplyGuy"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -16,6 +17,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 30
 text = "Grafics"
 __meta__ = {
 "_edit_use_anchors_": false

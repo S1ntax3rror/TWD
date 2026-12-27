@@ -5,7 +5,7 @@
 [ext_resource path="res://World/LevelGenerator.tscn" type="PackedScene" id=3]
 [ext_resource path="res://resources/SoundsAndMusic/music/384468__frankum__vintage-elecro-pop-loop.wav" type="AudioStream" id=4]
 
-[node name="Main" type="Navigation2D" groups=["LevelNavigation"]]
+[node name="Main" type="Node2D" groups=["LevelNavigation"]]
 script = ExtResource( 1 )
 
 [node name="LevelGenerator" parent="." instance=ExtResource( 3 )]

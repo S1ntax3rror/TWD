@@ -9,7 +9,7 @@ func _ready():
 	AudioServer.set_bus_mute(1, true)
 	AudioServer.set_bus_mute(2, true)
 	load_from_file()
-	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (true) else Window.MODE_WINDOWED
+	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN
 	$Buttons/Start_Game_Button.grab_focus()
 	for button in $Buttons.get_children():
 		if button.name != "Quit":
@@ -32,9 +32,8 @@ func _on_TitleMusic_finished():
 	$TitleMusic.play()
 
 func load_from_file():
-	var load_file = File.new()
-	if load_file.file_exists("user://settings.txt"):
-		load_file.open("user://settings.txt", File.READ)
+	if FileAccess.file_exists("user://settings.txt"):
+		var load_file = FileAccess.open("user://settings.txt", FileAccess.READ)
 		loaded_sound_settings = load_file.get_var()
 		update_sound_settings()
 		

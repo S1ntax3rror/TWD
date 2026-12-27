@@ -448,7 +448,6 @@ position = Vector2( 3.23267, -1.46164 )
 [node name="Boss_Stun_Timer" type="Timer" parent="." index="12"]
 
 [node name="VisibleOnScreenNotifier2D" parent="." index="13"]
-visible = false
 
 [node name="KnockbackEnabler" parent="." index="14"]
 visible = false

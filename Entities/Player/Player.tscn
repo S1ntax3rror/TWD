@@ -17,10 +17,6 @@
 [ext_resource path="res://resources/SoundsAndMusic/Death.wav" type="AudioStream" id=15]
 [ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="FontFile" id=16]
 
-[sub_resource type="FontFile" id=1]
-size = 20
-font_data = ExtResource( 16 )
-
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 20.1267, 27.9537 )
 
@@ -247,10 +243,11 @@ tracks/1/keys = {
 }
 
 [node name="player" type="CharacterBody2D" groups=["Player"]]
+motion_mode = 1
 position = Vector2( -0.595272, 0 )
 collision_layer = 2
 collision_mask = 21
-collision/safe_margin = 0.001
+safe_margin = 0.001
 script = ExtResource( 3 )
 speed = 500
 EFFECT_DIED = ExtResource( 10 )
@@ -281,7 +278,8 @@ theme_override_colors/font_color = Color( 1, 1, 1, 1 )
 theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
-theme_override_fonts/font = SubResource( 1 )
+theme_override_fonts/font = ExtResource( 16 )
+theme_override_font_sizes/font_size = 20
 text = "Press Enter to Continue"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -289,7 +287,6 @@ __meta__ = {
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2( 0.152367, -21.1085 )
-current = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 position_smoothing_enabled = true
@@ -300,7 +297,7 @@ drag_right_margin = 0.1
 drag_bottom_margin = 0.1
 editor_draw_drag_margin = true
 
-[node name="CollisionShape3D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( 0.152367, -21.1085 )
 shape = SubResource( 2 )
 
@@ -374,7 +371,7 @@ script = ExtResource( 7 )
 script = ExtResource( 12 )
 
 [node name="Continue" type="AnimationPlayer" parent="."]
-playback_speed = 0.9
+speed_scale = 0.9
 anims/Bounce = SubResource( 9 )
 
 [connection signal="died" from="." to="Statemachine/Died" method="_on_player_died"]

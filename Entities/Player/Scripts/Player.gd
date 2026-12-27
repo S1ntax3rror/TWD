@@ -30,7 +30,6 @@ const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
 @export var EFFECT_DIED: PackedScene = null
 
 var current_animation = "Run_Right"
-var velocity = Vector2(0,0)
 var direction = Vector2(0,0)
 var size:int  = 64
 var hp_max: int = 250: set = set_max_hp
@@ -43,9 +42,9 @@ var _rng = RandomNumberGenerator.new()
 
 
 func _ready():
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	interface.initialize(hp, hp_max, score)
-	cam.zoom = Vector2(1.75,1.75)
+	cam.zoom = Vector2.ONE / 1.75 # Godot 4 zoom is inverted: smaller shows more
 #	cam.zoom = Vector2(5,5)
 
 

@@ -11,5 +11,5 @@ func _ready():
 func change_score(value: int):
 	if AL.score_active == true:
 		score += value
-		label.text = score as String
+		label.text = str(score)
 

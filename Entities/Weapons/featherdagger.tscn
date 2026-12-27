@@ -24,7 +24,6 @@ texture = ExtResource( 1 )
 [node name="Deathtimer" type="Timer" parent="."]
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-visible = false
 position = Vector2( 0.0662117, -0.662164 )
 scale = Vector2( 5.52258, 1.37081 )
 

@@ -4,7 +4,7 @@
 [ext_resource path="res://resources/Images/GdQuest/bar/energy_bar/bg.png" type="Texture2D" id=2]
 [ext_resource path="res://UI/Theme/default_theme.tres" type="Theme" id=3]
 [ext_resource path="res://resources/Images/GdQuest/counter/label_bg.png" type="Texture2D" id=4]
-[ext_resource path="res://resources/fonts/alpha/Font.tres" type="FontFile" id=5]
+[ext_resource path="res://resources/fonts/alpha/Font.tres" type="FontVariation" id=5]
 [ext_resource path="res://UI/Scripts/PlayerHealthBar.gd" type="Script" id=6]
 [ext_resource path="res://UI/Scripts/P_HP_Bar.gd" type="Script" id=7]
 
@@ -40,9 +40,10 @@ offset_right = 222.849
 offset_bottom = 38.6213
 theme = ExtResource( 3 )
 theme_override_fonts/font = ExtResource( 5 )
+theme_override_font_sizes/font_size = 54
 text = "250/250"
-align = 3
-valign = 1
+horizontal_alignment = 3
+vertical_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -63,4 +64,3 @@ __meta__ = {
 "_edit_use_anchors_": true
 }
 
-[node name="Tween" type="Tween" parent="TextureProgressBar"]

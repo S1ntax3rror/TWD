@@ -7,7 +7,7 @@
 
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 18.6408
-height = 16.0644
+height = 53.346
 
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 20.26, 28.904 )
@@ -100,6 +100,7 @@ position = Vector2( 0.202995, -16.8212 )
 shape = SubResource( 1 )
 
 [node name="EnemyHurtBox" parent="." index="1"]
+collision_mask = 9
 position = Vector2( -0.833145, -20.0967 )
 
 [node name="CollisionShape2D" parent="EnemyHurtBox" index="0"]

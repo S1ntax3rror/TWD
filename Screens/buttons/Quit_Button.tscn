@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=2]
 
-[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/DynamicPixel.tres" type="FontFile" id=1]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/DynamicPixel.tres" type="FontVariation" id=1]
 [ext_resource path="res://Screens/buttons/Quit_Button.gd" type="Script" id=2]
 
 [node name="Quit" type="Button"]
@@ -21,6 +21,7 @@ offset_right = 360.0
 offset_bottom = 30.5
 custom_minimum_size = Vector2( 360, 60 )
 theme_override_fonts/font = ExtResource( 1 )
+theme_override_font_sizes/font_size = 48
 theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
 theme_override_constants/shadow_offset_x = 5
 theme_override_constants/shadow_offset_y = 5

@@ -4,14 +4,23 @@ extends EnemyBase
 @onready var Summon_Breaker = $SummonBreakTImer
 var level = "None"
 var summoning = true
+var searching = false
+
+const SUMMON_RANGE = 300
+const MIN_PLAYER_DISTANCE = 50
+const BODY_SIZE = Vector2(60, 76)
+const WALL_MARGIN = 2.0
+const SPOTS_PER_SEARCH = 2
+const WORLD_LAYER = 1
 
 
 func _ready():
+	super()
 	randomize()
 	attack_range = 200
 	visibility_range = 500
 	knockback_modifier = 0
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	if get_tree().has_group("Player"):
 		player = get_tree().get_nodes_in_group("Player")[0]
 
@@ -20,16 +29,19 @@ func _physics_process(delta):
 		death()
 
 func choose_summon_place():
-	while summoning:
+	#the screen notifier can call this again while a search is still running
+	if searching:
+		return
+	searching = true
+	while summoning and hp > 0:
 		Summon_Breaker.start()
 		await Summon_Breaker.timeout
-		var provisional_coords = player.global_position
-		provisional_coords += Vector2(randf_range(-300, 300),randf_range(-300, 300))
-		global_position = provisional_coords
-		var direction_to_player = global_position.direction_to(player.global_position)
-		line_of_sight.target_position = direction_to_player * 3000
-		line_of_sight.force_raycast_update()
-		if check_player_in_range() and global_position.distance_to(player.global_position) > 50:
+		if not is_instance_valid(player):
+			break
+		#only move once the spot is known to be good, so it never shows up inside a wall
+		var spot = find_summon_spot()
+		if hp > 0 and spot != null:
+			global_position = spot
 			visible = true
 			summoning = false
 			$AnimationPlayer.play("Summon")
@@ -40,8 +52,43 @@ func choose_summon_place():
 			Summon_Breaker.start()
 			await Summon_Breaker.timeout
 			attack()
-		
-		
+	searching = false
+
+
+func find_summon_spot():
+	for _try in SPOTS_PER_SEARCH:
+		var spot = player.global_position + Vector2(randf_range(-SUMMON_RANGE, SUMMON_RANGE), randf_range(-SUMMON_RANGE, SUMMON_RANGE))
+		if is_valid_summon_spot(spot):
+			return spot
+	return null
+
+
+func is_valid_summon_spot(spot: Vector2) -> bool:
+	if spot.distance_to(player.global_position) <= MIN_PLAYER_DISTANCE:
+		return false
+
+	#the whole body has to fit, without touching a wall or an object
+	var space := get_world_2d().direct_space_state
+	var body := RectangleShape2D.new()
+	body.size = BODY_SIZE
+	var body_query := PhysicsShapeQueryParameters2D.new()
+	body_query.shape = body
+	body_query.transform = Transform2D(0, spot)
+	body_query.margin = WALL_MARGIN
+	body_query.collision_mask = WORLD_LAYER
+	if not space.intersect_shape(body_query, 1).is_empty():
+		return false
+
+	#nothing may stand between the spot and the player
+	var sight_query := PhysicsRayQueryParameters2D.create(spot, player.global_position, WORLD_LAYER)
+	if not space.intersect_ray(sight_query).is_empty():
+		return false
+
+	#there has to be floor below, which rules out everything outside of the map
+	var floor_point := NavigationServer2D.map_get_closest_point(get_world_2d().navigation_map, spot)
+	return floor_point.distance_to(spot) < 1.0
+
+
 func attack():
 	animation_player.play("Attack")
 

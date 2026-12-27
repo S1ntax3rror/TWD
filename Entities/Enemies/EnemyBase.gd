@@ -10,7 +10,6 @@ signal hp_changed(new_hp)
 @onready var hurt_box = $EnemyHurtBox
 @onready var line_of_sight = $LineOfSight
 @onready var health_bar = $HealthBar
-@onready var knockback_tween = $KnockbackTween
 @onready var knock_enabler = $KnockbackEnabler
 @onready var death_audio = $AudioStreamPlayer2D
 @onready var hit_effect = preload("res://Entities/Effects/Hiteffect.tscn")
@@ -19,7 +18,7 @@ const DAMAGE_INDICATOR = preload("res://UI/Scenes/DamageIndicator.tscn")
 
 var _rng := RandomNumberGenerator.new()
 var path: Array = [] 
-var level_navigaition: Navigation2D = null
+var level_navigaition: Node2D = null
 var player = null
 var player_dead = false
 var hp_max: float = 100: get = get_hp_max, set = set_max_hp
@@ -34,7 +33,6 @@ var visibility_range = 150
 var attack_range = 300
 var ranged_attack_cooldown = 0.2
 var size = 64
-var velocity = Vector2.ZERO
 var direction = Vector2(0,0)
 var state = "idle"
 var player_spotted = false
@@ -43,12 +41,13 @@ var bullet_name = null
 var worth = 10
 var named = "unnamed"
 var knockback_modifier = 5
+var knockback_tween: Tween = null
 var enemie_type : String
 var last_seen_pos: Vector2
 
 
 func _ready():
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	line_of_sight.set_target_position(Vector2(visibility_range, 0))
 	var tree = get_tree()
 	if tree.has_group("LevelNavigation") and AL.bossfight == false:
@@ -68,7 +67,11 @@ func navigate(): #define next position to go to
 
 func generate_path():
 	if level_navigaition != null and player != null:
-		path = level_navigaition.get_simple_path(global_position, player.global_position, false)
+		path = find_path_to(player.global_position)
+
+
+func find_path_to(target: Vector2) -> Array:
+	return Array(NavigationServer2D.map_get_path(get_world_2d().navigation_map, global_position, target, false))
 
 
 func check_player_in_range() -> bool:
@@ -116,8 +119,10 @@ func receive_knockback(damage_source_pos: Vector2, received_damage: int):
 		knock_enabler.add_exception(self)
 		knock_enabler.force_raycast_update()
 		if not knock_enabler.is_colliding():
-			knockback_tween.interpolate_property(self, "global_position", global_position, global_position+knockback, 0.05, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
-			knockback_tween.start()
+			if knockback_tween:
+				knockback_tween.kill()
+			knockback_tween = create_tween()
+			knockback_tween.tween_property(self, "global_position", global_position+knockback, 0.05)
 		knock_enabler.enabled = false
 
 

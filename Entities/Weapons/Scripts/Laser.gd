@@ -7,12 +7,12 @@ extends RayCast2D
 @onready var collision_particles := $CollisionParticles2D
 @onready var beam_particles := $BeamParticles2D
 @onready var fill := $FillLine2D
-@onready var tween := $Tween
 @onready var line_width: float = fill.width
 @onready var hit_box = $HitBox
 
 var is_casting := false: set = set_is_casting
 var beam_dir: Vector2
+var tween: Tween = null
 
 func _ready() -> void:
 	set_physics_process(false)
@@ -32,7 +32,7 @@ func set_is_casting(cast: bool) -> void:
 	is_casting = cast
 	if is_casting:
 		target_position = Vector2.ZERO
-		fill.points[1] = target_position
+		fill.set_point_position(1, target_position)
 		appear()
 	else:
 		
@@ -55,8 +55,8 @@ func cast_beam(dir: Vector2) -> void:
 		cast_point = to_local(get_collision_point())
 		collision_particles.process_material.direction = Vector3(dir.x*-1, dir.y*-1, 0)
 	
-	fill.points[0] = Vector2.ZERO
-	fill.points[1] = cast_point
+	fill.set_point_position(0, Vector2.ZERO)
+	fill.set_point_position(1, cast_point)
 
 	collision_particles.emitting = is_colliding()
 	collision_particles.position = cast_point
@@ -73,14 +73,15 @@ func cast_beam(dir: Vector2) -> void:
 
 
 func appear() -> void:
-	if tween.is_active():
-		tween.stop_all()
-	tween.interpolate_property(fill, "width", 0, line_width, growth_time * 10)
-	tween.start()
+	tween_width(0, line_width, growth_time * 10)
 
 
 func disappear() -> void:
-	if tween.is_active():
-		tween.stop_all()
-	tween.interpolate_property(fill, "width", fill.width, 0, growth_time)
-	tween.start()
+	tween_width(fill.width, 0, growth_time)
+
+
+func tween_width(from: float, to: float, duration: float) -> void:
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	tween.tween_property(fill, "width", to, duration).from(from)

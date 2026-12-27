@@ -11,8 +11,9 @@ var offset_angle = 20
 
 
 func _ready():
-	hp = 40
+	super()
 	hp_max = 40
+	hp = hp_max
 	visibility_range = 200
 	attack_range = 500
 	enemie_type = "archer"
@@ -64,9 +65,7 @@ func _physics_process(_delta):
 		death()
 
 func move():
-	set_velocity(velocity)
 	move_and_slide()
-	velocity = velocity
 
 
 func fire():

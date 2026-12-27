@@ -28,7 +28,7 @@ func _ready():
 		for x in AL.path:
 			minimap_data[x["offset"]] = x["type"]
 		for x in minimap_data:
-			map.set_cellv(x, minimap_data[x])
+			map.set_cell(Vector2i(x), minimap_data[x], Vector2i.ZERO)
 		
 		for _x in range(0,10):	#initialize visible_tiles
 			var z = []
@@ -39,15 +39,15 @@ func _ready():
 		for x in range(0,10):	#initialize tile_storage
 			var z = []
 			for y in range(0,10):
-				z.append(map.get_cellv(Vector2(y,x)))
+				z.append(map.get_cell_source_id(Vector2i(y,x)))
 			tile_storage.append(z)
 		
 		for x in range(0,10):
 			for y in range(0,10):
-				map.set_cellv(Vector2(x,y), 8)
+				map.set_cell(Vector2i(x,y), 8, Vector2i.ZERO)
 		
 		dungeon_size = AL.dungeon_tile_size * AL.dungeon_room_size * AL.dungeon_size
-		minimap_size = AL.dungeon_size*map.cell_size
+		minimap_size = AL.dungeon_size*Vector2(map.tile_set.tile_size)
 		ratio = minimap_size / dungeon_size
 		
 		set_process(true)
@@ -58,13 +58,14 @@ func _process(_delta):
 			popup.hide()
 			popup_visible = false
 		else:
-			popup.popup(Rect2(1280/2-map.cell_size.x*5,720/2-map.cell_size.y*5,1,1))
+			popup.position = Vector2(1280, 720)/2 - Vector2(map.tile_set.tile_size)*5
+			popup.show()
 			popup_visible = true
 	
 	if AL.bossfight_for_minimap:
 		visible = false
 		set_process(false)
 	player_maincon.position = AL.player_pos*ratio
-	if map.get_cellv(map.local_to_map(player_maincon.position)) == 8:
+	if map.get_cell_source_id(map.local_to_map(player_maincon.position)) == 8:
 		var cell_coords = map.local_to_map(player_maincon.position)
-		map.set_cellv(cell_coords, tile_storage[cell_coords.y][cell_coords.x])
+		map.set_cell(cell_coords, tile_storage[cell_coords.y][cell_coords.x], Vector2i.ZERO)

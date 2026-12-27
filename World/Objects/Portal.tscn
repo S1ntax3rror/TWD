@@ -7,7 +7,7 @@
 
 [sub_resource type="CapsuleShape2D" id=1]
 radius = 4.5
-height = 31.5
+height = 40.5
 
 [sub_resource type="Animation" id=2]
 resource_name = "close"
@@ -151,7 +151,7 @@ texture = ExtResource( 3 )
 
 [node name="F2" type="AnimationPlayer" parent="."]
 autoplay = "Bounce2"
-playback_speed = 0.9
+speed_scale = 0.9
 anims/Bounce = SubResource( 5 )
 anims/Bounce2 = SubResource( 6 )
 

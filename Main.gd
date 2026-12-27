@@ -7,7 +7,7 @@ var boss_level = preload("res://World/Bossplane.tscn")
 
 func _ready():
 	AL.reload()
-	Engine.set_target_fps(Engine.get_physics_ticks_per_second())
+	Engine.max_fps = Engine.physics_ticks_per_second
 	
 	level_gen._generate_level()
 	
@@ -17,7 +17,9 @@ func _ready():
 	var dimension = level_gen._rooms.room_size
 	player.position.x = startpos.x*dimension.x*64+dimension.x*64/2
 	player.position.y = startpos.y*dimension.y*64+dimension.y*64/2
-	await get_tree().idle_frame
+	#jump to the player, otherwise the camera glides across the map and wakes every enemy on its way
+	player.cam.reset_smoothing()
+	await get_tree().process_frame
 	
 	
 func _process(delta):

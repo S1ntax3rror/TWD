@@ -103,4 +103,5 @@ func spawn_healing_orb(pos):
 	var orb = healing.instantiate()
 	orb.healingvalue = heal_amount
 	orb.global_position = pos
-	get_tree().get_root().add_child(orb)
+	#called from physics callbacks, so the area may only be added afterwards
+	get_tree().get_root().add_child.call_deferred(orb)

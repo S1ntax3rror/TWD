@@ -12,29 +12,17 @@
 [ext_resource path="res://Screens/EndScreenScenes/o_lobster.tscn" type="PackedScene" id=10]
 [ext_resource path="res://Screens/EndScreen.gd" type="Script" id=11]
 [ext_resource path="res://Screens/EndScreenScenes/GDQuest.tscn" type="PackedScene" id=12]
-[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/EndScreenScore.tres" type="FontFile" id=13]
+[ext_resource path="res://resources/fonts/pixel-art-cufonfonts/EndScreenScore.tres" type="FontVariation" id=13]
 [ext_resource path="res://Screens/VersionLabel.tscn" type="PackedScene" id=14]
 [ext_resource path="res://resources/SoundsAndMusic/music/TitleMusic.wav" type="AudioStream" id=15]
 
-[sub_resource type="FontFile" id=1]
-size = 200
-outline_size = 5
-outline_color = Color( 0.733333, 0.831373, 0.164706, 1 )
-font_data = ExtResource( 2 )
-
-[sub_resource type="FontFile" id=2]
-size = 40
-font_data = ExtResource( 7 )
-
-[sub_resource type="FontFile" id=3]
-size = 60
+[sub_resource type="FontVariation" id=3]
+base_font = ExtResource( 7 )
 spacing_bottom = 6
-font_data = ExtResource( 7 )
 
-[sub_resource type="FontFile" id=4]
-size = 60
+[sub_resource type="FontVariation" id=4]
+base_font = ExtResource( 7 )
 spacing_top = 2
-font_data = ExtResource( 7 )
 
 [node name="EndScreen" type="Control"]
 anchor_right = 1.0
@@ -58,7 +46,9 @@ anchor_right = 0.5
 offset_left = -425.5
 offset_right = 425.5
 offset_bottom = 270.0
-theme_override_fonts/font = SubResource( 1 )
+theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 200
+theme_override_constants/outline_size = 5
 theme_override_colors/font_color = Color( 0.647059, 0.976471, 0, 1 )
 theme_override_colors/font_outline_color = Color( 0, 0, 0, 1 )
 text = "Victory "
@@ -73,7 +63,9 @@ anchor_right = 0.5
 offset_left = -302.0
 offset_right = 302.0
 offset_bottom = 270.0
-theme_override_fonts/font = SubResource( 1 )
+theme_override_fonts/font = ExtResource( 2 )
+theme_override_font_sizes/font_size = 200
+theme_override_constants/outline_size = 5
 theme_override_colors/font_color = Color( 0.843137, 0.156863, 0.156863, 1 )
 theme_override_colors/font_outline_color = Color( 0, 0, 0, 1 )
 text = "Defeat"
@@ -132,7 +124,8 @@ __meta__ = {
 [node name="RessourcesUsed" type="Label" parent="VBoxContainer"]
 offset_right = 504.0
 offset_bottom = 35.0
-theme_override_fonts/font = SubResource( 2 )
+theme_override_fonts/font = ExtResource( 7 )
+theme_override_font_sizes/font_size = 40
 theme_override_colors/font_shadow_color = Color( 0.423529, 0.486275, 1, 1 )
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
@@ -164,6 +157,7 @@ offset_top = 163.0
 offset_right = 504.0
 offset_bottom = 190.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "frankum"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -174,6 +168,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "Music"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -184,6 +179,7 @@ offset_top = 194.0
 offset_right = 504.0
 offset_bottom = 221.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "Timbre"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -194,6 +190,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "Music"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -204,6 +201,7 @@ offset_top = 225.0
 offset_right = 504.0
 offset_bottom = 252.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "Eneasz"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -214,6 +212,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "SFX"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -224,6 +223,7 @@ offset_top = 256.0
 offset_right = 504.0
 offset_bottom = 283.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "Maemi_no_yume"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -234,6 +234,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "SFX"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -244,6 +245,7 @@ offset_top = 287.0
 offset_right = 504.0
 offset_bottom = 314.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "Anzbot"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -254,6 +256,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "SFX"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -264,6 +267,7 @@ offset_top = 318.0
 offset_right = 504.0
 offset_bottom = 345.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "iwanPlays"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -274,6 +278,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "SFX"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -284,6 +289,7 @@ offset_top = 349.0
 offset_right = 504.0
 offset_bottom = 376.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "David Hamel"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -294,6 +300,7 @@ offset_left = 347.0
 offset_right = 439.0
 offset_bottom = 27.0
 theme_override_fonts/font = ExtResource( 13 )
+theme_override_font_sizes/font_size = 30
 text = "SFX"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -309,6 +316,7 @@ offset_top = -115.0
 offset_right = -50.0
 offset_bottom = -50.0
 theme_override_fonts/font = SubResource( 3 )
+theme_override_font_sizes/font_size = 60
 theme_override_colors/font_color = Color( 0.419608, 0.807843, 1, 1 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -324,12 +332,13 @@ offset_top = -32.5
 offset_right = 186.5
 offset_bottom = 32.5
 theme_override_fonts/font = SubResource( 4 )
+theme_override_font_sizes/font_size = 60
 theme_override_colors/font_color = Color( 0, 0.835294, 1, 1 )
 theme_override_colors/font_shadow_color = Color( 0, 0, 0, 1 )
 theme_override_constants/shadow_offset_x = 5
 theme_override_constants/shadow_offset_y = 5
 text = "Continue"
-align = 1
+horizontal_alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
