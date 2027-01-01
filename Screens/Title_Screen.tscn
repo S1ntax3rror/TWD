@@ -1,200 +1,199 @@
-[gd_scene load_steps=17 format=2]
+[gd_scene format=3 uid="uid://clsbiamrpf8pd"]
 
-[ext_resource path="res://resources/Images/Title/TitleScreenBG.png" type="Texture2D" id=1]
-[ext_resource path="res://Screens/buttons/SettingsButton.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Screens/buttons/Start_Game_Button.tscn" type="PackedScene" id=3]
-[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f0.png" type="Texture2D" id=4]
-[ext_resource path="res://Screens/VersionLabel.tscn" type="PackedScene" id=5]
-[ext_resource path="res://Screens/Title_Screen.gd" type="Script" id=6]
-[ext_resource path="res://Screens/fade/FadeIn.tscn" type="PackedScene" id=7]
-[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f1.png" type="Texture2D" id=8]
-[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f3.png" type="Texture2D" id=9]
-[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f5.png" type="Texture2D" id=10]
-[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f2.png" type="Texture2D" id=11]
-[ext_resource path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f4.png" type="Texture2D" id=12]
-[ext_resource path="res://Screens/buttons/Quit_Button.tscn" type="PackedScene" id=13]
-[ext_resource path="res://resources/SoundsAndMusic/Knopf.wav" type="AudioStream" id=14]
-[ext_resource path="res://resources/SoundsAndMusic/music/TitleMusic.wav" type="AudioStream" id=15]
+[ext_resource type="Texture2D" uid="uid://dxw8sqcvhni8h" path="res://resources/Images/Title/TitleScreenBG.png" id="1"]
+[ext_resource type="PackedScene" path="res://Screens/buttons/SettingsButton.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Screens/buttons/Start_Game_Button.tscn" id="3"]
+[ext_resource type="Texture2D" uid="uid://d2njeponeec0c" path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f0.png" id="4"]
+[ext_resource type="PackedScene" path="res://Screens/VersionLabel.tscn" id="5"]
+[ext_resource type="Script" uid="uid://su7qfhwufrm1" path="res://Screens/Title_Screen.gd" id="6"]
+[ext_resource type="PackedScene" path="res://Screens/fade/FadeIn.tscn" id="7"]
+[ext_resource type="Texture2D" uid="uid://cdssil181pxc" path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f1.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://clcf0utdemjjd" path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f3.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://bgxyc1syu6kx5" path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f5.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://d11chgkgn3142" path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f2.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://bmw4xm6e52hyj" path="res://resources/Images/v1.1 dungeon crawler 16x16 pixel pack/heroes/knight/knight_idle_anim_f4.png" id="12"]
+[ext_resource type="PackedScene" path="res://Screens/buttons/Quit_Button.tscn" id="13"]
+[ext_resource type="AudioStream" uid="uid://cva74tip1qmgs" path="res://resources/SoundsAndMusic/Knopf.wav" id="14"]
+[ext_resource type="AudioStream" uid="uid://dfea4dt1pimi2" path="res://resources/SoundsAndMusic/music/TitleMusic.wav" id="15"]
 
-[sub_resource type="Animation" id=1]
+[sub_resource type="Animation" id="1"]
 resource_name = "IdlePlayer"
 length = 0.5
-loop = true
+loop_mode = 1
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("CharacterSprites/Character:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PackedFloat32Array( 0, 0.1 ),
-"transitions": PackedFloat32Array( 1, 1 ),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ true, false ]
+"values": [true, false]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("CharacterSprites/Character2:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
 tracks/1/keys = {
-"times": PackedFloat32Array( 0.1, 0.2 ),
-"transitions": PackedFloat32Array( 1, 1 ),
+"times": PackedFloat32Array(0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ true, false ]
+"values": [true, false]
 }
 tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("CharacterSprites/Character3:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/imported = false
-tracks/2/enabled = true
 tracks/2/keys = {
-"times": PackedFloat32Array( 0.2, 0.3 ),
-"transitions": PackedFloat32Array( 1, 1 ),
+"times": PackedFloat32Array(0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ true, false ]
+"values": [true, false]
 }
 tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
 tracks/3/path = NodePath("CharacterSprites/Character4:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
-tracks/3/imported = false
-tracks/3/enabled = true
 tracks/3/keys = {
-"times": PackedFloat32Array( 0.3, 0.4 ),
-"transitions": PackedFloat32Array( 1, 1 ),
+"times": PackedFloat32Array(0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ true, false ]
+"values": [true, false]
 }
 tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
 tracks/4/path = NodePath("CharacterSprites/Character5:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
-tracks/4/imported = false
-tracks/4/enabled = true
 tracks/4/keys = {
-"times": PackedFloat32Array( 0.4, 0.5 ),
-"transitions": PackedFloat32Array( 1, 1 ),
+"times": PackedFloat32Array(0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ true, false ]
+"values": [true, false]
 }
 tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
 tracks/5/path = NodePath("CharacterSprites/Character6:visible")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
-tracks/5/imported = false
-tracks/5/enabled = true
 tracks/5/keys = {
-"times": PackedFloat32Array( 0, 0.5 ),
-"transitions": PackedFloat32Array( 1, 1 ),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [ false, true ]
+"values": [false, true]
 }
 
-[node name="Title_Screen" type="Control"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_51c10"]
+_data = {
+&"IdlePlayer": SubResource("1")
+}
+
+[node name="Title_Screen" type="Control" unique_id=1945962236]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 6 )
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=147056993]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_bottom = 6.10352e-05
-texture = ExtResource( 1 )
+texture = ExtResource("1")
 expand_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="CharacterSprites" type="Container" parent="."]
+[node name="CharacterSprites" type="Control" parent="." unique_id=195281770]
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Character" type="TextureRect" parent="CharacterSprites"]
+[node name="Character" type="TextureRect" parent="CharacterSprites" unique_id=953224693]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
 offset_left = 896.286
 offset_top = 465.406
 offset_right = 1024.29
 offset_bottom = 593.406
-custom_minimum_size = Vector2( 128, 128 )
-texture = ExtResource( 4 )
+texture = ExtResource("4")
 expand_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Character2" type="TextureRect" parent="CharacterSprites"]
+[node name="Character2" type="TextureRect" parent="CharacterSprites" unique_id=879874425]
 visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
 offset_left = 896.286
 offset_top = 465.406
 offset_right = 1024.29
 offset_bottom = 593.406
-custom_minimum_size = Vector2( 128, 128 )
-texture = ExtResource( 8 )
+texture = ExtResource("8")
 expand_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Character3" type="TextureRect" parent="CharacterSprites"]
+[node name="Character3" type="TextureRect" parent="CharacterSprites" unique_id=1167165619]
 visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
 offset_left = 896.286
 offset_top = 465.406
 offset_right = 1024.29
 offset_bottom = 593.406
-custom_minimum_size = Vector2( 128, 128 )
-texture = ExtResource( 11 )
+texture = ExtResource("11")
 expand_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Character4" type="TextureRect" parent="CharacterSprites"]
+[node name="Character4" type="TextureRect" parent="CharacterSprites" unique_id=230918381]
 visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
 offset_left = 896.286
 offset_top = 465.406
 offset_right = 1024.29
 offset_bottom = 593.406
-custom_minimum_size = Vector2( 128, 128 )
-texture = ExtResource( 9 )
+texture = ExtResource("9")
 expand_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Character5" type="TextureRect" parent="CharacterSprites"]
+[node name="Character5" type="TextureRect" parent="CharacterSprites" unique_id=280740780]
 visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
 offset_left = 896.286
 offset_top = 465.406
 offset_right = 1024.29
 offset_bottom = 593.406
-custom_minimum_size = Vector2( 128, 128 )
-texture = ExtResource( 12 )
+texture = ExtResource("12")
 expand_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Character6" type="TextureRect" parent="CharacterSprites"]
+[node name="Character6" type="TextureRect" parent="CharacterSprites" unique_id=358823715]
 visible = false
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
 offset_left = 896.286
 offset_top = 465.406
 offset_right = 1024.29
 offset_bottom = 593.406
-custom_minimum_size = Vector2( 128, 128 )
-texture = ExtResource( 10 )
+texture = ExtResource("10")
 expand_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="VersionLabel" parent="." instance=ExtResource( 5 )]
+[node name="VersionLabel" parent="." unique_id=11336260 instance=ExtResource("5")]
+layout_mode = 0
+offset_left = 54.2379
+offset_top = 628.94
+offset_right = 1234.24
+offset_bottom = 697.94
 
-[node name="Buttons" type="VBoxContainer" parent="."]
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1958514228]
+layout_mode = 0
 offset_left = 52.5016
 offset_top = 344.969
 offset_right = 601.502
@@ -203,48 +202,43 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 10
 alignment = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Start_Game_Button" parent="Buttons" instance=ExtResource( 3 )]
-offset_top = 30.0
-offset_right = 549.0
-offset_bottom = 90.0
+[node name="Start_Game_Button" parent="Buttons" unique_id=1770321985 instance=ExtResource("3")]
+layout_mode = 2
 scene_to_load = "res://Main.tscn"
 
-[node name="SettingsButton" parent="Buttons" instance=ExtResource( 2 )]
-offset_top = 100.0
-offset_right = 549.0
-offset_bottom = 160.0
-custom_minimum_size = Vector2( 360, 60 )
+[node name="SettingsButton" parent="Buttons" unique_id=2084483615 instance=ExtResource("2")]
+custom_minimum_size = Vector2(360, 60)
+layout_mode = 2
 scene_to_load = "res://Screens/Settings.tscn"
 
-[node name="Quit" parent="Buttons" instance=ExtResource( 13 )]
-offset_top = 170.0
-offset_right = 549.0
-offset_bottom = 230.0
-custom_minimum_size = Vector2( 360, 60 )
+[node name="Quit" parent="Buttons" unique_id=1001282069 instance=ExtResource("13")]
+custom_minimum_size = Vector2(360, 60)
+layout_mode = 2
 
-[node name="Master" type="AudioStreamPlayer" parent="Buttons/Quit"]
-stream = ExtResource( 14 )
+[node name="Master" type="AudioStreamPlayer" parent="Buttons/Quit" unique_id=623138509]
+stream = ExtResource("14")
 
-[node name="FadeIn" parent="." instance=ExtResource( 7 )]
+[node name="FadeIn" parent="." unique_id=525671846 instance=ExtResource("7")]
 visible = false
+layout_mode = 1
+anchors_preset = 15
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "IdlePlayer"
-anims/IdlePlayer = SubResource( 1 )
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1277023668]
+libraries/ = SubResource("AnimationLibrary_51c10")
+autoplay = &"IdlePlayer"
 
-[node name="Master" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 14 )
+[node name="Master" type="AudioStreamPlayer" parent="." unique_id=1411542022]
+stream = ExtResource("14")
 pitch_scale = 2.0
 
-[node name="TitleMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 15 )
+[node name="TitleMusic" type="AudioStreamPlayer" parent="." unique_id=415170019]
+stream = ExtResource("15")
 volume_db = -10.0
 autoplay = true
-bus = "Music"
+bus = &"Music"
 
 [connection signal="fade_finished" from="FadeIn" to="." method="_on_FadeIn_fade_finished"]
 [connection signal="finished" from="TitleMusic" to="." method="_on_TitleMusic_finished"]

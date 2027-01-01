@@ -20,6 +20,7 @@ func _ready() -> void:
 	set_physics_process(false)
 	player_or_enemie = self.name
 	damage = 25
+	absorbable = false
 
 
 #func _unhandled_input(event: InputEvent):

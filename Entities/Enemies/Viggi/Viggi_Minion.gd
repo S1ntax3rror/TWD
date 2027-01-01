@@ -11,6 +11,7 @@ func _ready():
 	speed = _rng.randi_range(250, 400)
 	enemie_type = "minion"
 	hitbox.player_or_enemie = self.name
+	hitbox.absorbable = false
 
 
 func _physics_process(_delta):

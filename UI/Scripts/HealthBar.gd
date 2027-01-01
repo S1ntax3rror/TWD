@@ -9,7 +9,7 @@ func _ready():
 	value = get_parent().hp
 	hide()
 
-func animate_hp_change(new_hp: int, old_hp: int = value):
+func animate_hp_change(new_hp: int, old_hp: float = value):
 	if tween:
 		tween.kill()
 	tween = create_tween()

@@ -1,24 +1,35 @@
 #Dash.gd
 extends State
 
-@onready var timer = $DashCooldown
-var transition = false
+const GHOST_INTERVAL = 0.03
 
-#configure initial variables and start timer
+var remaining = 0.0
+var ghost_timer = 0.0
+
+#Spend a charge and dash where the player is steering, or straight ahead when standing still
 func enter(_msg := {}) -> void:
-	transition = false
-	timer.start(owner.dash_time)
-	owner.velocity = Vector2(100,100)
-	owner.dash_sound.play()
+	owner.start_dash()
+	remaining = owner.dash_distance
+	ghost_timer = 0.0
 
-#Dash 
-func update(_delta: float) -> void:
-	owner.velocity = Vector2(owner.dash_range*owner.direction.x, owner.dash_range*owner.direction.y)
+
+#Counts distance instead of time, so a dash is equally long at every frame rate
+func update(delta: float) -> void:
+	owner.keep_dash_protection()
+	var step = min(owner.dash_distance / owner.dash_time * delta, remaining)
+	remaining -= step
+	owner.velocity = owner.direction * step / delta
 	owner.move_and_slide()
-	if transition:
-		state_machine.transition_to("Run")
-#		print("TranToRun")
 
-#On timer stop go back to State run
-func _on_Timer_timeout():
-	transition = true
+	ghost_timer -= delta
+	if ghost_timer <= 0:
+		ghost_timer = GHOST_INTERVAL
+		owner.spawn_ghost()
+
+	if remaining <= 0:
+		var next = owner.next_action()
+		state_machine.transition_to(next if next else "Run")
+
+
+func exit() -> void:
+	owner.finish_dash()

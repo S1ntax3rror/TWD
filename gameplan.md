@@ -35,7 +35,7 @@ A magical orb has shattered, its pieces became monsters, and you and the monster
 - A Carrier cannot be killed. At low health it is stunned for 4 seconds. If you miss the catch, it recovers 30% of its health.
 - The portal opens only after the catch.
 - You carry two weapons. From the third stage on, a new one replaces an old one, or you leave it.
-- The dash has two charges, see section 6.
+- The dash has one charge. A second one is an upgrade for later, see section 6.
 
 ## 4. What makes the combat different (Proposed)
 
@@ -142,18 +142,21 @@ Every monster attack has a pose, a flash and a sound: 0.5 s for normal attacks, 
 
 What we take: fast, precise movement with dashes that flow into attacks. What is ours: the dash is also how you absorb attacks, pull in shards and catch the Carrier.
 
-| | Today | Plan |
+| | Before | Plan |
 | --- | --- | --- |
-| Walking speed | 250, about 41% faster diagonally | 330 in every direction |
+| Walking speed | 500, about 41% faster diagonally | 500 in every direction |
 | Start and stop | Instant | Full speed after 0.05 s, stops almost at once |
-| Dash distance | 300 px, further diagonally | 230 px in every direction |
+| Dash distance | 300 px, further diagonally | 300 px in every direction |
 | Dash time | 0.15 s | 0.15 s |
-| Dash limit | None | Two charges, each back after 0.8 s |
+| Dash limit | None | One charge, back after 0.6 s (a second charge as an upgrade) |
 | Protection while dashing | None | The whole dash |
 | After a dash | Nothing | An attack within 0.2 s becomes a lunge |
-| Swordman speed | 450, always faster than you | 300, with a short warned lunge |
+| Swordman speed | 450, slightly slower than you | 450, with a short warned lunge |
 
-- An absorbed attack gives the dash charge back at once. A good player can chain dashes through a whole volley.
+**Built** on the branch `movement`, except the pits and the Swordman lunge (steps 3 and 4). Monsters' bodies still do what they did before.
+
+- A dash passes through monsters, but not through the boss.
+- An absorbed attack gives the dash charge back at once, at most one per dash. The laser cannot be absorbed, only crossed. A good player can chain dashes through a whole volley.
 - Touching a monster's body does no damage. Only attacks hurt.
 - The camera looks slightly ahead towards the aim.
 - Dashes cross pits. Falling in costs a little health and puts you back at the edge. Monsters pushed into a pit die, but their shards are lost.
@@ -251,9 +254,9 @@ Each step has a test. The next step starts only when the test is passed.
 
 | Step | Build | Passed when |
 | --- | --- | --- |
-| 1. Movement | Walking, two-charge dash, camera | Running through an empty dungeon is fun for two minutes |
+| 1. Movement (built, not playtested) | Walking, dash with a recharge, camera | Running through an empty dungeon is fun for two minutes |
 | 2. Dagger | Three-hit combo, stagger, hit pause, dash cancel | Hitting a monster that never fights back feels good |
-| 3. Fair monsters | Warnings and slower approach for Archer and Swordman, attacker limit | Testers can say why they were hit, every time |
+| 3. Fair monsters | Warnings for Archer and Swordman, attacker limit | Testers can say why they were hit, every time |
 | 4. One arena | A sealed room with two waves, plus one pit | Testers want to play the same room again |
 | 5. Contested magic | Shards, eating and growing, the Archer as Carrier, both weapon versions | See below |
 | 6. One full stage | Map, hunt, wild half, exit, Viggi | A complete stage takes 8 to 10 minutes and feels different each time |

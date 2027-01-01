@@ -344,6 +344,11 @@ __meta__ = {
 }
 
 [node name="VersionLabel" parent="." instance=ExtResource( 14 )]
+layout_mode = 0
+offset_left = 54.2379
+offset_top = 628.94
+offset_right = 1234.24
+offset_bottom = 697.94
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 15 )

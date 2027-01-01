@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://v5ek3ypy45tf"]
 
-[ext_resource type="Texture2D" path="res://resources/Images/remakes/MAP/dungeonBigger.png" id="1_10ybh"]
+[ext_resource type="Texture2D" uid="uid://sxq5dhybrhn5" path="res://resources/Images/remakes/MAP/dungeonBigger.png" id="1_10ybh"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_706ko"]
 vertices = PackedVector2Array(-16, -16, 32, -16, 32, 32, -16, 32)

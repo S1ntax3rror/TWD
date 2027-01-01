@@ -79,25 +79,26 @@ func fire():
 		bullet_name = bullets[x].player_or_enemie
 		#add bullet to tree
 		get_tree().current_scene.add_child(bullets[x])
-	
+	var angle_to_player
+	var direction_to_player
 	var length_of_bullet_array = len(bullets)/2
 	
 	for x in range(0, length_of_bullet_array):
-		var angle_to_player = global_position.direction_to(player.global_position).angle()
+		angle_to_player = global_position.direction_to(player.global_position).angle()
 		angle_to_player += deg_to_rad(offset_angle*(x+1))
-		var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
+		direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
 		bullets[x].global_position = global_position + 50 * direction_to_player
 		bullets[x].rotation = global_position.direction_to(bullets[x].global_position).angle()
 	
 	for x in range(0, length_of_bullet_array):
-		var angle_to_player = global_position.direction_to(player.global_position).angle()
+		angle_to_player = global_position.direction_to(player.global_position).angle()
 		angle_to_player -= deg_to_rad(offset_angle*(x+1))
-		var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
+		direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
 		bullets[x+length_of_bullet_array+1].global_position = global_position + 50 * direction_to_player
 		bullets[x+length_of_bullet_array+1].rotation = global_position.direction_to(bullets[x+length_of_bullet_array+1].global_position).angle()
 	
-	var angle_to_player = global_position.direction_to(player.global_position).angle()
-	var direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
+	angle_to_player = global_position.direction_to(player.global_position).angle()
+	direction_to_player = Vector2(cos(angle_to_player), sin(angle_to_player))
 	bullets[length_of_bullet_array].global_position = global_position + 50 * direction_to_player
 	bullets[length_of_bullet_array].rotation = global_position.direction_to(bullets[length_of_bullet_array].global_position).angle()
 

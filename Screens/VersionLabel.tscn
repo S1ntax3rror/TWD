@@ -3,10 +3,8 @@
 [ext_resource path="res://resources/fonts/pixel-art-cufonfonts/pixelart.ttf" type="FontFile" id=1]
 
 [node name="VersionLabel" type="Label"]
-offset_left = 54.2379
-offset_top = 628.94
-offset_right = 1234.24
-offset_bottom = 673.94
+offset_right = 1180.0
+offset_bottom = 45.0
 size_flags_vertical = 6
 theme_override_fonts/font = ExtResource( 1 )
 theme_override_font_sizes/font_size = 24
